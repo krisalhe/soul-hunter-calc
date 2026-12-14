@@ -1,0 +1,12 @@
+{
+  "lang": "en",
+  "files": [
+    "../shared/entities.json",
+    "stats.json",
+    "ui.json",
+    "home_and_modals.json",
+    "calculators.json",
+    "dynamic.json",
+    "phrases.json"
+  ]
+}
