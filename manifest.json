@@ -1,7 +1,7 @@
 {
-  "name": "소헌키 종합 시뮬레이터 & 공략 툴",
-  "short_name": "소헌키 툴",
-  "description": "소울 헌터 키우기 종합 시뮬레이터, 세팅 도우미 & 확률 계산기 - 29서버 겨울눈사람",
+  "name": "Soul Hunter Idle — Simulador & Calculadora (PT-BR / EN)",
+  "short_name": "Soul Hunter Calc",
+  "description": "Otimizador de builds (Runes, Soul Connect, Union, Traits, Skills & Heroes) e calculadoras de recursos para Soul Hunter Idle: AFK RPG — em PT-BR, EN e KR.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

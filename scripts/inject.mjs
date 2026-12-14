@@ -10,6 +10,33 @@ const LANGS = ['pt-BR', 'en'];
 const INJECT_MARKER = '<!-- SHK-I18N-INJECT -->';
 const INJECT_SNIPPET = `\n${INJECT_MARKER}\n<script src="i18n/glossary-bundle.js"></script>\n<script src="i18n/translator.js"></script>\n`;
 
+const META_MARKER = '<!-- SHK-I18N-META -->';
+const SITE_URL = 'https://krisalhe.github.io/soul-hunter-calc/';
+const SITE_TITLE = 'Soul Hunter Idle — Simulador & Calculadora (PT-BR / EN)';
+const SITE_DESC = 'Otimizador de builds (Runes, Soul Connect, Union, Traits, Skills & Heroes) e calculadoras de recursos para Soul Hunter Idle: AFK RPG — em PT-BR, EN e KR.';
+const META_SNIPPET = `\n  ${META_MARKER}
+  <meta name="description" content="${SITE_DESC}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${SITE_TITLE}">
+  <meta property="og:description" content="${SITE_DESC}">
+  <meta property="og:url" content="${SITE_URL}">
+  <meta property="og:image" content="${SITE_URL}images/app_icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="${SITE_TITLE}">
+  <meta name="twitter:description" content="${SITE_DESC}">
+  <meta name="twitter:image" content="${SITE_URL}images/app_icon.png">`;
+
+export function patchManifest() {
+  const manifestPath = path.join(ROOT, 'manifest.json');
+  if (!fs.existsSync(manifestPath)) return;
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  manifest.name = SITE_TITLE;
+  manifest.short_name = 'Soul Hunter Calc';
+  manifest.description = SITE_DESC;
+  fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+  console.log('[inject] Patched manifest.json metadata');
+}
+
 export function buildGlossaryBundle() {
   const glossaryRoot = path.join(ROOT, 'i18n', 'glossary');
   const byLang = {};
@@ -31,22 +58,43 @@ export function buildGlossaryBundle() {
 }
 
 export function injectHtmlFiles() {
+  patchManifest();
   for (const file of HTML_FILES) {
     const fullPath = path.join(ROOT, file);
     if (!fs.existsSync(fullPath)) continue;
     let html = fs.readFileSync(fullPath, 'utf8');
-    if (html.includes(INJECT_MARKER)) {
-      console.log(`[inject] ${file}: already injected`);
-      continue;
+    let changed = false;
+
+    if (file === 'index.html') {
+      const nextHtml = html
+        .replace(/<title>[^<]*<\/title>/i, `<title>${SITE_TITLE}</title>`)
+        .replace(/<meta name="apple-mobile-web-app-title" content="[^"]*">/i, '<meta name="apple-mobile-web-app-title" content="Soul Hunter Calc">');
+      if (nextHtml !== html) {
+        html = nextHtml;
+        changed = true;
+      }
+      if (!html.includes(META_MARKER)) {
+        html = html.replace(/<\/title>/i, `</title>${META_SNIPPET}`);
+        changed = true;
+      }
     }
-    const idx = html.lastIndexOf('</body>');
-    if (idx === -1) {
-      html += INJECT_SNIPPET;
+
+    if (!html.includes(INJECT_MARKER)) {
+      const idx = html.lastIndexOf('</body>');
+      if (idx === -1) {
+        html += INJECT_SNIPPET;
+      } else {
+        html = html.slice(0, idx) + INJECT_SNIPPET + html.slice(idx);
+      }
+      changed = true;
+    }
+
+    if (changed) {
+      fs.writeFileSync(fullPath, html, 'utf8');
+      console.log(`[inject] ${file}: updated`);
     } else {
-      html = html.slice(0, idx) + INJECT_SNIPPET + html.slice(idx);
+      console.log(`[inject] ${file}: already up to date`);
     }
-    fs.writeFileSync(fullPath, html, 'utf8');
-    console.log(`[inject] ${file}: injected i18n scripts`);
   }
 }
 
