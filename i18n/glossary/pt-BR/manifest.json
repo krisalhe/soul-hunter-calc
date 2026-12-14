@@ -8,6 +8,10 @@
     "calculators.json",
     "dynamic.json",
     "deck.json",
+    "runes_traits.json",
+    "guides.json",
+    "systems.json",
+    "guild_misc.json",
     "phrases.json"
   ]
 }
