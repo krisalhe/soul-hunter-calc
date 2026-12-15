@@ -8,7 +8,8 @@ const HTML_FILES = ['index.html', 'guild.html', 'member.html'];
 const LANGS = ['pt-BR', 'en'];
 
 const INJECT_MARKER = '<!-- SHK-I18N-INJECT -->';
-const INJECT_SNIPPET = `\n${INJECT_MARKER}\n<script src="i18n/glossary-bundle.js"></script>\n<script src="i18n/translator.js"></script>\n`;
+const INJECT_SNIPPET = `\n${INJECT_MARKER}\n<script src="i18n/glossary-bundle.js"></script>\n<script src="i18n/translator.js"></script>\n<script src="i18n/scanner-en-patch.js"></script>\n`;
+const INJECT_BLOCK_RE = /\r?\n?<!-- SHK-I18N-INJECT -->(?:\r?\n<script src="i18n\/[^"]+"><\/script>)*\r?\n?/;
 
 const META_MARKER = '<!-- SHK-I18N-META -->';
 const SITE_URL = 'https://krisalhe.github.io/soul-hunter-calc/';
@@ -87,6 +88,12 @@ export function injectHtmlFiles() {
         html = html.slice(0, idx) + INJECT_SNIPPET + html.slice(idx);
       }
       changed = true;
+    } else {
+      const nextHtml = html.replace(INJECT_BLOCK_RE, INJECT_SNIPPET);
+      if (nextHtml !== html) {
+        html = nextHtml;
+        changed = true;
+      }
     }
 
     if (changed) {
