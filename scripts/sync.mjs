@@ -14,6 +14,8 @@ const UPSTREAM_PATHS = [
   'manifest.json',
   'sw.js',
   'ads.txt',
+  'css',
+  'js',
   'images',
 ];
 
