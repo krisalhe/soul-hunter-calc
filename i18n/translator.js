@@ -4,7 +4,10 @@
   const STORAGE_KEY = 'shk_i18n_lang';
   const SCRIPT_SRC = document.currentScript ? document.currentScript.src : '';
   const KO_REGEX = /[\uAC00-\uD7A3]/;
-  const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'SVG']);
+  const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA']);
+  const SKIP_ATTR_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT']);
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const SVG_TEXT_TAGS = new Set(['TEXT', 'TSPAN']);
   const TRANSLATABLE_ATTRS = ['placeholder', 'title', 'alt', 'aria-label'];
   const SUPPORTED_LANGS = ['pt-BR', 'en', 'ko'];
 
@@ -132,6 +135,105 @@
     }
   }
 
+  function needsSpaceBetween(prevChar, nextChar) {
+    if (!prevChar || !nextChar) return false;
+    const leftOk = /[A-Za-zÀ-ÖØ-öø-ÿ0-9)%\]]/.test(prevChar);
+    const rightOk = /[A-Za-zÀ-ÖØ-öø-ÿ0-9]/.test(nextChar);
+    return leftOk && rightOk;
+  }
+
+  function replaceWithSpacing(str, regex, replacerFn) {
+    const flags = regex.flags.includes('g') ? regex.flags : regex.flags + 'g';
+    const re = new RegExp(regex.source, flags);
+    let out = '';
+    let lastIndex = 0;
+    let m;
+    while ((m = re.exec(str)) !== null) {
+      if (m[0].length === 0) {
+        re.lastIndex++;
+        continue;
+      }
+      out += str.slice(lastIndex, m.index);
+      const rep = replacerFn(...m, m.index, str);
+      if (rep) {
+        const prevChar = out.length > 0 ? out[out.length - 1] : '';
+        if (needsSpaceBetween(prevChar, rep[0])) {
+          out += ' ';
+        }
+        out += rep;
+        const nextChar = str[m.index + m[0].length] || '';
+        if (needsSpaceBetween(rep[rep.length - 1], nextChar)) {
+          out += ' ';
+        }
+      } else {
+        const prevChar = out.length > 0 ? out[out.length - 1] : '';
+        const nextChar = str[m.index + m[0].length] || '';
+        if (needsSpaceBetween(prevChar, nextChar)) {
+          out += ' ';
+        }
+      }
+      lastIndex = m.index + m[0].length;
+    }
+    out += str.slice(lastIndex);
+    return out;
+  }
+
+  function expandPatternReplace(replaceTemplate, ...args) {
+    return replaceTemplate.replace(/\$(\$|&|\d+)/g, (_, tok) => {
+      if (tok === '$') return '$';
+      if (tok === '&') return args[0];
+      const idx = parseInt(tok, 10);
+      const last = args[args.length - 1];
+      const limit = typeof last === 'object' && last !== null ? args.length - 3 : args.length - 2;
+      return idx > 0 && idx < limit && args[idx] !== undefined ? args[idx] : '';
+    });
+  }
+
+  const TRAILING_PARTICLE_RE = /(?<=[A-Za-zÀ-ÖØ-öø-ÿ0-9)%×\]])(\s*)(합니다|하고|하면|하며|으로|대로|해서|에서|을|를|이|가|은|는|의|에|로|와|과|후|전|시|만|도)(?![\uAC00-\uD7A3])/g;
+  const ISOLATED_TOKEN_RE = /(?<![\uAC00-\uD7A3])(해서|에서|일치|차감|중|을|를|이|가|은|는)(?![\uAC00-\uD7A3])/g;
+  const ISOLATED_UNIT_PAREN_RE = /(?<![\uAC00-\uD7A3])(종|명)\)/g;
+
+  function handleTrailingParticles(str, lang) {
+    if (!KO_REGEX.test(str)) return str;
+    const isPt = lang === 'pt-BR';
+    const map = {
+      하고: isPt ? ' e' : ' and',
+      하며: isPt ? ' e' : ' and',
+      와: isPt ? ' e' : ' and',
+      과: isPt ? ' e' : ' and',
+      해서: isPt ? ' e' : ' and',
+      에서: isPt ? ' em' : ' in',
+      하면: isPt ? ' se' : ' if',
+      후: isPt ? ' depois' : ' after',
+      전: isPt ? ' antes' : ' before',
+      시: isPt ? ' quando' : ' when',
+      만: isPt ? ' apenas' : ' only',
+      도: isPt ? ' também' : ' also',
+    };
+    let out = replaceWithSpacing(str, TRAILING_PARTICLE_RE, (_m, _space, particle) => {
+      const mapped = map[particle];
+      return mapped !== undefined ? mapped.trimStart() : '';
+    });
+    if (KO_REGEX.test(out)) {
+      const isolatedMap = {
+        해서: isPt ? 'e' : 'and',
+        에서: isPt ? 'em' : 'in',
+        일치: isPt ? 'corresponde' : 'matches',
+        차감: isPt ? 'deduzido' : 'deducted',
+        중: isPt ? 'em' : 'of',
+      };
+      out = replaceWithSpacing(out, ISOLATED_TOKEN_RE, (_m, tok) => isolatedMap[tok] ?? '');
+    }
+    if (KO_REGEX.test(out)) {
+      out = out.replace(ISOLATED_UNIT_PAREN_RE, (_m, unit) => {
+        if (unit === '종') return isPt ? ' tipos)' : ' types)';
+        if (unit === '명') return isPt ? ' membros)' : ' members)';
+        return _m;
+      });
+    }
+    return out;
+  }
+
   function translateString(raw) {
     const dict = state.activeDict;
     if (!dict || !raw || !KO_REGEX.test(raw)) return raw;
@@ -168,18 +270,20 @@
     });
 
     for (const p of dict.patterns) {
-      out = out.replace(p.re, p.replace);
+      out = replaceWithSpacing(out, p.re, (...args) => expandPatternReplace(p.replace, ...args));
     }
 
     if (KO_REGEX.test(out) && dict.termRegex) {
-      out = out.replace(dict.termRegex, (m) => dict.termMap.get(m) ?? m);
+      out = replaceWithSpacing(out, dict.termRegex, (m) => dict.termMap.get(m) ?? m);
     }
 
     if (KO_REGEX.test(out)) {
       for (const p of dict.patterns) {
-        out = out.replace(p.re, p.replace);
+        out = replaceWithSpacing(out, p.re, (...args) => expandPatternReplace(p.replace, ...args));
       }
     }
+
+    out = handleTrailingParticles(out, state.lang);
 
     if (KO_REGEX.test(out) && trimmed.length <= 200) {
       state.untranslatedSeen.add(normalizedSpaces);
@@ -189,10 +293,16 @@
   }
 
   function isInsideTranslatorUI(node) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      const parent = node.parentElement;
+      if (parent && parent.namespaceURI === SVG_NS && !SVG_TEXT_TAGS.has((parent.tagName || '').toUpperCase())) {
+        return true;
+      }
+    }
     let el = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
     while (el) {
       if (el.id === 'shk-i18n-bar') return true;
-      if (SKIP_TAGS.has(el.tagName)) return true;
+      if (SKIP_TAGS.has((el.tagName || '').toUpperCase())) return true;
       el = el.parentElement;
     }
     return false;
@@ -234,7 +344,7 @@
 
   function processElementAttrs(el) {
     if (!el || el.nodeType !== Node.ELEMENT_NODE) return;
-    if (el.id === 'shk-i18n-bar' || SKIP_TAGS.has(el.tagName)) return;
+    if (el.id === 'shk-i18n-bar' || SKIP_ATTR_TAGS.has((el.tagName || '').toUpperCase())) return;
 
     for (const attr of TRANSLATABLE_ATTRS) {
       const val = el.getAttribute(attr);
@@ -248,6 +358,7 @@
       } else {
         let orig = el.getAttribute(origKey);
         const lastOut = el.getAttribute(lastKey);
+        if (orig !== null && val === lastOut) continue;
         if (orig === null) {
           if (!KO_REGEX.test(val)) continue;
           orig = val;
@@ -293,6 +404,7 @@
 
     if (root.nodeType === Node.ELEMENT_NODE) {
       processElementAttrs(root);
+      if (SKIP_TAGS.has((root.tagName || '').toUpperCase())) return;
     }
 
     const walker = document.createTreeWalker(
@@ -301,10 +413,21 @@
       {
         acceptNode(node) {
           if (node.nodeType === Node.ELEMENT_NODE) {
-            if (node.id === 'shk-i18n-bar' || SKIP_TAGS.has(node.tagName)) {
+            const tag = (node.tagName || '').toUpperCase();
+            if (node.id === 'shk-i18n-bar' || SKIP_ATTR_TAGS.has(tag)) {
+              return NodeFilter.FILTER_REJECT;
+            }
+            if (SKIP_TAGS.has(tag)) {
+              processElementAttrs(node);
               return NodeFilter.FILTER_REJECT;
             }
             return NodeFilter.FILTER_ACCEPT;
+          }
+          if (node.nodeType === Node.TEXT_NODE) {
+            const parent = node.parentElement;
+            if (parent && parent.namespaceURI === SVG_NS && !SVG_TEXT_TAGS.has((parent.tagName || '').toUpperCase())) {
+              return NodeFilter.FILTER_REJECT;
+            }
           }
           return NodeFilter.FILTER_ACCEPT;
         },
@@ -361,7 +484,7 @@
     state.observer = new MutationObserver((mutations) => {
       if (state.lang === 'ko' || !state.activeDict) return;
       for (const m of mutations) {
-        if (m.type === 'characterData') {
+        if (m.type === 'characterData' || m.type === 'attributes') {
           state.pendingNodes.add(m.target);
         } else if (m.type === 'childList') {
           for (const added of m.addedNodes) {
@@ -375,6 +498,8 @@
     state.observer.observe(document.body, {
       childList: true,
       characterData: true,
+      attributes: true,
+      attributeFilter: TRANSLATABLE_ATTRS,
       subtree: true,
     });
   }

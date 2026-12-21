@@ -11,7 +11,6 @@
     "기획 및 제작:": "Created by:",
     "29서버 겨울눈사람": "Server 29 WinterSnowman",
     "| 네이버 라운지 배포 버전": "| Naver Lounge Release",
-
     "계산기": "Calculator",
     "도우미": "Helper",
     "가이드": "Guide",
@@ -69,7 +68,6 @@
     "실시간": "Real-time",
     "양방향": "Two-way",
     "연동": "Synced",
-
     "뒤로": "Back",
     "닫기": "Close",
     "확인": "Confirm",
@@ -153,7 +151,6 @@
     "⏸ 일시정지": "⏸ Pause",
     "상승": "Increase",
     "감소": "Decrease",
-
     "화면 테마": "Theme",
     "테마": "Theme",
     "› 테마": "› Theme",
@@ -167,7 +164,6 @@
     "도우미 모음으로 돌아가기": "Back to Helpers",
     "✥ 위아래 이동 · 좌우 도킹": "✥ Drag Up/Down · Dock Left/Right",
     "우측 고정": "Pin Right",
-
     "👥 계정 슬롯": "👥 Account Slots",
     "✏️ 이름변경": "✏️ Rename",
     "✏️ 슬롯 이름 변경": "✏️ Rename Slot",
@@ -183,12 +179,10 @@
     "💾 수동저장": "💾 Save Now",
     "🔄 초기화": "🔄 Reset",
     "👥 슬롯:": "👥 Slot:",
-
     "입장하기 ➔": "Open ➔",
     "진단실 열기 ➔": "Open Diagnostics ➔",
     "스캐너 열기 ➔": "Open Scanner ➔",
     "스샷 스캐너 열기 ➔": "Open Screenshot Scanner ➔",
-
     "내 통합 인벤토리 & 스펙 코드 열기": "Open Integrated Inventory & Spec Code",
     "내 캐릭터 통합 인벤토리 & 스펙 코드 센터": "Integrated Character Inventory & Spec Code Center",
     "내 세팅, 고칠 게 있을까?": "Can My Build Be Improved?",
@@ -203,7 +197,6 @@
     "확률 기댓값 & 재화 계산기": "Probability & Resource Calculators",
     "🎲 확률 계산기": "🎲 Probability Calc",
     "종합 공략": "Comprehensive Guides",
-
     "현황 요약": "Overview",
     "스킬 편집": "Edit Skills",
     "영웅 편집": "Edit Heroes",
@@ -219,7 +212,6 @@
     "보석 스샷 스캔": "Scan Gem Screenshot",
     "보석 스샷 업로드": "Upload Gem Screenshot",
     "자동/수동 설정": "Auto/Manual Settings",
-
     "01. 핵심 영웅·스킬": "01. Core Heroes & Skills",
     "02. 스탯·가호·도감": "02. Stats, Blessings & Codex",
     "03. 연마·던전·토글": "03. Refinement, Dungeons & Toggles",
@@ -231,7 +223,6 @@
     "🔵 고대 등급 룬": "🔵 Ancient Runes",
     "🟢 영원 등급 룬": "🟢 Eternal Runes",
     "🔴 불멸 등급 룬": "🔴 Immortal Runes",
-
     "내 직업 선택": "Select Your Class",
     "내 직업 선택 (택 1)": "Select Your Class (Pick 1)",
     "내 직업 선택 (전체 양방향 연동)": "Select Your Class (Auto-synced everywhere)",
@@ -261,14 +252,12 @@
     "★ 필수 · 조건 적용 후 확인": "★ Required · Apply conditions first",
     "조건 불러오는 중...": "Loading conditions...",
     "미등록 시 최대P 자동 가정": "Assumes max P if unregistered",
-
     "현재 슬롯 코드 복사": "Copy Current Slot Code",
     "📦 3슬롯 전체 통합 코드 복사": "📦 Copy All 3 Slots Backup Code",
     "입력창 비우기": "Clear Input",
     "인게임 ID·쿠폰 아님": "NOT In-Game ID / Coupon",
     "시뮬레이터 전용 백업 스펙 코드 (PC ↔ 모바일 이동용)": "Simulator Backup Spec Code (for PC ↔ Mobile transfer)",
     "👥 부계정 다중 슬롯 관리 (로컬 최대 3슬롯 독립 저장)": "👥 Multi-Slot Account Manager (up to 3 local slots)",
-
     "점수 구간": "Score Bracket",
     "수치 대기": "Waiting for Input",
     "선택 등급 기준 수치:": "Selected Grade Threshold:",
@@ -292,7 +281,6 @@
     "신화 등급 (만점 500점)": "Mythic Grade (Max 500 pts)",
     "전설 등급 (만점 250점)": "Legendary Grade (Max 250 pts)",
     "특급 등급 (만점 200점)": "Epic Grade (Max 200 pts)",
-
     "★ 5,000렙 뉴비 필수 코스 (처음이라면 여기부터!)": "★ Lv.5,000 Beginner Essentials (Start Here!)",
     "필독 입문 · 직변 로드맵": "Must-Read Beginner & Class Switch Roadmap",
     "★ 뉴비 필독": "★ Beginner Must-Read",
@@ -314,6 +302,30 @@
     "랭킹": "Ranking",
     "전투력": "Combat Power",
     "기여도": "Contribution",
-    "출석": "Attendance"
+    "출석": "Attendance",
+    "본계정": "Main Account",
+    "부계정": "Alt Account",
+    "3계정": "Account 3",
+    "✅ 수동 저장 완료!": "✅ Manual save complete!",
+    "] 전환됨": "] Switched",
+    "미보유 (영원 제작 전)": "Not Owned (Before Eternal Craft)",
+    "종 보유": " types owned",
+    "등록됨": "Registered",
+    "🛡️ 보유 룬(고대·영원·불멸) 도감": "🛡️ Owned Rune (Ancient · Eternal · Immortal) Codex",
+    "룬 보유 체크됨": " Runes Owned Checked",
+    "코어 보유 체크됨": " Cores Owned Checked",
+    "· 용 Lv.": "· Dragon Lv.",
+    "🃏 몬스터 카드 보유 도감 (상급~신화 24종)": "🃏 Monster Card Owned Codex (Rare~Mythic, 24 types)",
+    "· 자동 합산 카드 점수": "· Auto-summed Card Score",
+    "이름 검색...": "Search name...",
+    "기기": "Device",
+    "기기 설정 자동 (라이트)": "Device Auto (Light)",
+    "기기 설정 자동 (다크)": "Device Auto (Dark)",
+    "신화": "Mythic",
+    "전설": "Legendary",
+    "특급": "Epic",
+    "원소돌파": "Elemental BT",
+    "한국어 (원본)": "Korean (Original)",
+    "한국어 (Original)": "Korean (Original)"
   }
 }

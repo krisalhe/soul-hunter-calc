@@ -925,6 +925,23 @@
     "2번(획득확률 +50%)": "#2 (Gain Rate +50%)",
     "으로 고정 (Lv.50은 1번 고정)": " (Lv.50 locked to #1)",
     "옵션 2 (쾌적·안정) · 4차 [일정한 주기] + 3차 [1-3-3-3-1]": "Option 2 (Smooth/Stable) · Tier 4 [Steady Cycle] + Tier 3 [1-3-3-3-1]",
-    "아주 조금 덜 세지만 답답함 없는 난사! (3차 Lv.0 1번 유지 · Lv.50 1번 고정)": "Slightly lower peak DMG but smooth nonstop spam! (Keeps Tier 3 Lv.0 #1 · Lv.50 #1 fixed)"
+    "아주 조금 덜 세지만 답답함 없는 난사! (3차 Lv.0 1번 유지 · Lv.50 1번 고정)": "Slightly lower peak DMG but smooth nonstop spam! (Keeps Tier 3 Lv.0 #1 · Lv.50 #1 fixed)",
+    "적에게 입히는 피해": "DMG dealt to enemies",
+    "적에게 입히는": "dealt to enemies",
+    "주말": "Weekends",
+    "어딘가를": "somewhere",
+    "명계 어딘가를 정찰 완료 시": "When scouting somewhere in the Underworld",
+    "명계 전 지역 정찰 시": "When scouting all Underworld areas",
+    "'명계의 제왕' 장착 시": "When 'Underworld Emperor' is equipped",
+    "특정 헤어 장착 시": "When specific Hair is equipped",
+    "별의 축복 레벨 40 이상일 때": "When Star Blessing Lv. 40 or higher",
+    "적용된 상태이상 3종일 때 추가 피해 +8,000%": "Bonus DMG +8,000% when 3 Status Effects are active",
+    "룬 일격/스킬/영웅 스킬 피해": "Rune Strike/Skill/Hero Skill DMG",
+    "룬 공격력 총": "Total Rune ATK",
+    "적용된 상태이상 3개일 때 추가 피해 +8,000% (적피증 곱연산)": "Bonus DMG +8,000% when 3 Status Effects are active (Enemy DMG Taken Mult)",
+    "적용된 상태이상 3개일 때 추가 피해 +8,000%": "Bonus DMG +8,000% when 3 Status Effects are active",
+    "명계 모든 지역 정찰 시 모든 피해량 +5,500,000%": "All DMG +5,500,000% when all Underworld areas are scouted",
+    "명계 전 지역 정찰 시 모든 피해 +5,500,000%": "All DMG +5,500,000% when all Underworld areas are scouted",
+    "명계 어딘가를 정찰 완료 시 모든 피해량 +100,000%": "All DMG +100,000% when any Underworld area is scouted"
   }
 }

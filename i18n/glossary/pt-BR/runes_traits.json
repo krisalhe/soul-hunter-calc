@@ -925,6 +925,23 @@
     "2번(획득확률 +50%)": "#2 (Chance de ganho +50%)",
     "으로 고정 (Lv.50은 1번 고정)": " (Lv.50 fixo em #1)",
     "옵션 2 (쾌적·안정) · 4차 [일정한 주기] + 3차 [1-3-3-3-1]": "Opção 2 (Confortável/Estável) · Tier 4 [Steady Cycle] + Tier 3 [1-3-3-3-1]",
-    "아주 조금 덜 세지만 답답함 없는 난사! (3차 Lv.0 1번 유지 · Lv.50 1번 고정)": "Dano quase idêntico, mas com spam fluido! (Mantém Tier 3 Lv.0 #1 · Lv.50 #1 fixo)"
+    "아주 조금 덜 세지만 답답함 없는 난사! (3차 Lv.0 1번 유지 · Lv.50 1번 고정)": "Dano quase idêntico, mas com spam fluido! (Mantém Tier 3 Lv.0 #1 · Lv.50 #1 fixo)",
+    "적에게 입히는 피해": "DMG causado aos inimigos",
+    "적에게 입히는": "causado aos inimigos",
+    "주말": "Fins de semana",
+    "어딘가를": "em algum lugar",
+    "명계 어딘가를 정찰 완료 시": "Ao explorar algum lugar do Submundo",
+    "명계 전 지역 정찰 시": "Ao explorar todas as áreas do Submundo",
+    "'명계의 제왕' 장착 시": "Quando 'Underworld Emperor' está equipado",
+    "특정 헤어 장착 시": "Quando um Cabelo específico está equipado",
+    "별의 축복 레벨 40 이상일 때": "Quando Star Blessing Nv. 40 ou superior",
+    "적용된 상태이상 3종일 때 추가 피해 +8,000%": "DMG Adicional +8.000% com 3 Efeitos de Status ativos",
+    "룬 일격/스킬/영웅 스킬 피해": "DMG de Strike/Skill/Hero Skill de Runa",
+    "룬 공격력 총": "ATK Total de Runa",
+    "적용된 상태이상 3개일 때 추가 피해 +8,000% (적피증 곱연산)": "DMG Adicional +8.000% com 3 Efeitos de Status ativos (Mult. Dano Recebido)",
+    "적용된 상태이상 3개일 때 추가 피해 +8,000%": "DMG Adicional +8.000% com 3 Efeitos de Status ativos",
+    "명계 모든 지역 정찰 시 모든 피해량 +5,500,000%": "All DMG +5.500.000% ao explorar todo o Underworld",
+    "명계 전 지역 정찰 시 모든 피해 +5,500,000%": "All DMG +5.500.000% ao explorar todo o Underworld",
+    "명계 어딘가를 정찰 완료 시 모든 피해량 +100,000%": "All DMG +100.000% ao explorar qualquer área do Underworld"
   }
 }

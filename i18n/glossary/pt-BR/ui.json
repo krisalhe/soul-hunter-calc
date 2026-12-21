@@ -11,7 +11,6 @@
     "기획 및 제작:": "Criado por:",
     "29서버 겨울눈사람": "Servidor 29 WinterSnowman",
     "| 네이버 라운지 배포 버전": "| Versão Naver Lounge",
-
     "계산기": "Calculadora",
     "도우미": "Ajudante",
     "가이드": "Guia",
@@ -69,7 +68,6 @@
     "실시간": "Tempo real",
     "양방향": "Bilateral",
     "연동": "Sincronizado",
-
     "뒤로": "Voltar",
     "닫기": "Fechar",
     "확인": "Confirmar",
@@ -114,7 +112,7 @@
     "조건 없음": "Sem condição",
     "상관없음 (조건 없음)": "Qualquer (Sem condição)",
     "미입력": "Não preenchido",
-    "미보유": "Não possui",
+    "미보유": "Não Possuído",
     "보유": "Possui",
     "장착": "Equipado",
     "미장착": "Não equipado",
@@ -153,7 +151,6 @@
     "⏸ 일시정지": "⏸ Pausar",
     "상승": "Aumento",
     "감소": "Redução",
-
     "화면 테마": "Tema",
     "테마": "Tema",
     "› 테마": "› Tema",
@@ -167,7 +164,6 @@
     "도우미 모음으로 돌아가기": "Voltar aos Ajudantes",
     "✥ 위아래 이동 · 좌우 도킹": "✥ Arrastar Cima/Baixo · Fixar Esq/Dir",
     "우측 고정": "Fixar à Direita",
-
     "👥 계정 슬롯": "👥 Slots de Conta",
     "✏️ 이름변경": "✏️ Renomear",
     "✏️ 슬롯 이름 변경": "✏️ Renomear Slot",
@@ -183,12 +179,10 @@
     "💾 수동저장": "💾 Salvar Agora",
     "🔄 초기화": "🔄 Resetar",
     "👥 슬롯:": "👥 Slot:",
-
     "입장하기 ➔": "Abrir ➔",
     "진단실 열기 ➔": "Abrir Diagnóstico ➔",
     "스캐너 열기 ➔": "Abrir Scanner ➔",
     "스샷 스캐너 열기 ➔": "Abrir Scanner de Print ➔",
-
     "내 통합 인벤토리 & 스펙 코드 열기": "Abrir Inventário Integrado e Código de Spec",
     "내 캐릭터 통합 인벤토리 & 스펙 코드 센터": "Central de Inventário Integrado e Código de Spec",
     "내 세팅, 고칠 게 있을까?": "Minha Build Pode Melhorar?",
@@ -203,7 +197,6 @@
     "확률 기댓값 & 재화 계산기": "Calculadoras de Probabilidade e Recursos",
     "🎲 확률 계산기": "🎲 Calc. de Probabilidade",
     "종합 공략": "Guias Completos",
-
     "현황 요약": "Resumo Geral",
     "스킬 편집": "Editar Skills",
     "영웅 편집": "Editar Heroes",
@@ -219,7 +212,6 @@
     "보석 스샷 스캔": "Escanear Print de Gems",
     "보석 스샷 업로드": "Enviar Print de Gems",
     "자동/수동 설정": "Configuração Auto/Manual",
-
     "01. 핵심 영웅·스킬": "01. Heroes e Skills Principais",
     "02. 스탯·가호·도감": "02. Stats, Blessings e Codex",
     "03. 연마·던전·토글": "03. Refinement, Dungeons e Opções",
@@ -231,7 +223,6 @@
     "🔵 고대 등급 룬": "🔵 Ancient Runes",
     "🟢 영원 등급 룬": "🟢 Eternal Runes",
     "🔴 불멸 등급 룬": "🔴 Immortal Runes",
-
     "내 직업 선택": "Selecione sua Classe",
     "내 직업 선택 (택 1)": "Selecione sua Classe (Escolha 1)",
     "내 직업 선택 (전체 양방향 연동)": "Selecione sua Classe (Sincronizado em todo o site)",
@@ -261,14 +252,12 @@
     "★ 필수 · 조건 적용 후 확인": "★ Obrigatório · Configure as condições primeiro",
     "조건 불러오는 중...": "Carregando condições...",
     "미등록 시 최대P 자동 가정": "Assume P máximo se não cadastrar",
-
     "현재 슬롯 코드 복사": "Copiar Código do Slot Atual",
     "📦 3슬롯 전체 통합 코드 복사": "📦 Copiar Código de Backup dos 3 Slots",
     "입력창 비우기": "Limpar Campo",
     "인게임 ID·쿠폰 아님": "NÃO é ID do Jogo nem Cupom",
     "시뮬레이터 전용 백업 스펙 코드 (PC ↔ 모바일 이동용)": "Código de Backup do Simulador (para transferir entre PC ↔ Celular)",
     "👥 부계정 다중 슬롯 관리 (로컬 최대 3슬롯 독립 저장)": "👥 Gerenciador de Contas (até 3 slots salvos localmente)",
-
     "점수 구간": "Faixa de Pontos",
     "수치 대기": "Aguardando valor",
     "선택 등급 기준 수치:": "Valor mínimo do grau escolhido:",
@@ -292,7 +281,6 @@
     "신화 등급 (만점 500점)": "Mythic (Máx. 500 pts)",
     "전설 등급 (만점 250점)": "Legendary (Máx. 250 pts)",
     "특급 등급 (만점 200점)": "Epic (Máx. 200 pts)",
-
     "★ 5,000렙 뉴비 필수 코스 (처음이라면 여기부터!)": "★ Essencial para Iniciantes até Lv.5.000 (Comece Aqui!)",
     "필독 입문 · 직변 로드맵": "Leitura Obrigatória · Roteiro de Troca de Classe",
     "★ 뉴비 필독": "★ Obrigatório p/ Iniciantes",
@@ -314,6 +302,30 @@
     "랭킹": "Ranking",
     "전투력": "Poder de Combate",
     "기여도": "Contribuição",
-    "출석": "Presença"
+    "출석": "Presença",
+    "본계정": "Conta Principal",
+    "부계정": "Conta Secundária",
+    "3계정": "3ª Conta",
+    "✅ 수동 저장 완료!": "✅ Salvamento manual concluído!",
+    "] 전환됨": "] Alternado",
+    "미보유 (영원 제작 전)": "Não Possuído (Antes de Criar Eternal)",
+    "종 보유": " tipos possuídos",
+    "등록됨": "Registrado",
+    "🛡️ 보유 룬(고대·영원·불멸) 도감": "🛡️ Códice de Runas Possuídas (Ancient · Eternal · Immortal)",
+    "룬 보유 체크됨": " Runas Possuídas Marcadas",
+    "코어 보유 체크됨": " Núcleos Possuídos Marcados",
+    "· 용 Lv.": "· Dragon Lv.",
+    "🃏 몬스터 카드 보유 도감 (상급~신화 24종)": "🃏 Códice de Monster Cards Possuídos (Rare~Mythic, 24 tipos)",
+    "· 자동 합산 카드 점수": "· Pontuação de Cartas Somada Auto.",
+    "이름 검색...": "Buscar nome...",
+    "기기": "Dispositivo",
+    "기기 설정 자동 (라이트)": "Auto do Dispositivo (Claro)",
+    "기기 설정 자동 (다크)": "Auto do Dispositivo (Escuro)",
+    "신화": "Mythic",
+    "전설": "Legendary",
+    "특급": "Epic",
+    "원소돌파": "BT Elemental",
+    "한국어 (원본)": "Coreano (Original)",
+    "한국어 (Original)": "Coreano (Original)"
   }
 }

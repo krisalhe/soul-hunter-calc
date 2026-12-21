@@ -26,14 +26,13 @@
     "🔒 이미 침": "🔒 Already attacked",
     "ON: 3타 총점을 입력하면 자동으로 ÷3 환산해서 시트에 저장합니다": "ON: entering 3-hit total automatically divides by 3 when saving",
     "ON: 이미 침(🔒) 인원은 제외하고 남은 예정 오더만 복사": "ON: excludes members who already attacked (🔒) and copies remaining orders",
-
     "🧥 방어구 3칸 종합 배율 (마법석 포함)": "🧥 Armor 3-Slot Multiplier (incl. Magic Stones)",
     "💍 반지 + 📿 목걸이 종합 배율 (마법석 포함)": "💍 Ring + 📿 Necklace Multiplier (incl. Magic Stones)",
     "🛡️ 엠블렘 + 🔯 심연장식 종합 배율 (마법석 포함)": "🛡️ Emblem + 🔯 Abyss Acc Multiplier (incl. Magic Stones)",
     "🪓 무기 3칸 종합 배율 (마법석 포함)": "🪓 Weapon 3-Slot Multiplier (incl. Magic Stones)",
     "(추가 조건 미달 · 기본 효율만 적용)": "(Bonus condition unmet · base efficiency only)",
     "마법석 미장착 (고대·영원 룬에는 장착 불가 — 불멸 룬 전용)": "No Magic Stone (cannot equip on Ancient/Eternal — Immortal Runes only)",
-    "보유 마법석 등록 & 조건 설정 (64종 · 도감 순서)": "Owned Magic Stones & Conditions (64 Types · Codex Order)",
+    "보유 마법석 등록 & 조건 설정 (64종 · 도감 순서)": "Owned Magic Stone Registry & Settings (64 types · Codex Order)",
     "고유 효과 중복 불가 ➔ 각 마법석의 보유 최고 등급 1개만 클릭하면 10칸 룬+마법석 조합이 자동 최적화됩니다.": "Unique effects don't stack ➔ click only the highest grade you own for each Magic Stone to auto-optimize all 10 slots.",
     "마법석 스샷 스캔": "Scan Magic Stone Screenshot",
     "설정 완료 (10칸 배치도에 즉시 반영)": "Done (Apply to 10-Slot Layout)",
@@ -120,13 +119,18 @@
     "우측 4열×2줄 보유 리스트를 위에서 아래로 스크롤하며 여러 장을 한 번에 올리세요.": "Scroll the right 4×2 owned list top-to-bottom and upload multiple screenshots at once.",
     "룬 사전 방식 8열 락온 + 자물쇠 판별 + 이름 OCR + 7등급 판별": "8-col grid lock + padlock detection + OCR + 7 grades",
     "모달 락온 + 4열×2줄(8칸) + 이름 OCR + 7등급 판별": "4×2 (8-slot) grid lock + OCR + 7 grades",
-
     "5타 3,000% · 불피 +300%(+2.5%/Lv · 10초)": "5 hits 3,000% · Fire DMG +300% (+2.5%/Lv · 10s)",
     "5타 2,700% · 번개피 +300%(+2.5%/Lv · 10초)": "5 hits 2,700% · Lightning DMG +300% (+2.5%/Lv · 10s)",
     "3타 5,500% · 어둠피 +300%(+2.5%/Lv · 10초)": "3 hits 5,500% · Dark DMG +300% (+2.5%/Lv · 10s)",
     "5타 10,000% · 최피 +1,500%(10초) · 4차 모속피 보유효과 (미장착 1각 필수)": "5 hits 10,000% · Final DMG +1,500% (10s) · T4 All Element DMG Owned Effect (unequipped · Awk 1 req.)",
     "(보유) 4차 Lv.10↑ 모속피 +3,000% 곱 (31배)": "(Owned) Tier 4 Lv.10+: All Element DMG +3,000% Mult (31×)",
     "(보유) 4차 Lv.25↑ 모속피 +9,000% 곱 (121배)": "(Owned) Tier 4 Lv.25+: All Element DMG +9,000% Mult (121×)",
-    "(보유) 4차 Lv.40↑ 모속피 +30,000% 곱 (421배)": "(Owned) Tier 4 Lv.40+: All Element DMG +30,000% Mult (421×)"
+    "(보유) 4차 Lv.40↑ 모속피 +30,000% 곱 (421배)": "(Owned) Tier 4 Lv.40+: All Element DMG +30,000% Mult (421×)",
+    "하~상": "Low~High",
+    "강 · 합": "Lv · Total",
+    "개) · 불멸 룬(": " pcs) · Immortal Rune (",
+    "종) · 크림슨(": " types) · Crimson (",
+    "각) · 몬카 돌파합(": " Awk) · Monster Card BT Sum (",
+    "분석 중 (": "Analyzing ("
   }
 }
