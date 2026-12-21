@@ -326,6 +326,14 @@
     "특급": "Epic",
     "원소돌파": "Elemental BT",
     "한국어 (원본)": "Korean (Original)",
-    "한국어 (Original)": "Korean (Original)"
+    "한국어 (Original)": "Korean (Original)",
+    "팁:": "Tip:",
+    "UR 등급 (70점 · 인챈트 공격력 +20억%)": "UR Grade (70 pts · Enchant ATK +2B%)",
+    "SSR 등급 (65점 · 인챈트 공격력 +1억%)": "SSR Grade (65 pts · Enchant ATK +100M%)",
+    "현재 등급 비우기": "Clear Current Grade",
+    "코어 전체 비우기": "Clear All Cores",
+    "현재 탭 전체 비우기": "Clear Current Tab",
+    "룬 전체 비우기": "Clear All Runes",
+    "진단실 전체 비우기": "Clear Diagnostics"
   }
 }

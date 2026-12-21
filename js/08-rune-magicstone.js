@@ -106,11 +106,14 @@ function createDefaultMsCondState() {
     treas2Stage: 140,
     drgPromo: 4,
     ancGemMs: 21,
+    ancCoreMs: 6,
     apBrkSum: 50,
+    apAwkSum: 10,
     titleTier: 3,      // 0:미달, 1:불멸, 2:천상, 3:절대, 4:기원
     gaehwaDays: 30,
     abyssAllTier: 2,   // 0:미달, 1:올영원, 2:올불멸, 3:올천상
-    apAwkSum: 10,
+    crimsonAwk: 3,     // 0:미각성, 1:1각, 2:2각, 3:3각
+    mcardBrkSum: 26,   // 0 / 15 / 20 / 26 / 30
     runeSoloStage: 250
   };
 }
@@ -118,7 +121,7 @@ function createDefaultMsCondState() {
 let msEnabled = true;
 let msOwnedMap = {}; // { [msId]: 'normal'|'middle'|'advanced'|'unique'|'legend'|'mythic'|'ancient' }
 let msCondState = createDefaultMsCondState();
-let msModalTab = 'armor'; // 'armor'|'ring'|'neck'|'emblem'|'abyss'|'weapon'|'cond'
+let msModalTab = 'armor'; // 'armor'|'ring'|'neck'|'emblem'|'abyss'|'weapon'
 
 function getResolvedMsCondContext() {
   const refS = (typeof masterEquipRefine !== 'undefined' && masterEquipRefine.scythe >= 0) ? masterEquipRefine.scythe : 0;
@@ -128,37 +131,13 @@ function getResolvedMsCondContext() {
     ? [masterEquipRefine.scythe, masterEquipRefine.orb, masterEquipRefine.accessory].filter(v => v >= 0).length
     : 3;
 
-  // 고대 코어 수 (인벤토리 자동 연동)
-  let ancCoreCnt = 0;
-  if (typeof ownedCoresMap !== 'undefined') {
-    ownedCoresMap.forEach((cnt, k) => { if (k.startsWith('ancient__') && cnt > 0) ancCoreCnt += cnt; });
-  }
-  const rcCore = parseInt(document.getElementById('rc_anc_core')?.value || '3', 10) || 0;
-  const ancCoreMs = Math.max(ancCoreCnt, rcCore >= 3 ? 6 : 0);
-
-  // 고대 보석 수 (등록된 보석과 수동 조건 중 큰 값)
-  const ownedAncGemCnt = (typeof ownedSoulGems !== 'undefined' && ownedSoulGems.length)
-    ? ownedSoulGems.filter(g => g.tier === 'ancient').length : 0;
-  const ancGemMs = Math.max(ownedAncGemCnt, msCondState.ancGemMs ?? 21);
-
-  // 불멸 룬 획득 종수
+  // 불멸 룬 획득 종수 (보유 룬 체크 목록 실시간 연동)
   const immCollectMs = (typeof RUNE_DB !== 'undefined' && typeof ownedRunes !== 'undefined')
     ? RUNE_DB.filter(r => r.tier === 'immortal' && ownedRunes.has(r.id)).length : 0;
 
-  // 크림슨 웨이브 각성 (유니온 자동 연동)
-  const crimSp = (typeof getUnionSpecByName === 'function') ? getUnionSpecByName('skill', '크림슨 웨이브') : null;
-  const crimsonAwk = (crimSp && crimSp.owned) ? (crimSp.awk || 0) : ((document.getElementById('rune_cond_bleed')?.value === '1') ? 3 : 0);
-
-  // 몬스터 카드 돌파합 (장착 3장 기준 자동 연동)
-  let mcardBrkSum = 26;
-  if (typeof mcardUserSpecs !== 'undefined') {
-    const ownedBrks = Object.values(mcardUserSpecs).filter(v => v && v.owned).map(v => v.brk || 0).sort((a, b) => b - a);
-    if (ownedBrks.length >= 3) mcardBrkSum = ownedBrks[0] + ownedBrks[1] + ownedBrks[2];
-  }
-
   return {
+    ...createDefaultMsCondState(),
     ...msCondState,
-    ancGemMs,
     etWeapCnt,
     hasEtScythe: (typeof masterEquipRefine !== 'undefined' && masterEquipRefine.scythe >= 0) ? 1 : 0,
     hasEtOrb:    (typeof masterEquipRefine !== 'undefined' && masterEquipRefine.orb >= 0) ? 1 : 0,
@@ -167,10 +146,7 @@ function getResolvedMsCondContext() {
     refOrbMs: refO,
     refAccMs: refA,
     refSumMs: refS + refO + refA,
-    ancCoreMs,
-    immCollectMs,
-    crimsonAwk,
-    mcardBrkSum
+    immCollectMs
   };
 }
 
@@ -661,16 +637,42 @@ function findBestWeapon3WithMS(ownedWeapons, unlockedFlags, msCtx) {
 // ==================== 기존 calculateBestRuneLoadout 래핑 (마법석 ON/OFF 100% 호환) ====================
 const _origCalculateBestRuneLoadout = (typeof window.calculateBestRuneLoadout === 'function') ? window.calculateBestRuneLoadout : null;
 
-function renderMsSlotBadgeHtml(msPick) {
+function getMsStatDisplayText(msPick) {
+  const m = msPick.info.mult;
+  const multStr = m < 10
+    ? m.toFixed(1)
+    : (m < 10000 ? Math.round(m).toLocaleString() : formatKoreanNumber(Math.round(m)));
+  if (msPick.info.isCommon) {
+    if (msPick.ms.elem) return `속성피해 ×${multStr}배`;
+    if (msPick.ms.jobType === 'reaper') return `강타피해 ×${multStr}배`;
+    if (msPick.ms.jobType === 'mage') return `스킬피해 ×${multStr}배`;
+    if (msPick.ms.jobType === 'lord') return `영웅피해 ×${multStr}배`;
+    return `곱연산 ×${multStr}배`;
+  }
+  if (msPick.ms.isHeavenSet) {
+    const k = msPick.ms.id.endsWith('star') ? '별' : (msPick.ms.id.endsWith('moon') ? '달' : '해');
+    return `${k} 공격력 ×${multStr}배`;
+  }
+  return `룬 효율 ×${multStr}배`;
+}
+
+function renderMsLinkRightBoxHtml(msPick) {
   if (!msPick) return '';
   const tm = MS_TIER_META[msPick.tier] || MS_TIER_META.unique;
-  const tag = msPick.info.extraTags && msPick.info.extraTags.length
-    ? `<span class="ms-extra-tag">${msPick.info.extraTags[0]}</span>` : '';
-  return `<div class="ms-slot-badge mst-${msPick.tier}">
-    <span class="ms-dot" style="background:${tm.color};"></span>
-    <span class="ms-slot-name">[${tm.kr}] ${msPick.ms.name}</span>
-    <span class="ms-slot-mult">×${msPick.info.mult < 10 ? msPick.info.mult.toFixed(1) : formatKoreanNumber(Math.round(msPick.info.mult))}</span>
-    ${tag}
+  const statTxt = getMsStatDisplayText(msPick);
+  const tag = (msPick.info.extraTags && msPick.info.extraTags.length)
+    ? `<span class="ms-extra-tag">${msPick.info.extraTags[0]}</span>`
+    : '';
+  return `<div class="rune-ms-right-box mst-${msPick.tier}">
+    <div class="rune-ms-box-head">
+      <span class="rune-ms-kind-tag is-ms">◆ 마법석</span>
+      <span class="rune-ms-grade-pill mst-${msPick.tier}">${tm.kr}</span>
+    </div>
+    <div class="rune-ms-box-body">
+      <div class="rune-ms-right-name">${msPick.ms.name}</div>
+      <div class="rune-ms-stat-pill">${statTxt}</div>
+      ${tag}
+    </div>
   </div>`;
 }
 
@@ -796,12 +798,42 @@ window.calculateBestRuneLoadout = function () {
   renderHelperBenchmarkBar('rune', 'rune_diff_summary_bar', combinedLog10, nextRunePrev);
   renderHelperDiffBanner('rune_diff_summary_bar', 'rune', HELPER_DIFF_STATE.rune.diffs);
 
-  // 슬롯 10칸 렌더링 + 마법석 배지 주입
+  // 슬롯 10칸 렌더링 (마법석 장착 시 [룬 카드] + [마법석 카드] 대칭 링크형, 미장착 시 기존 UI 유지)
   const renderWithMs = (slotId, partLbl, rObj, msPick, locked = false, lockReason = '') => {
     renderSlotBlock(slotId, partLbl, rObj, locked, lockReason);
+    const el = document.getElementById(slotId);
+    if (!el) return;
+    el.classList.remove('has-ms-link');
     if (!locked && rObj && msPick) {
-      const el = document.getElementById(slotId);
-      if (el) el.insertAdjacentHTML('beforeend', renderMsSlotBadgeHtml(msPick));
+      const partSpan = el.querySelector('.rune-slot-part-tag > span:first-child');
+      const nameEl   = el.querySelector('.rune-slot-name');
+      const statEl   = el.querySelector('.rune-slot-stat');
+      const diffEl   = el.querySelector('.slot-diff-pill');
+
+      el.classList.remove('tier-ancient', 'tier-eternal', 'tier-immortal');
+      el.classList.add('has-ms-link');
+      el.innerHTML = `
+        <div class="rune-ms-outer-head">
+          <span class="rune-ms-outer-part">${partSpan ? partSpan.innerHTML : partLbl}</span>
+          <span class="rune-ms-link-status">룬 · 마법석 연동</span>
+        </div>
+        <div class="rune-ms-link-row">
+          <div class="rune-ms-left-box tier-${rObj.tier}">
+            <div class="rune-ms-box-head">
+              <span class="rune-ms-kind-tag is-rune">룬</span>
+              <span class="rune-ms-grade-pill rt-${rObj.tier}">${getRuneTierKr(rObj.tier)}</span>
+            </div>
+            <div class="rune-ms-box-body">
+              ${nameEl ? nameEl.outerHTML : `<div class="rune-slot-name">${rObj.name}</div>`}
+              ${statEl ? statEl.outerHTML : ''}
+            </div>
+          </div>
+          <div class="rune-ms-link-mid" aria-hidden="true">
+            <div class="rune-ms-plus-badge">+</div>
+          </div>
+          ${renderMsLinkRightBoxHtml(msPick)}
+        </div>
+        ${diffEl ? diffEl.outerHTML : ''}`;
     }
   };
   renderWithMs('slot_armor_top', '🧥 방어구 (상의)', finalArmor.slots[0], finalArmor.msSlots[0]);
@@ -1017,23 +1049,287 @@ function closeMsInventoryModal() {
 
 function switchMsModalTab(tab) {
   msModalTab = tab;
-  renderMsModalContent();
+  renderMsModalContent(false);
 }
 
 function setOwnedMagicStoneTier(msId, tier) {
   if (!tier || msOwnedMap[msId] === tier) delete msOwnedMap[msId];
   else msOwnedMap[msId] = tier;
+  renderMsModalContent(true);
+  calculateBestRuneLoadout();
+  triggerAutoSave();
+}
+
+// 룬 조건 <-> 마법석 조건 양방향 자동 동기화
+function syncRuneSelectsFromMsCond(changedKey) {
+  const setSel = (id, val) => { const el = document.getElementById(id); if (el) el.value = String(val); };
+  const setChk = (id, flag) => { const el = document.getElementById(id); if (el) el.checked = Boolean(flag); };
+
+  if (!changedKey || changedKey === 'starGahoMs') {
+    const v = msCondState.starGahoMs ?? 50;
+    setSel('rc_star_gaho', v >= 40 ? 40 : (v >= 30 ? 30 : 0));
+  }
+  if (!changedKey || changedKey === 'ancGemMs') {
+    const v = msCondState.ancGemMs ?? 21;
+    setSel('rc_anc_gem', v >= 15 ? 15 : 10);
+  }
+  if (!changedKey || changedKey === 'ancCoreMs') {
+    const v = msCondState.ancCoreMs ?? 6;
+    setSel('rc_anc_core', v >= 3 ? 3 : 0);
+  }
+  if (!changedKey || changedKey === 'apBrkSum' || changedKey === 'apAwkSum') {
+    const brkOk = (msCondState.apBrkSum ?? 50) >= 40;
+    const awkOk = (msCondState.apAwkSum ?? 10) >= 6;
+    setSel('rc_anc_passive', (brkOk && awkOk) ? 'both' : (brkOk ? 'brk40' : (awkOk ? 'awk6' : 'none')));
+  }
+  if (!changedKey || changedKey === 'crimsonAwk') {
+    const hasBleed = (msCondState.crimsonAwk ?? 3) >= 1;
+    setSel('rune_cond_bleed', hasBleed ? '1' : '0');
+    setChk('ui_tog_bleed', hasBleed);
+  }
+  if (!changedKey || changedKey === 'gaehwaDays') {
+    setChk('rc_chk_gaehwa', (msCondState.gaehwaDays ?? 30) >= 15);
+  }
+  if (!changedKey || changedKey === 'titleTier' || changedKey === 'mcardBrkSum') {
+    const ok = (msCondState.titleTier ?? 3) >= 1 && (msCondState.mcardBrkSum ?? 26) >= 15;
+    setChk('rc_chk_title_card', ok);
+  }
+  if (!changedKey || changedKey === 'drgPromo') {
+    if ((msCondState.drgPromo ?? 4) >= 4) {
+      const el = document.getElementById('rc_dragon_status');
+      if (el && (el.value === 'none' || el.value === 'status_only')) el.value = 'all';
+    }
+  }
+}
+
+function setMsCondValue(key, val) {
+  msCondState[key] = parseInt(val, 10) || 0;
+  syncRuneSelectsFromMsCond(key);
+  renderUnifiedMsCondPanel();
   renderMsModalContent();
   calculateBestRuneLoadout();
   triggerAutoSave();
 }
 
-function setMsCondValue(key, val) {
-  msCondState[key] = parseInt(val, 10) || 0;
+function setMsRefineLv(partKey, rawVal) {
+  if (typeof masterEquipRefine === 'undefined') return;
+  const lv = parseInt(rawVal, 10);
+  masterEquipRefine[partKey] = isNaN(lv) ? 15 : lv;
+  if (typeof saveMasterInvExtraState === 'function') saveMasterInvExtraState();
+
+  const mapToBucket = v => v < 0 ? '-1' : (v >= 15 ? '15' : (v >= 10 ? '10' : '0'));
+  const rS = document.getElementById('rc_ref_scythe_lv');
+  const rO = document.getElementById('rc_ref_orb_lv');
+  const rA = document.getElementById('rc_ref_acc_lv');
+  if (rS) rS.value = mapToBucket(masterEquipRefine.scythe);
+  if (rO) rO.value = mapToBucket(masterEquipRefine.orb);
+  if (rA) rA.value = mapToBucket(masterEquipRefine.accessory);
+
+  const mS = document.getElementById('minv_ref_scythe');
+  const mO = document.getElementById('minv_ref_orb');
+  const mA = document.getElementById('minv_ref_acc');
+  if (mS) mS.value = String(masterEquipRefine.scythe);
+  if (mO) mO.value = String(masterEquipRefine.orb);
+  if (mA) mA.value = String(masterEquipRefine.accessory);
+
+  const sumRef = Math.max(0, masterEquipRefine.scythe) + Math.max(0, masterEquipRefine.orb) + Math.max(0, masterEquipRefine.accessory);
+  const refStateEl = document.getElementById('rc_refine_state');
+  if (refStateEl) refStateEl.value = sumRef >= 35 ? 'all' : '15only';
+
+  renderUnifiedMsCondPanel();
   renderMsModalContent();
   calculateBestRuneLoadout();
   triggerAutoSave();
 }
+
+function syncMsCondFromInventory(showToast = false) {
+  if (typeof ownedSoulGems !== 'undefined' && ownedSoulGems.length) {
+    const cnt = ownedSoulGems.filter(g => g.tier === 'ancient').length;
+    msCondState.ancGemMs = cnt >= 24 ? 24 : (cnt >= 21 ? 21 : (cnt >= 19 ? 19 : (cnt >= 17 ? 17 : 0)));
+  }
+  if (typeof ownedCoresMap !== 'undefined' && ownedCoresMap.size) {
+    let ancCnt = 0;
+    ownedCoresMap.forEach((c, k) => { if (k.startsWith('ancient__') && c > 0) ancCnt += c; });
+    msCondState.ancCoreMs = Math.min(6, ancCnt);
+  }
+  if (typeof getUnionSpecByName === 'function') {
+    const crim = getUnionSpecByName('skill', '크림슨 웨이브');
+    if (crim && crim.found && crim.owned) msCondState.crimsonAwk = crim.awk || 0;
+  }
+  if (typeof mcardUserSpecs !== 'undefined') {
+    const brks = Object.values(mcardUserSpecs).filter(v => v && v.owned).map(v => v.brk || 0).sort((a, b) => b - a);
+    if (brks.length >= 3) {
+      const s = brks[0] + brks[1] + brks[2];
+      msCondState.mcardBrkSum = s >= 30 ? 30 : (s >= 26 ? 26 : (s >= 20 ? 20 : (s >= 15 ? 15 : 0)));
+    }
+  }
+  const drgLv = parseInt(document.getElementById('drg_cur_lv')?.value || '0', 10) || 0;
+  if (drgLv > 0) msCondState.drgPromo = drgLv >= 100 ? 5 : (drgLv >= 80 ? 4 : 3);
+
+  syncRuneSelectsFromMsCond(null);
+  renderUnifiedMsCondPanel();
+  renderMsModalContent();
+  calculateBestRuneLoadout();
+  triggerAutoSave();
+  if (showToast && typeof showGlobalCopyToast === 'function') {
+    showGlobalCopyToast('인벤토리 데이터 연동 완료!', '보유 보석·고대 코어·유니온(크림슨)·몬카·드래곤 수치를 마법석 조건에 반영했습니다.');
+  }
+}
+
+function applyMsCondPresetValues(preset) {
+  if (preset === 'mid') {
+    msCondState = {
+      hellCount: 50, guildCnt: 15, starGahoMs: 40, abyssMythic2: 0,
+      treas1Stage: 0, treas2Stage: 0, drgPromo: 3, ancGemMs: 0, ancCoreMs: 3,
+      apBrkSum: 40, apAwkSum: 6, titleTier: 1, gaehwaDays: 15,
+      abyssAllTier: 0, crimsonAwk: 1, mcardBrkSum: 15, runeSoloStage: 150
+    };
+  } else if (preset === 'late') {
+    msCondState = {
+      hellCount: 100, guildCnt: 20, starGahoMs: 50, abyssMythic2: 2,
+      treas1Stage: 150, treas2Stage: 70, drgPromo: 4, ancGemMs: 21, ancCoreMs: 5,
+      apBrkSum: 45, apAwkSum: 10, titleTier: 3, gaehwaDays: 25,
+      abyssAllTier: 2, crimsonAwk: 3, mcardBrkSum: 26, runeSoloStage: 250
+    };
+  } else if (preset === 'end') {
+    msCondState = {
+      hellCount: 200, guildCnt: 20, starGahoMs: 50, abyssMythic2: 2,
+      treas1Stage: 300, treas2Stage: 140, drgPromo: 5, ancGemMs: 24, ancCoreMs: 6,
+      apBrkSum: 50, apAwkSum: 15, titleTier: 4, gaehwaDays: 30,
+      abyssAllTier: 3, crimsonAwk: 3, mcardBrkSum: 30, runeSoloStage: 300
+    };
+  }
+  syncRuneSelectsFromMsCond(null);
+}
+
+function renderUnifiedMsCondPanel() {
+  const wrap = document.getElementById('rune_modal_ms_rows');
+  if (!wrap) return;
+  const msCtx = getResolvedMsCondContext();
+  const refOpts = [[-1,'미보유'],[10,'10강'],[15,'15강'],[16,'16강'],[17,'17강'],[18,'18강']];
+  const mkRefRow = (partKey, label, curLv) => {
+    const activeVal = curLv < 0 ? -1 : (curLv >= 18 ? 18 : (curLv >= 15 ? curLv : 10));
+    return `<div class="cond-modal-row">
+      <div class="cond-modal-label">${label}<small>극련(15/16/17/18강) · 과질량/포화/시욕 · 삼신기 · 완벽 추구</small></div>
+      <div class="seg-pill-row">${refOpts.map(([v, txt]) => `<button type="button" class="seg-pill-btn ${activeVal === v ? 'active' : ''}" onclick="setMsRefineLv('${partKey}', ${v})">${txt}</button>`).join('')}</div>
+    </div>`;
+  };
+
+  const condGroups = [
+    {
+      head: '도감 · 소울 · 고대 패시브 · 스킬 · 몬카',
+      items: [
+        { key:'ancGemMs',     title:'고대 보석 수 (보석학)',        sub:'17 / 19 / 21 / 24개 이상 시 추가 효율',  opts:[[0,'17↓'],[17,'17+'],[19,'19+'],[21,'21+'],[24,'24개']] },
+        { key:'ancCoreMs',    title:'고대 코어 장착 수 (장전)',     sub:'4 / 5 / 6개 이상 시 추가 효율',          opts:[[3,'4↓'],[4,'4개'],[5,'5개'],[6,'6개']] },
+        { key:'apBrkSum',     title:'고대 패시브 돌파 합 (원론)',   sub:'45 / 50돌 이상 시 추가 효율',            opts:[[40,'45↓'],[45,'45+'],[50,'50돌']] },
+        { key:'apAwkSum',     title:'고대 패시브 각성 합 (극한의 저력)', sub:'8 / 10 / 15각 이상 시 추가 효율',  opts:[[6,'8↓'],[8,'8+'],[10,'10+'],[15,'15각']] },
+        { key:'crimsonAwk',   title:'크림슨 웨이브 각성 (저주 II)', sub:'1 / 2 / 3각 이상 시 추가 효율 (출혈 연동)', opts:[[0,'미각성'],[1,'1각'],[2,'2각'],[3,'3각']] },
+        { key:'mcardBrkSum',  title:'장착 몬카 돌파 총합 (골드 카드)', sub:'15 / 20 / 26 / 30돌 이상 시 추가 효율', opts:[[0,'15↓'],[15,'15+'],[20,'20+'],[26,'26+'],[30,'30돌']] },
+        { key:'starGahoMs',   title:'별의 가호 단계 (성좌 II)',     sub:'45 / 50단계 이상 시 추가 효율',          opts:[[40,'45↓'],[45,'45+'],[50,'50+']] },
+        { key:'drgPromo',     title:'드래곤 승급 단계 (용기사)',    sub:'4 / 5단계 이상 시 추가 효율',            opts:[[3,'3단↓'],[4,'4단+'],[5,'5단+']] }
+      ]
+    },
+    {
+      head: '던전 · 심연장비 · 출석 · 길드 · 칭호',
+      items: [
+        { key:'hellCount',     title:'명계 정찰 횟수 (명황)',        sub:'50 / 75 / 100 / 200회 이상 시 추가 효율', opts:[[0,'50↓'],[50,'50+'],[75,'75+'],[100,'100+'],[200,'200+']] },
+        { key:'runeSoloStage', title:'룬 던전 1인 클리어 (일기당천)', sub:'200 / 250 / 300단계 1인 클리어',         opts:[[150,'200↓'],[200,'200단'],[250,'250단'],[300,'300단']] },
+        { key:'treas1Stage',   title:'보물던전 1 단계 (물욕)',       sub:'150 / 300단계 이상 시 추가 효율',        opts:[[0,'150↓'],[150,'150+'],[300,'300+']] },
+        { key:'treas2Stage',   title:'보물던전 2 단계 (탐욕)',       sub:'70 / 140단계 이상 시 추가 효율',         opts:[[0,'70↓'],[70,'70+'],[140,'140+']] },
+        { key:'abyssMythic2',  title:'심연 각성 신화 수 (각성자)',   sub:'신화 등급 각성 2개 이상 시 추가 효율',   opts:[[0,'2개↓'],[2,'2개+']] },
+        { key:'abyssAllTier',  title:'심연장식 전체 등급 (심연 돌파)', sub:'4부위 올 영원 / 올 불멸 / 올 천상',     opts:[[0,'미달'],[1,'올영원'],[2,'올불멸'],[3,'올천상']] },
+        { key:'gaehwaDays',    title:'개화 출석 일수 (개화)',        sub:'15 / 20 / 25 / 30일 이상 시 추가 효율',  opts:[[0,'15↓'],[15,'15일+'],[20,'20일+'],[25,'25일+'],[30,'30일+']] },
+        { key:'guildCnt',      title:'길드원 수 (중과부적)',         sub:'10 / 15 / 20명 이상 시 추가 효율',       opts:[[0,'10↓'],[10,'10+'],[15,'15+'],[20,'20+']] },
+        { key:'titleTier',     title:'장착 칭호 등급 (명성)',        sub:'불멸 / 천상 / 절대 / 기원 등급',         opts:[[0,'미달'],[1,'불멸'],[2,'천상'],[3,'절대'],[4,'기원']] }
+      ]
+    }
+  ];
+
+  const topBar = `
+    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; background:rgba(16,185,129,0.12); border:1px solid #34d399; border-radius:9px; padding:8px 11px; margin-bottom:10px; font-size:11.5px; color:#d1fae5;">
+      <div>
+        <strong>자동 계산:</strong> 영원 보유 <strong>${msCtx.etWeapCnt}종</strong> · 연마합 <strong style="color:#fde047;">${msCtx.refSumMs}강</strong> · 불멸 룬 수집 <strong>${msCtx.immCollectMs}종</strong>
+      </div>
+      <button type="button" onclick="syncMsCondFromInventory(true)" style="background:#059669; border:1px solid #6ee7b7; color:#fff; font-size:11px; font-weight:800; padding:4px 9px; border-radius:6px; cursor:pointer;">인벤토리에서 불러오기</button>
+    </div>`;
+
+  const refBlock = `
+    <div style="font-size:11.5px; font-weight:900; color:#7dd3fc; margin:6px 0 6px 2px;">영원 장비 연마 단계 (극련 · 과질량/포화/시욕 · 삼신기 · 완벽 추구)</div>
+    ${mkRefRow('scythe',    '영원 대낫 연마', (typeof masterEquipRefine !== 'undefined' ? masterEquipRefine.scythe : 15))}
+    ${mkRefRow('orb',       '영원 오브 연마', (typeof masterEquipRefine !== 'undefined' ? masterEquipRefine.orb : 15))}
+    ${mkRefRow('accessory', '영원 장식 연마', (typeof masterEquipRefine !== 'undefined' ? masterEquipRefine.accessory : 15))}`;
+
+  const groupsHtml = condGroups.map(g => `
+    <div style="font-size:11.5px; font-weight:900; color:#c084fc; margin:12px 0 6px 2px;">${g.head}</div>
+    ${g.items.map(d => {
+      const cur = msCtx[d.key] ?? 0;
+      return `<div class="cond-modal-row">
+        <div class="cond-modal-label">${d.title}<small>${d.sub}</small></div>
+        <div class="seg-pill-row">${d.opts.map(([v, lbl]) => `<button type="button" class="seg-pill-btn ${cur === v ? 'active' : ''}" onclick="setMsCondValue('${d.key}', ${v})">${lbl}</button>`).join('')}</div>
+      </div>`;
+    }).join('')}`).join('');
+
+  wrap.innerHTML = topBar + refBlock + groupsHtml;
+}
+
+function appendMsChipsToRuneCondSummary() {
+  const box = document.getElementById('rune_cond_summary_chips');
+  if (!box) return;
+  box.querySelectorAll('.ms-cond-summary-chip').forEach(el => el.remove());
+  const cnt = Object.keys(msOwnedMap || {}).length;
+  const msCtx = getResolvedMsCondContext();
+  const chipHtml = cnt > 0
+    ? `<span class="cond-chip is-on ms-cond-summary-chip" style="border-color:#a855f7; color:#e9d5ff;">마법석 ${cnt}종 (${msEnabled ? 'ON' : 'OFF'}) · 연마합 ${msCtx.refSumMs} · 코어 ${msCtx.ancCoreMs}</span>`
+    : `<span class="cond-chip ms-cond-summary-chip">마법석 미등록 (STEP 3에서 등록)</span>`;
+  box.insertAdjacentHTML('beforeend', chipHtml);
+}
+
+// 기존 룬 조건 모달 함수들 래핑 (04. 마법석 조건 탭 + 프리셋 + 요약칩 통합)
+const _origSwitchRuneCondTab = (typeof window.switchRuneCondTab === 'function') ? window.switchRuneCondTab : null;
+window.switchRuneCondTab = function (tab) {
+  ['core', 'stat', 'etc', 'ms'].forEach(k => {
+    document.getElementById('rmtab_btn_' + k)?.classList.toggle('active', k === tab);
+    const p = document.getElementById('rmtab_panel_' + k);
+    if (p) p.style.display = (k === tab) ? 'block' : 'none';
+  });
+  if (tab === 'ms') {
+    renderUnifiedMsCondPanel();
+  } else if (_origSwitchRuneCondTab) {
+    _origSwitchRuneCondTab(tab);
+    const pMs = document.getElementById('rmtab_panel_ms');
+    if (pMs) pMs.style.display = 'none';
+    document.getElementById('rmtab_btn_ms')?.classList.remove('active');
+  }
+};
+
+const _origOpenRuneCondModal = (typeof window.openRuneCondModal === 'function') ? window.openRuneCondModal : null;
+window.openRuneCondModal = function (initTab) {
+  if (_origOpenRuneCondModal) _origOpenRuneCondModal();
+  else {
+    const ov = document.getElementById('rune_cond_modal_overlay');
+    if (ov) ov.style.display = 'flex';
+  }
+  renderUnifiedMsCondPanel();
+  if (initTab) window.switchRuneCondTab(initTab);
+};
+
+const _origApplyRuneSpecPreset = (typeof window.applyRuneSpecPreset === 'function') ? window.applyRuneSpecPreset : null;
+window.applyRuneSpecPreset = function (preset) {
+  applyMsCondPresetValues(preset);
+  if (_origApplyRuneSpecPreset) _origApplyRuneSpecPreset(preset);
+  else {
+    calculateBestRuneLoadout();
+    triggerAutoSave();
+  }
+  renderUnifiedMsCondPanel();
+  appendMsChipsToRuneCondSummary();
+};
+
+const _origSyncRuneCondUI = (typeof window.syncRuneCondUI === 'function') ? window.syncRuneCondUI : null;
+window.syncRuneCondUI = function () {
+  if (_origSyncRuneCondUI) _origSyncRuneCondUI();
+  appendMsChipsToRuneCondSummary();
+};
 
 function applyMsBatchPreset(tier) {
   MAGIC_STONE_DB.forEach(ms => {
@@ -1056,78 +1352,50 @@ function clearAllOwnedMagicStones() {
   triggerAutoSave();
 }
 
-function renderMsModalContent() {
+function renderMsModalContent(preserveScroll = true) {
+  if (msModalTab === 'cond') msModalTab = 'armor';
+  const prevWinY = window.scrollY;
+  const prevModalScroll = document.getElementById('ms_modal_body')?.scrollTop || 0;
+  const prevInlineScroll = document.querySelector('#rune_step3_panel_ms .acc-scroll-box')?.scrollTop || 0;
   const tabs = [
     { k:'armor',  l:'방어구' }, { k:'ring',   l:'반지' }, { k:'neck',   l:'목걸이' },
-    { k:'emblem', l:'엠블렘' }, { k:'abyss',  l:'심연장식' }, { k:'weapon', l:'무기' },
-    { k:'cond',   l:'추가 조건' }
+    { k:'emblem', l:'엠블렘' }, { k:'abyss',  l:'심연장식' }, { k:'weapon', l:'무기' }
   ];
   const tabsHtml = tabs.map(t => {
-    const cnt = t.k === 'cond' ? '' : ` (${MAGIC_STONE_DB.filter(m => m.part === t.k && msOwnedMap[m.id]).length})`;
+    const cnt = ` (${MAGIC_STONE_DB.filter(m => m.part === t.k && msOwnedMap[m.id]).length})`;
     return `<button type="button" class="part-radio-btn ${msModalTab === t.k ? 'active' : ''}" onclick="switchMsModalTab('${t.k}')" style="padding:7px 4px; font-size:11.5px;">${t.l}${cnt}</button>`;
   }).join('');
 
   const msCtx = getResolvedMsCondContext();
-  let innerBodyHtml = '';
-
-  if (msModalTab === 'cond') {
-    const condDefs = [
-      { key:'hellCount',     title:'명계 정찰 횟수 (명황)',        sub:'50 / 75 / 100 / 200회 이상 시 추가 효율', opts:[[0,'50↓'],[50,'50+'],[75,'75+'],[100,'100+'],[200,'200+']] },
-      { key:'guildCnt',      title:'길드원 수 (중과부적)',         sub:'10 / 15 / 20명 이상 시 추가 효율',        opts:[[0,'10↓'],[10,'10+'],[15,'15+'],[20,'20+']] },
-      { key:'starGahoMs',    title:'별의 가호 단계 (성좌 II)',     sub:'45 / 50단계 이상 시 추가 효율',           opts:[[40,'45↓'],[45,'45+'],[50,'50+']] },
-      { key:'abyssMythic2',  title:'심연 각성 신화 수 (각성자)',   sub:'신화 등급 각성 2개 이상 시 추가 효율',    opts:[[0,'2개↓'],[2,'2개+']] },
-      { key:'treas1Stage',   title:'보물던전 1 단계 (물욕)',       sub:'150 / 300단계 이상 시 추가 효율',         opts:[[0,'150↓'],[150,'150+'],[300,'300+']] },
-      { key:'treas2Stage',   title:'보물던전 2 단계 (탐욕)',       sub:'70 / 140단계 이상 시 추가 효율',          opts:[[0,'70↓'],[70,'70+'],[140,'140+']] },
-      { key:'drgPromo',      title:'드래곤 승급 단계 (용기사)',    sub:'4 / 5단계 이상 시 추가 효율',             opts:[[3,'3단↓'],[4,'4단+'],[5,'5단+']] },
-      { key:'ancGemMs',      title:'고대 보석 수 (보석학)',        sub:'17 / 19 / 21 / 24개 이상 (보석 인벤 자동연동)', opts:[[0,'17↓'],[17,'17+'],[19,'19+'],[21,'21+'],[24,'24개']] },
-      { key:'apBrkSum',      title:'고대 패시브 돌파 합 (원론)',   sub:'45 / 50돌 이상 시 추가 효율',             opts:[[40,'45↓'],[45,'45+'],[50,'50돌']] },
-      { key:'apAwkSum',      title:'고대 패시브 각성 합 (극한)',   sub:'8 / 10 / 15각 이상 시 추가 효율',         opts:[[6,'8↓'],[8,'8+'],[10,'10+'],[15,'15각']] },
-      { key:'titleTier',     title:'장착 칭호 등급 (명성)',        sub:'불멸 / 천상 / 절대 / 기원 등급',          opts:[[0,'미달'],[1,'불멸'],[2,'천상'],[3,'절대'],[4,'기원']] },
-      { key:'gaehwaDays',    title:'개화 출석 일수 (개화)',        sub:'15 / 20 / 25 / 30일 이상 시 추가 효율',   opts:[[0,'15↓'],[15,'15일+'],[20,'20일+'],[25,'25일+'],[30,'30일+']] },
-      { key:'abyssAllTier',  title:'심연장식 전체 등급 (심연돌파)',sub:'4부위 올 영원 / 올 불멸 / 올 천상',       opts:[[0,'미달'],[1,'올영원'],[2,'올불멸'],[3,'올천상']] },
-      { key:'runeSoloStage', title:'룬 던전 1인 클리어 (일기당천)',sub:'200 / 250 / 300단계 1인 클리어',          opts:[[150,'200↓'],[200,'200단'],[250,'250단'],[300,'300단']] }
-    ];
-    const autoInfo = `<div style="background:rgba(16,185,129,0.12); border:1px solid #34d399; border-radius:9px; padding:8px 11px; margin-bottom:10px; font-size:11.5px; color:#d1fae5; line-height:1.5;">
-      <strong>인벤토리 자동 연동 중:</strong> 영원 연마(${msCtx.refScytheMs}/${msCtx.refOrbMs}/${msCtx.refAccMs}강 · 합 ${msCtx.refSumMs}) · 고대 코어(${msCtx.ancCoreMs}개) · 불멸 룬(${msCtx.immCollectMs}종) · 크림슨(${msCtx.crimsonAwk}각) · 몬카 돌파합(${msCtx.mcardBrkSum})
-    </div>`;
-    innerBodyHtml = autoInfo + condDefs.map(d => {
-      const cur = msCondState[d.key] ?? 0;
-      return `<div class="cond-modal-row">
-        <div class="cond-modal-label">${d.title}<small>${d.sub}</small></div>
-        <div class="seg-pill-row">${d.opts.map(([v, lbl]) => `<button type="button" class="seg-pill-btn ${cur === v ? 'active' : ''}" onclick="setMsCondValue('${d.key}', ${v})">${lbl}</button>`).join('')}</div>
-      </div>`;
+  const list = MAGIC_STONE_DB.filter(m => m.part === msModalTab);
+  const innerBodyHtml = `<div class="ms-editor-grid">${list.map(ms => {
+    const curTier = msOwnedMap[ms.id] || '';
+    const tiers = ms.kind === 'common' ? MS_TIER_ORDER : ['unique', 'legend', 'mythic', 'ancient'];
+    const info = curTier ? getMagicStoneEffInfo(ms, curTier, msCtx) : null;
+    const hasImmRune = ms.runeId ? ownedRunes.has(ms.runeId) : true;
+    const runeTag = ms.runeId
+      ? `<span class="mini-tag" style="background:${hasImmRune ? '#059669' : '#475569'}; color:#fff;">${hasImmRune ? '불멸룬 보유' : '룬 미보유'}</span>`
+      : `<span class="mini-tag" style="background:#0284c7; color:#fff;">공용</span>`;
+    const tierBtns = tiers.map(t => {
+      const tm = MS_TIER_META[t];
+      const act = curTier === t;
+      return `<button type="button" class="ms-tier-btn mst-${t} ${act ? 'active' : ''}" onclick="setOwnedMagicStoneTier('${ms.id}','${t}')">${tm.kr}</button>`;
     }).join('');
-  } else {
-    const list = MAGIC_STONE_DB.filter(m => m.part === msModalTab);
-    innerBodyHtml = `<div class="ms-editor-grid">${list.map(ms => {
-      const curTier = msOwnedMap[ms.id] || '';
-      const tiers = ms.kind === 'common' ? MS_TIER_ORDER : ['unique', 'legend', 'mythic', 'ancient'];
-      const info = curTier ? getMagicStoneEffInfo(ms, curTier, msCtx) : null;
-      const hasImmRune = ms.runeId ? ownedRunes.has(ms.runeId) : true;
-      const runeTag = ms.runeId
-        ? `<span class="mini-tag" style="background:${hasImmRune ? '#059669' : '#475569'}; color:#fff;">${hasImmRune ? '불멸룬 보유' : '룬 미보유'}</span>`
-        : `<span class="mini-tag" style="background:#0284c7; color:#fff;">공용</span>`;
-      const tierBtns = tiers.map(t => {
-        const tm = MS_TIER_META[t];
-        const act = curTier === t;
-        return `<button type="button" class="ms-tier-btn mst-${t} ${act ? 'active' : ''}" onclick="setOwnedMagicStoneTier('${ms.id}','${t}')">${tm.kr}</button>`;
-      }).join('');
 
-      return `<div class="ms-editor-card ${curTier ? 'is-owned mst-' + curTier : ''}">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:5px;">
-          <strong style="font-size:13px; color:#ffffff;">${ms.name}</strong>
-          <div style="display:flex; align-items:center; gap:4px;">
-            ${runeTag}
-            ${curTier ? `<button type="button" onclick="setOwnedMagicStoneTier('${ms.id}','')" style="background:none; border:none; color:#f87171; font-size:11px; font-weight:900; cursor:pointer; padding:0 3px;" title="해제">✕</button>` : ''}
-          </div>
+    return `<div class="ms-editor-card ${curTier ? 'is-owned mst-' + curTier : ''}">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:5px;">
+        <strong style="font-size:13px; color:#ffffff;">${ms.name}</strong>
+        <div style="display:flex; align-items:center; gap:4px;">
+          ${runeTag}
+          ${curTier ? `<button type="button" onclick="setOwnedMagicStoneTier('${ms.id}','')" style="background:none; border:none; color:#f87171; font-size:11px; font-weight:900; cursor:pointer; padding:0 3px;" title="해제">✕</button>` : ''}
         </div>
-        <div style="font-size:10.5px; color:${info ? (info.valid ? '#fde047' : '#94a3b8') : '#94a3b8'}; min-height:15px;">
-          ${info ? info.label + (info.extraTags?.length ? ` · ${info.extraTags[0]}` : '') : ms.desc}
-        </div>
-        <div class="ms-tier-btn-row ${ms.kind === 'common' ? 'is-7' : 'is-4'}">${tierBtns}</div>
-      </div>`;
-    }).join('')}</div>`;
-  }
+      </div>
+      <div style="font-size:10.5px; color:${info ? (info.valid ? '#fde047' : '#94a3b8') : '#94a3b8'}; min-height:15px;">
+        ${info ? info.label + (info.extraTags?.length ? ` · ${info.extraTags[0]}` : '') : ms.desc}
+      </div>
+      <div class="ms-tier-btn-row ${ms.kind === 'common' ? 'is-7' : 'is-4'}">${tierBtns}</div>
+    </div>`;
+  }).join('')}</div>`;
 
   // 1) 모달 영역 갱신
   const tabsEl = document.getElementById('ms_modal_tabs_bar');
@@ -1146,6 +1414,7 @@ function renderMsModalContent() {
               <span>마법석 반영</span>
               <div class="ios-sw-track"><div class="ios-sw-thumb"></div></div>
             </div>
+            <button type="button" class="seg-pill-btn" onclick="openRuneCondModal('ms')" style="border-color:#a855f7; color:#e9d5ff;">마법석 조건 설정 ➔</button>
             <button type="button" class="seg-pill-btn" onclick="applyMsBatchPreset('unique')">전부 특급</button>
             <button type="button" class="seg-pill-btn" onclick="applyMsBatchPreset('legend')">전부 전설</button>
             <button type="button" class="seg-pill-btn" onclick="applyMsBatchPreset('mythic')">전부 신화</button>
@@ -1158,7 +1427,7 @@ function renderMsModalContent() {
       </div>
       <div class="step-section-divider">
         <span class="step-num-badge" style="border-color:#a855f7; color:#e9d5ff; background:#3b0764;">STEP 3.1</span>
-        <span class="step-section-title">마법석 인벤토리 스크린샷 자동 스캔</span>
+        <span class="step-section-title">마법석 인벤토리 · 도감 스크린샷 자동 스캔</span>
         <span class="ss-beta-pill">BETA</span>
       </div>
       <div class="ss-inline-box" id="ss_inline_box_ms"
@@ -1181,38 +1450,16 @@ function renderMsModalContent() {
         </div>
         <div class="ss-inline-status" id="ss_inline_status_ms"></div>
       </div>`;
-        if (typeof injectInlineScannerExamples === 'function') injectInlineScannerExamples();
+    if (typeof injectInlineScannerExamples === 'function') injectInlineScannerExamples();
+    if (preserveScroll) {
+      const nextInlineBox = step3MsPanel.querySelector('.acc-scroll-box');
+      if (nextInlineBox) nextInlineBox.scrollTop = prevInlineScroll;
     }
-}
-
-// ==================== 마법석 스크린샷 자동 스캐너 (전 기종 tb.h 비례 4열×2줄 8칸 · 이름 우선 판별) ====================
-function ssClassifyMsGrade(border, botGlow) {
-  const bSat = border.satRatio >= 0.14;
-  const gSat = botGlow.satRatio >= 0.14 && botGlow.v >= 0.34;
-  const h = gSat ? botGlow.domH : border.domH;
-  const r = gSat ? botGlow.r : border.r;
-  const g = gSat ? botGlow.g : border.g;
-  const b = gSat ? botGlow.b : border.b;
-  const v = Math.max(border.v, botGlow.v);
-
-  if (h >= 165 && h <= 204 && b >= 115 && g >= 110) return 'ancient';  // 고대 (시안)
-  if (h >= 205 && h <= 255 && b > r + 30)           return 'advanced'; // 상급 (파랑)
-  if (h >= 260 && h <= 332 && (r + b) > 2 * g + 28) return 'unique';   // 특급 (보라)
-  if (h >= 86  && h <= 164 && g > r + 22)           return 'middle';   // 중급 (초록)
-  if (h >= 35  && h <= 72  && v >= 0.45 && r >= 125 && g >= 95) return 'legend'; // 전설 (노랑·금색)
-  if ((h <= 34 || h >= 333) && v >= 0.42 && r >= 130 && (r - b) >= 40) return 'mythic'; // 신화 (주황·빨강)
-  if (bSat && border.domH >= 35 && border.domH <= 72 && border.v >= 0.45) return 'legend';
-  return 'normal'; // 하급 (갈색)
-}
-
-function ssClassifyMsPartHint(center) {
-  const h = center.domH;
-  if (h >= 155 && h <= 200) return 'armor';
-  if (h >= 96  && h <= 154) return 'neck';
-  if (h >= 201 && h <= 255) return 'emblem';
-  if (h >= 256 && h <= 332) return 'abyss';
-  if (h >= 16  && h <= 58 && center.g > center.b + 25) return 'ring';
-  return 'weapon';
+  }
+  if (preserveScroll) {
+    if (bodyEl) bodyEl.scrollTop = prevModalScroll;
+    if (Math.abs(window.scrollY - prevWinY) > 2) window.scrollTo(0, prevWinY);
+  }
 }
 
 // ==================== 마법석 스크린샷 자동 스캐너 (스킬/영웅식 2-랜드마크 락온 · 전 기종 4×2 8칸) ====================
@@ -1587,13 +1834,66 @@ function ssExtractMsNameOcrCanvas(imgObj, cell, cardW) {
   return out;
 }
 
+// 마법석 도감(사전) 자물쇠 정밀 판별: 중앙 자물쇠 영역을 제외한 외곽 90분위 밝기(outerP90) + 중앙 자물쇠 대비 측정
+function ssIsMsDictCellLocked(imgObj, cell) {
+  const { data, w, h } = imgObj;
+  const x1 = Math.max(0, Math.round(cell.x + cell.w * 0.05));
+  const x2 = Math.min(w - 1, Math.round(cell.x + cell.w * 0.95));
+  const y1 = Math.max(0, Math.round(cell.y + cell.h * 0.05));
+  const y2 = Math.min(h - 1, Math.round(cell.y + cell.h * 0.95));
+  const lx1 = cell.x + cell.w * 0.30, lx2 = cell.x + cell.w * 0.70;
+  const ly1 = cell.y + cell.h * 0.28, ly2 = cell.y + cell.h * 0.78;
+
+  const outerLums = [];
+  const centerLums = [];
+  let lockGoldWhite = 0, centerTot = 0;
+
+  for (let y = y1; y <= y2; y += 2) {
+    for (let x = x1; x <= x2; x += 2) {
+      const i = (y * w + x) * 4;
+      const r = data[i], g = data[i + 1], b = data[i + 2];
+      const mx = Math.max(r, g, b);
+      if (x >= lx1 && x <= lx2 && y >= ly1 && y <= ly2) {
+        centerLums.push(mx);
+        centerTot++;
+        if (mx >= 165 && r >= 145 && g >= 130) lockGoldWhite++;
+      } else {
+        outerLums.push(mx);
+      }
+    }
+  }
+  if (!outerLums.length) return true;
+  outerLums.sort((a, b) => a - b);
+  centerLums.sort((a, b) => a - b);
+  const outerP90 = outerLums[Math.min(outerLums.length - 1, Math.floor(outerLums.length * 0.90))];
+  const centerP95 = centerLums.length ? centerLums[Math.min(centerLums.length - 1, Math.floor(centerLums.length * 0.95))] : 0;
+  const lockRatio = lockGoldWhite / Math.max(1, centerTot);
+
+  // 잠긴 카드는 어두운 막으로 외곽 최대 밝기(outerP90)가 급감하고, 중앙에 밝은 금/흰색 자물쇠가 도드라짐
+  return (outerP90 < 138) || (outerP90 < 164 && lockRatio >= 0.045 && (centerP95 - outerP90) >= 24);
+}
+
+// 인게임 [마법석 사전 ▸ ALL 탭] 292칸 고정 순서 생성 (하·중·상 공용 12×3 + 특·전·신·고 64×4)
+function ssBuildMsDictFullSeq() {
+  const seq = [];
+  const commons = MAGIC_STONE_DB.filter(m => m.kind === 'common');
+  ['normal', 'middle', 'advanced'].forEach(t => {
+    commons.forEach(m => seq.push({ tier: t, ms: m }));
+  });
+  ['unique', 'legend', 'mythic', 'ancient'].forEach(t => {
+    MAGIC_STONE_DB.forEach(m => seq.push({ tier: t, ms: m }));
+  });
+  return seq;
+}
+
 async function scanMagicStoneImages(imgObjs) {
   const isDictMode = (typeof SS_SCANNER !== 'undefined' && SS_SCANNER.opts.msScanSource === 'dict');
   const korWorker = await ssGetOcrWorker('kor');
   const foundMap = new Map();
   const debugCanvases = [];
+  const dictSeq = isDictMode ? ssBuildMsDictFullSeq() : null;
 
-  // 로마자 II / Ⅱ / 11 / ㅣㅣ 정규화 (저주 II, 성좌 II, 모험가 II 100% 인식)
+  // 로마자 II / Ⅱ / 11 / ㅣㅣ 정규화
   const cleanTxt = s => (s || '')
     .replace(/[Ⅱ]+/g, '2')
     .replace(/(ii|ll|11|ㅣㅣ|\|\|)/gi, '2')
@@ -1621,12 +1921,11 @@ async function scanMagicStoneImages(imgObjs) {
   for (let fi = 0; fi < imgObjs.length; fi++) {
     setScannerProgress(
       16 + (fi / imgObjs.length) * 78,
-      `마법석 ${isDictMode ? '도감(8×3)' : '인벤토리(4×2)'} 분석 중 (${fi + 1}/${imgObjs.length}장)`,
-      isDictMode ? '룬 사전 방식 8열 락온 + 자물쇠 판별 + 이름 OCR + 7등급 판별' : '모달 락온 + 4열×2줄(8칸) + 이름 OCR + 7등급 판별'
+      `마법석 ${isDictMode ? '도감(8열)' : '인벤토리(4×2)'} 분석 중 (${fi + 1}/${imgObjs.length}장)`,
+      isDictMode ? '8열 격자 + 292칸 시퀀스 정렬 + 외곽 밝기 자물쇠 판별' : '모달 락온 + 4열×2줄(8칸) + 이름 OCR + 7등급 판별'
     );
     const imgObj = imgObjs[fi];
 
-    let cells = [], cardW = 0;
     if (isDictMode) {
       const tb = ssTrimLetterbox(imgObj);
       const isFullLandscape = (tb.w / Math.max(1, tb.h)) >= 1.20;
@@ -1635,16 +1934,125 @@ async function scanMagicStoneImages(imgObjs) {
         : { roiX1: 0.01, roiX2: 0.99, roiY1: 0.01, roiY2: 0.99 };
       const grid = ssDetectPeriodicGrid(imgObj, {
         roiX1: rb.roiX1, roiX2: rb.roiX2, roiY1: rb.roiY1, roiY2: rb.roiY2,
-        nCols: 8, cardFillRatio: 0.86, rowThresh: 0.22,
-        minH_ratio: 0.82, maxH_ratio: 1.52, squareCard: true, squareAspect: 1.0, estRowH_ratio: 1.26
+        nCols: 8, cardFillRatio: 0.86, bgDistSq: 520, rowThresh: 0.14, cellFillMin: 0.14,
+        minH_ratio: 0.78, maxH_ratio: 1.55, squareCard: true, squareAspect: 1.0, estRowH_ratio: 1.24
       });
-      cells = grid.cells;
-      cardW = grid.cardW || (cells[0]?.w || 64);
-    } else {
-      const det = ssDetectMs4x2Cards(imgObj);
-      cells = det.cells;
-      cardW = det.cardW;
+      const cells = grid.cells;
+      const cardW = grid.cardW || (cells[0]?.w || 64);
+      if (!cells.length) continue;
+
+      const obs = cells.map(cell => {
+        const border  = ssSampleBorderStats(imgObj.data, imgObj.w, cell);
+        const botGlow = ssSampleRegionStats(imgObj.data, imgObj.w, cell.x + cell.w * 0.14, cell.y + cell.h * 0.72, cell.x + cell.w * 0.86, cell.y + cell.h * 0.94, 2);
+        const center  = ssSampleRegionStats(imgObj.data, imgObj.w, cell.x + cell.w * 0.22, cell.y + cell.h * 0.18, cell.x + cell.w * 0.78, cell.y + cell.h * 0.72, 2);
+        const tier    = ssClassifyMsGrade(border, botGlow);
+        const partHint = ssClassifyMsPartHint(center);
+        const locked  = ssIsMsDictCellLocked(imgObj, cell);
+        return { cell, gPos: cell.rIdx * 8 + cell.cIdx, tier, partHint, locked };
+      });
+
+      // 해금된 카드 중 최대 6개를 앵커로 샘플 OCR -> 292칸 시퀀스 락온 (속도 4배↑ · 정확도 극대화)
+      const unlockedObs = obs.filter(o => !o.locked);
+      const anchorPool = unlockedObs.length ? unlockedObs : obs;
+      const anchorIndices = [];
+      const sampleN = Math.min(6, anchorPool.length);
+      for (let k = 0; k < sampleN; k++) {
+        const idx = Math.round((k / Math.max(1, sampleN - 1)) * (anchorPool.length - 1));
+        if (!anchorIndices.includes(idx)) anchorIndices.push(idx);
+      }
+
+      const anchorMatches = [];
+      for (const ai of anchorIndices) {
+        const o = anchorPool[ai];
+        try {
+          const nameCv = ssCropTextForOcr(imgObj, o.cell.x - 4, o.cell.y + o.cell.h + 1, o.cell.w + 8, Math.round(o.cell.h * 0.32), 3, 145);
+          const r1 = await korWorker.recognize(nameCv);
+          const m = matchMsByName(r1?.data?.text || '', o.partHint);
+          if (m) {
+            dictSeq.forEach((ref, sIdx) => {
+              if (ref.ms.id === m.ms.id && ref.tier === o.tier) {
+                anchorMatches.push({ gPos: o.gPos, seqIdx: sIdx, score: m.score });
+              }
+            });
+          }
+        } catch (e) {}
+      }
+
+      let bestOff = 0, bestScore = -1e9, bestMatchRate = 0;
+      for (let off = 0; off < dictSeq.length; off++) {
+        let sc = (off % 8 === 0) ? 0.35 : 0;
+        let hits = 0, validCnt = 0;
+        for (const o of obs) {
+          const sIdx = off + o.gPos;
+          if (sIdx >= dictSeq.length) { sc -= 4.0; continue; }
+          validCnt++;
+          const ref = dictSeq[sIdx];
+          const tOk = (ref.tier === o.tier);
+          const pOk = (ref.ms.part === o.partHint);
+          sc += tOk ? 3.5 : -2.6;
+          sc += pOk ? 2.2 : -0.7;
+          if (tOk || pOk) hits += (tOk ? 0.65 : 0) + (pOk ? 0.35 : 0);
+        }
+        anchorMatches.forEach(a => { if (a.seqIdx - a.gPos === off) sc += 10.0 * a.score; });
+        if (validCnt > 0 && sc > bestScore) {
+          bestScore = sc;
+          bestOff = off;
+          bestMatchRate = hits / validCnt;
+        }
+      }
+
+      const dbgBoxes = [];
+      if (bestMatchRate >= 0.55) {
+        // ALL 탭 시퀀스 매칭 성공 -> 전 행(1~4줄) 100% 정렬 반영
+        for (const o of obs) {
+          const ref = dictSeq[bestOff + o.gPos];
+          if (!ref) continue;
+          if (o.locked) {
+            dbgBoxes.push({ ...o.cell, color: '#64748b', label: '🔒' });
+            continue;
+          }
+          const prev = foundMap.get(ref.ms.id);
+          const cropUrl = ssCropThumbDataUrl(imgObj.canvas, o.cell, 64, 64);
+          if (!prev || MS_TIER_RANK[ref.tier] > MS_TIER_RANK[prev.tier]) {
+            foundMap.set(ref.ms.id, { ms: ref.ms, tier: ref.tier, conf: 0.96, cropUrl });
+          }
+          dbgBoxes.push({ ...o.cell, color: '#34d399', label: `${MS_TIER_META[ref.tier].kr} ${ref.ms.name.slice(0, 3)}` });
+        }
+      } else {
+        // 부위 필터 탭 등 ALL 탭이 아닌 경우 개별 OCR 폴백
+        for (const o of obs) {
+          if (o.locked) {
+            dbgBoxes.push({ ...o.cell, color: '#64748b', label: '🔒' });
+            continue;
+          }
+          let matched = null;
+          try {
+            const nameCv = ssCropTextForOcr(imgObj, o.cell.x - 4, o.cell.y + o.cell.h + 1, o.cell.w + 8, Math.round(o.cell.h * 0.32), 3, 145);
+            const r1 = await korWorker.recognize(nameCv);
+            matched = matchMsByName(r1?.data?.text || '', o.partHint);
+          } catch (e) {}
+          if (matched) {
+            const ms = matched.ms;
+            const fixedTier = (ms.kind === 'ded' && MS_TIER_RANK[o.tier] < MS_TIER_RANK.unique) ? 'unique' : o.tier;
+            const prev = foundMap.get(ms.id);
+            const cropUrl = ssCropThumbDataUrl(imgObj.canvas, o.cell, 64, 64);
+            if (!prev || MS_TIER_RANK[fixedTier] > MS_TIER_RANK[prev.tier]) {
+              foundMap.set(ms.id, { ms, tier: fixedTier, conf: matched.score, cropUrl });
+            }
+            dbgBoxes.push({ ...o.cell, color: '#34d399', label: `${MS_TIER_META[fixedTier].kr} ${ms.name.slice(0, 3)}` });
+          } else {
+            dbgBoxes.push({ ...o.cell, color: '#f59e0b', label: '?' });
+          }
+        }
+      }
+      debugCanvases.push(ssMakeDebugCanvas(imgObj, dbgBoxes));
+      continue;
     }
+
+    // [인벤토리 4×2 모드]
+    const det = ssDetectMs4x2Cards(imgObj);
+    const cells = det.cells;
+    const cardW = det.cardW;
     if (!cells.length) continue;
 
     const dbgBoxes = [];
@@ -1652,46 +2060,21 @@ async function scanMagicStoneImages(imgObjs) {
       const border  = ssSampleBorderStats(imgObj.data, imgObj.w, cell);
       const botGlow = ssSampleRegionStats(imgObj.data, imgObj.w, cell.x + cell.w * 0.14, cell.y + cell.h * 0.72, cell.x + cell.w * 0.86, cell.y + cell.h * 0.94, 2);
       const center  = ssSampleRegionStats(imgObj.data, imgObj.w, cell.x + cell.w * 0.26, cell.y + cell.h * 0.22, cell.x + cell.w * 0.74, cell.y + cell.h * 0.72, 2);
-
-      // 도감 모드: 룬 사전과 동일하게 자물쇠/어두운 미보유 칸 자동 스킵
-      if (isDictMode) {
-        const overall = ssSampleRegionStats(imgObj.data, imgObj.w, cell.x + cell.w * 0.10, cell.y + cell.h * 0.10, cell.x + cell.w * 0.90, cell.y + cell.h * 0.90, 2);
-        const lockCtr = ssSampleRegionStats(imgObj.data, imgObj.w, cell.x + cell.w * 0.34, cell.y + cell.h * 0.22, cell.x + cell.w * 0.66, cell.y + cell.h * 0.58, 1);
-        const isLocked = (overall.v < 0.44 || (overall.v < 0.54 && lockCtr.whiteRatio > 0.045));
-        if (isLocked) {
-          dbgBoxes.push({ ...cell, color: '#64748b', label: '🔒' });
-          continue;
-        }
-      }
-
       const tier = ssClassifyMsGrade(border, botGlow);
       const partHint = ssClassifyMsPartHint(center);
 
       let matched = null;
       try {
-        if (isDictMode) {
-          const nameCv1 = ssCropTextForOcr(imgObj, cell.x - 4, cell.y + cell.h + 1, cell.w + 8, Math.round(cell.h * 0.32), 3, 145);
-          const r1 = await korWorker.recognize(nameCv1);
+        const ocrCv1 = ssExtractMsNameOcrCanvas(imgObj, cell, cardW);
+        if (ocrCv1) {
+          const r1 = await korWorker.recognize(ocrCv1);
           matched = matchMsByName(r1?.data?.text || '', partHint);
-          if (!matched) {
-            const nameCv2 = ssExtractMsNameOcrCanvas(imgObj, cell, cardW);
-            if (nameCv2) {
-              const r2 = await korWorker.recognize(nameCv2);
-              matched = matchMsByName(r2?.data?.text || '', partHint);
-            }
-          }
-        } else {
-          const ocrCv1 = ssExtractMsNameOcrCanvas(imgObj, cell, cardW);
-          if (ocrCv1) {
-            const r1 = await korWorker.recognize(ocrCv1);
-            matched = matchMsByName(r1?.data?.text || '', partHint);
-          }
-          if (!matched) {
-            const padX = Math.max(8, Math.round(cardW * 0.08));
-            const ocrCv2 = ssCropTextForOcr(imgObj, cell.x - padX, cell.y + cell.h + 2, cardW + padX * 2, Math.round(cardW * 0.30), 3, 145);
-            const r2 = await korWorker.recognize(ocrCv2);
-            matched = matchMsByName(r2?.data?.text || '', partHint);
-          }
+        }
+        if (!matched) {
+          const padX = Math.max(8, Math.round(cardW * 0.08));
+          const ocrCv2 = ssCropTextForOcr(imgObj, cell.x - padX, cell.y + cell.h + 2, cardW + padX * 2, Math.round(cardW * 0.30), 3, 145);
+          const r2 = await korWorker.recognize(ocrCv2);
+          matched = matchMsByName(r2?.data?.text || '', partHint);
         }
       } catch (e) {}
 

@@ -697,6 +697,9 @@
     "소울커넥트 보유 보석 스캔 (2열 × 4줄 총 8개 · 숫자 고정밀 OCR)": "Scan de Gems do Soul Connect (2×4 = 8 cards · OCR de alta precisão)",
     "[소울커넥트 ▸ 커넥트 ▸ 보석 탭]": "[Soul Connect ▸ Connect ▸ Gem Tab]",
     "위쪽이 잘리지 않게 상단에 맞춰 2×4(총 8개)가 보이도록": "Alinhe ao topo sem cortar para mostrar 2×4 (8 Gems) inteiras",
+    "촬영해 주세요. 하급·중급은 자동 스킵되며, 동일 스펙 고대 보석 누락 방지를 위해": "na captura. Common/Uncommon são puladas automaticamente e, para evitar omitir Ancient Gems com atributos idênticos,",
+    "반드시 이전 스샷과 같은 보석이 겹치지 않게": "certifique-se de que nenhuma Gem do print anterior se sobreponha",
+    "촬영해 주세요! (불가피하게 겹친 보석은 검수 화면에서 ✕ 삭제)": "ao capturar! (Se alguma Gem acabar se sobrepondo, remova-a com ✕ na tela de revisão)",
     "촬영해 주세요. 하급·중급은 자동 스킵되며,": "na captura. Common/Uncommon são puladas automaticamente e",
     "맨 밑 촬영 시 윗줄이 겹쳐도 중복 줄은 자동 제외": "linhas repetidas na captura final são descartadas automaticamente",
     "됩니다.": ".",
@@ -707,7 +710,7 @@
     "위쪽이 잘리지 않게 상단 1줄에 딱 맞춰 촬영해 주세요. (신화 이하 자동 제외)": "Alinhe exatamente na 1ª linha superior sem cortes. (Mythic e abaixo são ignorados)",
     "코어 도감 촬영 예시": "Exemplo de Screenshot — Core Codex",
     "위쪽이 잘리지 않게 상단 1줄에 딱 맞춰 스크롤하며 촬영해 주세요.": "Role e capture alinhando exatamente na 1ª linha superior sem cortes.",
-    "보유 보석 촬영 예시": "Exemplo de Screenshot — Owned Gems",
+    "보유 보석 촬영 예시": "Exemplo de Print de Gems Possuídas",
     "위쪽이 잘리지 않게 상단에 맞춰 2×4(총 8개)가 뜨게 촬영해 주세요. (겹친 줄 자동 제외)": "Alinhe ao topo sem cortes mostrando 2×4 (8 Gems). (Linhas sobrepostas são removidas)",
     "(클릭 시 크게 보기)": "(clique para ampliar)",
     "(클릭하여 확대)": "(clique para ampliar)",
@@ -986,6 +989,14 @@
     "만 단위 환산:": "Conversão (10K):",
     "방치 보상(/h · /m):": "Recompensa Idle (/h · /m):",
     "단위(문자)": "unidade",
-    "단위 환산: aprox.": "Conversão de Unidade: aprox."
+    "단위 환산: aprox.": "Conversão de Unidade: aprox.",
+    "인게임 스크린샷 자동 스캔 (스킬 · 영웅 · 룬 · 마법석 · 코어 · 보석)": "Scanner Automático de Prints (Skills · Heroes · Runes · Magic Stones · Cores · Gems)",
+    "위쪽이 잘리지 않게 2×4(총 8개)가 이전 스샷과 겹치지 않도록 촬영해 주세요.": "Capture 2×4 (8 gems) sem cortar o topo e sem sobrepor o print anterior.",
+    "동일 옵션 고대 보석이 여러 개일 때 누락되는 것을 막기 위해 자동 겹침 제외를 적용하지 않습니다.": "A remoção automática de duplicatas está desativada para não omitir Ancient Gems com atributos idênticos.",
+    "이전 스샷과 같은 보석이 겹치지 않게 스크롤하여 촬영": "Role a tela para não sobrepor gems do print anterior",
+    "보유 보석 고정밀 분석 중": "Analisando Gems Possuídas",
+    "[보석]탭 기준 2×4 격자 락온 + 3-Pass 다수결 OCR": "Aba [Gems] grade 2×4 + OCR por maioria em 3 passadas",
+    "4차 전직·드래곤 Lv.100·혼합 열쇠 안내": "Tier 4 · Dragon Lv.100 · Guia de Chaves Mistas",
+    "인벤토리 직업/속성/보유도감 자동 연동": "Sincronizado com Classe/Elemento/Códice do Inventário"
   }
 }

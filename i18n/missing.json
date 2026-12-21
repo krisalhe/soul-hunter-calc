@@ -1,12 +1,12 @@
 {
-  "_generatedAt": "2026-12-18T18:06:47.746Z",
-  "_langChecked": "en",
+  "_generatedAt": "2026-12-21T14:18:47.704Z",
+  "_langChecked": "pt-BR",
   "_summary": {
-    "glossaryEntries": 5612,
-    "totalUniqueHtmlStrings": 1454,
-    "fullyTranslated": 1435,
-    "partiallyTranslated": 2,
-    "remainingWithKorean": 19
+    "glossaryEntries": 6696,
+    "totalUniqueHtmlStrings": 1463,
+    "fullyTranslated": 1428,
+    "partiallyTranslated": 15,
+    "remainingWithKorean": 35
   },
   "missing": {
     "붉양": {
@@ -99,15 +99,81 @@
       "pt": "",
       "en": ""
     },
+    "내 캐릭터 룬 · 마법석 발동 조건 설정": {
+      "count": 1,
+      "preview": "내 Personagem Rune · Magic Stone Ativa Condição Configurações",
+      "pt": "",
+      "en": ""
+    },
+    "버튼과 스위치 클릭 시 룬·마법석 공통 조건이 양방향 동기화되어 추천 배치도에 즉시 반영됩니다": {
+      "count": 1,
+      "preview": "버튼과 스위치 Clicar 시 Rune·Magic Stone Comum Condição이 Bilateral Sincronizar되어 Recomendado Disposição에 Na Hora Aplicar됩니다",
+      "pt": "",
+      "en": ""
+    },
+    "👑 구간 내 승급 비용(20/40/60/80레벨 돌파) 자동 합산": {
+      "count": 1,
+      "preview": "👑 Faixa 내 Promoção 비용(20/40/60/Lv.80 Breakthrough) Auto 합산",
+      "pt": "",
+      "en": ""
+    },
+    "승급 비용 포함 (Lv.20: 1.5만 / Lv.40: 6만 / Lv.60: 23.5만 / Lv.80: 85만)": {
+      "count": 1,
+      "preview": "Promoção 비용 Incluir (Lv.20: 15k / Lv.40: 60k / Lv.60: 235k / Lv.80: 850k)",
+      "pt": "",
+      "en": ""
+    },
+    "현재 레벨이 딱 20/40/60/80일 때 '이미 승급 완료함' (승급비 제외)": {
+      "count": 1,
+      "preview": "Atual Nível이 딱 20/40/60/80일 때 '이미 Promoção Concluído함' (Promoção비 Excluir)",
+      "pt": "",
+      "en": ""
+    },
+    "📊 [드래곤 육성] 레벨별 필요 드래곤의 영혼 전체 기준표 펼치기 (Lv.1 ~ 99)": {
+      "count": 1,
+      "preview": "📊 [Dragon Evoluir] Nível별 Necessário Dragon Souls Todos Base표 Expandir (Lv.1 ~ 99)",
+      "pt": "",
+      "en": ""
+    },
+    "팁:": {
+      "count": 1,
+      "preview": "팁:",
+      "pt": "",
+      "en": ""
+    },
     "UR 등급 (70점 · 인챈트 공격력 +20억%)": {
       "count": 1,
-      "preview": "UR Grade (70 pts · Enchant ATK +20억%)",
+      "preview": "UR Raridade (70 pts · Enchant ATK +20억%)",
       "pt": "",
       "en": ""
     },
     "SSR 등급 (65점 · 인챈트 공격력 +1억%)": {
       "count": 1,
-      "preview": "SSR Grade (65 pts · Enchant ATK +1억%)",
+      "preview": "SSR Raridade (65 pts · Enchant ATK +1억%)",
+      "pt": "",
+      "en": ""
+    },
+    "현재 탭 전체 비우기": {
+      "count": 1,
+      "preview": "Atual 탭 Limpar Tudo",
+      "pt": "",
+      "en": ""
+    },
+    "내 캐릭터 룬 · 마법석 발동 조건 맞추기": {
+      "count": 1,
+      "preview": "내 Personagem Rune · Magic Stone Ativa Condição 맞추기",
+      "pt": "",
+      "en": ""
+    },
+    "룬과 마법석 발동 조건을 한 곳에서 통합 관리합니다": {
+      "count": 1,
+      "preview": "룬과 Magic Stone Ativa Condição을 한 곳에서 통합 관리합니다",
+      "pt": "",
+      "en": ""
+    },
+    "내 캐릭터 룬 · 마법석 스펙 조건": {
+      "count": 1,
+      "preview": "내 Personagem Rune · Magic Stone Specs Condição",
       "pt": "",
       "en": ""
     },
@@ -117,9 +183,39 @@
       "pt": "",
       "en": ""
     },
+    "엘리시아 · 오버드라이브 · 가호 · 연마(15~18강) · 출혈 · 보던 · 마법석 추가 조건 통합 관리": {
+      "count": 1,
+      "preview": "Elysia · Overdrive · Blessing · Refinement(15~+18) · Bleed · 보던 · Magic Stone Adicionar Condição 통합 관리",
+      "pt": "",
+      "en": ""
+    },
     "딤": {
       "count": 1,
       "preview": "딤",
+      "pt": "",
+      "en": ""
+    },
+    "카드형": {
+      "count": 1,
+      "preview": "Card형",
+      "pt": "",
+      "en": ""
+    },
+    "한눈에 표": {
+      "count": 1,
+      "preview": "한눈에 표",
+      "pt": "",
+      "en": ""
+    },
+    "전체 종합 순위 보기 방식": {
+      "count": 1,
+      "preview": "Ranking Geral Ver 방식",
+      "pt": "",
+      "en": ""
+    },
+    "빨간": {
+      "count": 1,
+      "preview": "빨간",
       "pt": "",
       "en": ""
     }

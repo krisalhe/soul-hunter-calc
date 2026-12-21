@@ -326,6 +326,14 @@
     "특급": "Epic",
     "원소돌파": "BT Elemental",
     "한국어 (원본)": "Coreano (Original)",
-    "한국어 (Original)": "Coreano (Original)"
+    "한국어 (Original)": "Coreano (Original)",
+    "팁:": "Dica:",
+    "UR 등급 (70점 · 인챈트 공격력 +20억%)": "Raridade UR (70 pts · Enchant ATK +2B%)",
+    "SSR 등급 (65점 · 인챈트 공격력 +1억%)": "Raridade SSR (65 pts · Enchant ATK +100M%)",
+    "현재 등급 비우기": "Limpar Raridade Atual",
+    "코어 전체 비우기": "Limpar Todos os Cores",
+    "현재 탭 전체 비우기": "Limpar Aba Atual",
+    "룬 전체 비우기": "Limpar Todas as Runes",
+    "진단실 전체 비우기": "Limpar Diagnóstico"
   }
 }

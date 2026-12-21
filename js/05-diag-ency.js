@@ -2,7 +2,7 @@
   // [SECTION 17] 구글 스타일 통합 검색 & 단일 클린 초기화
   // =========================================================================
   const GLOBAL_SEARCH_INDEX = [
-    { title:"인게임 스크린샷 자동 스캐너 (BETA · 스킬·영웅·룬·코어·보석)", cat:"스샷 자동입력", badge:"grade-ancient", keywords:"스크린샷 스샷 스캔 자동입력 OCR 사진 업로드 스킬 영웅 룬 코어 보석 인벤토리", action:()=>{ openScreenshotScanner('skill'); } },
+    { title:"인게임 스크린샷 자동 스캐너 (BETA · 스킬·영웅·룬·마법석·코어·보석)", cat:"스샷 자동입력", badge:"grade-ancient", keywords:"스크린샷 스샷 스캔 자동입력 OCR 사진 업로드 스킬 영웅 룬 마법석 코어 보석 인벤토리", action:()=>{ openScreenshotScanner('skill'); } },
     { title:"스킬 & 영웅 자동 추천 도우미 v.2.0.0 (유니온·상태이상·종결비교)",  cat:"🛠️ 세팅 도우미", badge:"grade-eternal", keywords:"스킬 영웅 추천 덱 편성 자동추천 상태이상 화상 감전 혼돈 루비 세리아 케인 엘리시아 솔라리스 과성장", action:()=>{ switchMainMode('helpers'); openDeepCalculator('tab-deck'); } },
     { title:"🔷 기본 특성(CP) 세팅 도우미 v.1.0.0 (기본 · 스킬 · 영웅 자동 배분)", cat:"🛠️ 세팅 도우미", badge:"grade-ancient", keywords:"기본특성 CP 특성 포인트 25 40 60 80 모든피해량 성장특성 사신 아크메이지 다크로드", action:()=>{ switchMainMode('helpers'); openDeepCalculator('tab-btrait'); } },
     { title:"수호신 도감 계산 도우미 v.1.0.0 (14종 달성도 & 목표 재화)", cat:"🛠️ 세팅 도우미", badge:"grade-eternal", keywords:"수호신 도감 백화린 적운영 녹티스 녹티아 카이온 오멘 카르미나 루시엘 아자엘 아우렐 녹티엘 세라핀 카밀라 연나래 달성도 증표 잠재 강화서", action:()=>{ switchMainMode('helpers'); openDeepCalculator('tab-guardian-book'); } },
@@ -19,7 +19,7 @@
     { title:"[종합 공략] 캐릭터 성장 기초 (훈련 · 특성 CP · 속성 · 가호)", cat:"종합 공략", badge:"grade-eternal", keywords:"성장 공략 훈련 특성 CP 속성강화 가호 어빌리티 VIP 멤버십", action:()=>{ openEncyclopediaArticle('ency_growth_basic'); } },
     { title:"[종합 공략] 뉴비 초반 직업 · 블루다이아 · 픽업 기초", cat:"종합 공략", badge:"grade-ancient", keywords:"뉴비 초반 사신 직변 블루다이아 픽업 공용 직업 속성", action:()=>{ openEncyclopediaArticle('ency_newbie_start'); } },
     { title:"내 세팅 진단 & 스테이지 돌파 예측기 (1-1~1510-50)", cat:"진단 시뮬레이터", badge:"grade-eternal", keywords:"스테이지 보스 체력 방어력 돌파 몇배 세팅 비교 내세팅 고칠게 룬 소울 특성 예측", action:()=>{ openStageDiagView(); } },
-    { title:"🛡️ 룬 착용 도우미 v.1.5.1", cat:"🛠️ 세팅 도우미", badge:"grade-immortal", keywords:"룬 방어구 반지 목걸이 엠블렘 심연장식 무기 천상 명황 과성장 마녀 토테미즘", action:()=>{ switchMainMode('helpers'); openRuneHelperView(); } },
+    { title:"🛡️ 룬 & 마법석 착용 도우미 v.1.5.1", cat:"🛠️ 세팅 도우미", badge:"grade-immortal", keywords:"룬 마법석 방어구 반지 목걸이 엠블렘 심연장식 무기 천상 명황 과성장 마녀 토테미즘", action:()=>{ switchMainMode('helpers'); openRuneHelperView(); } },
     { title:"🪐 소울커넥트 코어 선택 도우미 v.1.4.0", cat:"🛠️ 세팅 도우미", badge:"grade-ancient", keywords:"소울커넥트 코어 보석 하크확 하크피 도감 승급전 보스전 32P 28P", action:()=>{ switchMainMode('helpers'); openDeepCalculator('tab-connect'); } },
     { title:"🏛️ 유니온 세팅 도우미 v.1.1.0 (스킬·영웅)", cat:"🛠️ 세팅 도우미", badge:"grade-unique", keywords:"유니온 스킬유니온 영웅유니온 특수슬롯 일반슬롯 보라칸 500점 2000점 시너지", action:()=>{ switchMainMode('helpers'); openDeepCalculator('tab-union'); } },
     { title:"🌟 1차 전직 특성 자동 추천 도우미 (Lv.1~150)", cat:"🛠️ 세팅 도우미", badge:"grade-ancient", keywords:"1차 전직 특성 도우미 강화강타 각성기봉인 강타타수감소 버프효과", action:()=>{ switchMainMode('helpers'); openTraitHelperFromHub(); changeTraitTabStep(1); } },
@@ -256,15 +256,19 @@
 
     function getTopOpenModalCloseFn() {
       const modals = [
-        ['awk_1st_warn_modal_overlay', () => closeAwk1stWarnModal()],
-        ['pwa_install_modal_overlay', () => closePwaInstallModal(false)],
-        ['diag_picker_modal_overlay', () => closeDiagPickerModal()],
-        ['sc_gem_modal_overlay',      () => closeScGemModal()],
-        ['sc_cond_modal_overlay',     () => closeScCondModal()],
-        ['rune_cond_modal_overlay',   () => closeRuneCondModal()],
-        ['master_inv_modal_overlay',  () => closeMasterInventoryModal()],
-        ['toss_qr_modal_overlay',     () => closeTossQrModal()],
-        ['help_modal_overlay',        () => closeHelpModal()]
+        ['ss_example_lightbox',              () => { const lb = document.getElementById('ss_example_lightbox'); if (lb) lb.style.display = 'none'; }],
+        ['helper_cond_guide_modal_overlay',  () => closeHelperCondGuideModal(false)],
+        ['ss_scanner_modal_overlay',         () => closeScreenshotScanner()],
+        ['ms_inv_modal_overlay',             () => { if (typeof closeMsInventoryModal === 'function') closeMsInventoryModal(); }],
+        ['awk_1st_warn_modal_overlay',       () => closeAwk1stWarnModal()],
+        ['pwa_install_modal_overlay',        () => closePwaInstallModal(false)],
+        ['diag_picker_modal_overlay',        () => closeDiagPickerModal()],
+        ['sc_gem_modal_overlay',             () => closeScGemModal()],
+        ['sc_cond_modal_overlay',            () => closeScCondModal()],
+        ['rune_cond_modal_overlay',          () => closeRuneCondModal()],
+        ['master_inv_modal_overlay',         () => closeMasterInventoryModal()],
+        ['toss_qr_modal_overlay',            () => closeTossQrModal()],
+        ['help_modal_overlay',               () => closeHelpModal()]
       ];
       for (const [id, fn] of modals) {
         const el = document.getElementById(id);
@@ -355,7 +359,7 @@
         mark: { r1:[0,0,0,0,0,0], r2:new Array(18).fill(0), r3:[0,0,0,0,0,0], r4:[0,0,0,0] },
         crit: { r1:[0,0,0,0,0,0], r2:new Array(18).fill(0), r3:[0,0,0,0,0,0], r4:[0,0,0,0] }
       },
-      trait3: [null, null, null, null, null],      // 0 | 1 | 2
+      trait3: [null, null, null, null, null, null, null],      // 0 | 1 | 2 (Lv.0~60)
       trait4: [null, null, null, null, null],       // { skill, linkId } | { linkId }
       mcards: [null, null, null] // { cardId, syns: [] }
     };
@@ -385,7 +389,7 @@
           r4: (saved.trait2.crit?.r4 || def.trait2.crit.r4).slice(0, 4)
         }
       } : def.trait2,
-      trait3: Array.isArray(saved.trait3) ? saved.trait3.slice(0, 5).concat(Array(5).fill(null)).slice(0, 5) : def.trait3,
+      trait3: Array.isArray(saved.trait3) ? saved.trait3.slice(0, 7).concat(Array(7).fill(null)).slice(0, 7) : def.trait3,
       trait4: Array.isArray(saved.trait4) ? saved.trait4.slice(0, 5).concat(Array(5).fill(null)).slice(0, 5) : def.trait4,
       mcards: Array.isArray(saved.mcards) ? saved.mcards.slice(0, 3).concat([null, null, null]).slice(0, 3) : def.mcards
     };
@@ -724,7 +728,9 @@
     const r2 = (guideJob !== 'lord' || isLOther) ? [2] : [1];
     const r3 = [guideElem === 'fire' ? 0 : (guideElem === 'light' ? 1 : 2)];
     const r4 = guideJob === 'lord' ? [2, 1, 0] : [2, 1];
-    return [r0, r1, r2, r3, r4];
+    const r5 = guideJob === 'mage' ? [0] : [0, 2];
+    const r6 = [guideElem === 'fire' ? 0 : (guideElem === 'light' ? 1 : 2)];
+    return [r0, r1, r2, r3, r4, r5, r6];
   }
 
   function computeFullDiagnosisReport() {
@@ -751,7 +757,7 @@
     const t1Diff = t1Filled.length > 0 && (t1Filled.length !== recT1Ids.size || t1Filled.some(id => !recT1Ids.has(id)));
 
     const recT3 = getRecommended3rdSpecPicks();
-    const unlockT3Lvs = [0, 10, 20, 30, 40];
+    const unlockT3Lvs = [0, 10, 20, 30, 40, 50, 60];
     let t3FilledCnt = 0, t3DiffCnt = 0;
     stageDiagState.trait3.forEach((p, idx) => {
       if (currentTrait3rdLv < unlockT3Lvs[idx] || p === null) return;
@@ -976,7 +982,7 @@
       const t = st.trait2;
       out.t2 = [t.markRoot||0, t.critRoot||0, t.mark.r1, t.mark.r2, t.mark.r3, t.mark.r4, t.crit.r1, t.crit.r2, t.crit.r3, t.crit.r4];
     }
-    if (Array.isArray(st.trait3) && st.trait3.some(v => v !== null && v !== undefined)) out.t3 = st.trait3.slice(0, 5);
+    if (Array.isArray(st.trait3) && st.trait3.some(v => v !== null && v !== undefined)) out.t3 = st.trait3.slice(0, 7);
     if (Array.isArray(st.trait4) && st.trait4.some(x => x && x.linkId)) out.t4 = st.trait4.slice(0, 5).map(x => x && x.linkId ? (x.skill ? [x.linkId, x.skill] : x.linkId) : null);
     if (Array.isArray(st.mcards) && st.mcards.some(x => x && x.cardId)) out.mc = st.mcards.slice(0, 3);
     return out;
@@ -1006,7 +1012,7 @@
         crit: { r1: dg.t2[6], r2: dg.t2[7], r3: dg.t2[8], r4: dg.t2[9] }
       };
     }
-    if (Array.isArray(dg.t3)) st.trait3 = dg.t3.slice(0, 5);
+    if (Array.isArray(dg.t3)) st.trait3 = dg.t3.slice(0, 7);
     if (Array.isArray(dg.t4)) st.trait4 = dg.t4.slice(0, 5).map(v => !v ? null : (Array.isArray(v) ? { linkId: v[0], skill: v[1] || null } : { linkId: v, skill: null }));
     if (Array.isArray(dg.mc)) st.mcards = dg.mc.slice(0, 3);
     return mergeDefaultStageDiagState(st);
@@ -1237,12 +1243,12 @@
 
   function copyRecTrait3ToDiag() {
     const rec = getRecommended3rdSpecPicks();
-    const uLvs = [0, 10, 20, 30, 40];
+    const uLvs = [0, 10, 20, 30, 40, 50, 60];
     stageDiagState.trait3 = uLvs.map((lv, i) => currentTrait3rdLv >= lv ? rec[i][0] : null);
     renderStageDiagAll();
     triggerAutoSave();
   }
-  function clearDiagTrait3() { stageDiagState.trait3 = [null, null, null, null, null]; renderStageDiagAll(); triggerAutoSave(); }
+  function clearDiagTrait3() { stageDiagState.trait3 = [null, null, null, null, null, null, null]; renderStageDiagAll(); triggerAutoSave(); }
 
   function copyRecTrait4ToDiag() {
     const rec = guideJob === 'reaper'
@@ -1570,7 +1576,9 @@
         { lv:10, cols:[`모든 ${guideJob==='reaper'?'강타':(guideJob==='mage'?'스킬':'영웅스킬')} 피해 +200%`, guideJob==='reaper'?'스킬 1% ➔ 강타 5% 전환':'강타 1% ➔ 주력 5% 전환', guideJob==='lord'?'스킬 1% ➔ 영웅스킬 5% 전환':'영웅스킬 1% ➔ 주력 5% 전환'] },
         { lv:20, cols:['모든 피해량 +150%', '최대 중첩 50% 이상 시 모피증 +200%', '최대 중첩 시 모피증 +400%'] },
         { lv:30, cols:['번개·어둠 1% ➔ 화염 5% 전환', '화염·어둠 1% ➔ 번개 5% 전환', '화염·번개 1% ➔ 어둠 5% 전환'] },
-        { lv:40, cols:['획득 확률 +20% / 증폭 +250%', '획득 확률 -20% / 증폭 +1,000%', '최대 중첩 -30 / 증폭 +1,500%'] }
+        { lv:40, cols:['획득 확률 +20% / 증폭 +250%', '획득 확률 -20% / 증폭 +1,000%', '최대 중첩 -30 / 증폭 +1,500%'] },
+        { lv:50, cols:['최대 중첩 +70% · 중첩당 피해 +1,500% (곱)', '속성 버프 획득 시 +1개 추가 획득', '최대 중첩 시 모든 피해량 +2,000% (곱)'] },
+        { lv:60, cols:['최대 중첩 시 화염 속성 피해 +10,000% (곱)', '최대 중첩 시 번개 속성 피해 +10,000% (곱)', '최대 중첩 시 어둠 속성 피해 +10,000% (곱)'] }
       ];
       const b3 = rep.t3DiffCnt > 0
         ? `<div class="diag-alert-banner"><div><strong style="color:#fde047; font-size:13.5px;">3차 특화 추천 변경사항 발생 (${rep.t3DiffCnt}개 구간 차이 감지)</strong></div><button type="button" class="diag-goto-btn" onclick="openTraitHelperFromHub(); changeTraitTabStep(3);">3차 특화 추천표 보기 ➔</button></div>`
@@ -2237,6 +2245,92 @@
     document.getElementById('ency_detail_subtitle').innerText = art.subtitle;
     document.getElementById('ency_detail_card').style.borderLeftColor = art.accent || '#34d399';
     document.getElementById('ency_detail_body').innerHTML = art.html;
+    if (articleKey === 'ency_treasure_usage') updateTreasure3EffSim();
+  }
+
+  function updateTreasure3EffSim() {
+    const outEl = document.getElementById('t3_eff_sim_table_wrap');
+    const tipEl = document.getElementById('t3_eff_sim_verdict');
+    if (!outEl) return;
+
+    const j3Rew = Math.max(1, parseInt(document.getElementById('t3sim_j3_rew')?.value || '8900', 10) || 8900);
+    const apRew = Math.max(1, parseInt(document.getElementById('t3sim_ap_rew')?.value || '1919', 10) || 1919);
+    const curJ3 = Math.max(40, Math.min(54, parseInt(document.getElementById('t3sim_cur_j3')?.value || '50', 10) || 50));
+
+    const j3Tbl = (typeof JOB3_COST_TABLE !== 'undefined') ? JOB3_COST_TABLE : {
+      40:500000, 41:600000, 42:700000, 43:800000, 44:900000,
+      45:1050000, 46:1200000, 47:1350000, 48:1500000, 49:1650000,
+      50:1850000, 51:2050000, 52:2250000, 53:2450000, 54:2650000
+    };
+    let needJ3 = 0;
+    for (let lv = curJ3; lv < 55; lv++) needJ3 += (j3Tbl[lv] || 0);
+
+    const k1Exact = 400000 / apRew,  k1 = Math.ceil(k1Exact);
+    const k2Exact = 750000 / apRew,  k2 = Math.ceil(k2Exact);
+    const k3Exact = 1500000 / apRew, k3 = Math.ceil(k3Exact);
+    const kJ3Exact = needJ3 / j3Rew, kJ3 = Math.ceil(kJ3Exact);
+
+    const eff1 = Math.pow(72.7,  100 / k1Exact);
+    const eff2 = Math.pow(80.3,  100 / k2Exact);
+    const eff3 = Math.pow(173.0, 100 / k3Exact);
+
+    const fmtX = (v) => v >= 10000
+      ? `약 ${formatKoreanNumber(Math.round(v))}배`
+      : `×${v.toLocaleString(undefined, { maximumFractionDigits: v >= 100 ? 0 : 2 })}배`;
+
+    const beat2 = Math.pow(80.3,  kJ3Exact / k2Exact);
+    const beat3 = Math.pow(173.0, kJ3Exact / k3Exact);
+
+    outEl.innerHTML = `<div class="custom-table-container" style="margin-top:0;">
+      <table class="custom-table" style="font-size:12.5px;">
+        <thead>
+          <tr>
+            <th style="text-align:left;">투자 구간</th>
+            <th>필요 재화</th>
+            <th>필요 보던3 열쇠</th>
+            <th>구간 상승 배율</th>
+            <th>열쇠 100개당 효율</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-align:left; font-weight:900;">1순위 · 5고패 올 1각 (10돌➔1각)</td>
+            <td>고대의 돌 40만</td>
+            <td><strong style="color:#6ee7b7;">${k1.toLocaleString()}개</strong></td>
+            <td style="color:#34d399; font-weight:900;">×72.7배</td>
+            <td style="color:#fde047; font-weight:900;">${fmtX(eff1)} (압도적 1티어)</td>
+          </tr>
+          <tr>
+            <td style="text-align:left; font-weight:900;">2순위 · 5고패 올 2각 (1각➔2각)</td>
+            <td>고대의 돌 75만</td>
+            <td><strong style="color:#7dd3fc;">${k2.toLocaleString()}개</strong></td>
+            <td style="color:#38bdf8; font-weight:900;">×80.3배</td>
+            <td style="color:#38bdf8; font-weight:900;">${fmtX(eff2)} (2티어)</td>
+          </tr>
+          <tr>
+            <td style="text-align:left; font-weight:900;">3순위 · 5고패 올 3각 (2각➔3각)</td>
+            <td>고대의 돌 150만</td>
+            <td><strong style="color:#d8b4fe;">${k3.toLocaleString()}개</strong></td>
+            <td style="color:#c084fc; font-weight:900;">×173.0배</td>
+            <td style="color:#c084fc; font-weight:900;">${fmtX(eff3)} (3티어)</td>
+          </tr>
+          <tr>
+            <td style="text-align:left; font-weight:900;">비교 · 3차 Lv.${curJ3} ➔ Lv.55</td>
+            <td>절망의 정수 ${formatKoreanNumber(needJ3)}</td>
+            <td><strong style="color:#fda4af;">${kJ3.toLocaleString()}개</strong></td>
+            <td colspan="2" style="text-align:left; font-size:12px;">
+              올 2각 역전 시 <strong style="color:#fde047;">${fmtX(beat2)}</strong> / 올 3각 역전 시 <strong style="color:#38bdf8;">${fmtX(beat3)}</strong> 이상 필요
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>`;
+
+    if (tipEl) {
+      tipEl.innerHTML = `<strong>[내 스펙 기준 추천 결론 (3차 Lv.${curJ3} ➔ Lv.55 vs 5고패 각성)]</strong><br>
+        1. <strong>5고패 올 1각(${k1.toLocaleString()}열쇠 · ×72.7배) ➔ 올 2각(${k2.toLocaleString()}열쇠 · ×80.3배)</strong>은 3차 Lv.55 대비 효율이 압도적이므로 예외 없이 최우선 투자하세요.<br>
+        2. <strong>5고패 올 3각(${k3.toLocaleString()}열쇠 · ×173배) vs 3차 Lv.${curJ3}➔55(${kJ3.toLocaleString()}열쇠):</strong> 3차 Lv.55 구간 총 상승폭이 <strong>${fmtX(beat3)} 미만</strong>이라면 <strong>5고패 올 3각(근원관통·원소창조 ➔ 고대의 기억 마무리)</strong>을 먼저 끝내는 것이 유리합니다.`;
+    }
   }
 
   function getEncyclopediaArticleData(key) {
@@ -2698,17 +2792,43 @@
         </div>
 
         <div class="ency-block" style="border-left-color:#f43f5e;">
-          <h3>3. 보물던전 3차 사용처 (3차 Lv.45 ➔ 소울 소탕권[36단+!] ➔ 드래곤 ➔ 몬카/고대의 돌)</h3>
+          <h3>3. 보물던전 3차 사용처 (3차 Lv.45 ➔ 소울 소탕권[36단+!] ➔ 고패 각성 ➔ 3차 Lv.55)</h3>
           <div class="ency-callout warn" style="margin-top:4px;">
-            <strong>[보물던전 3 핵심 효율 컷!]</strong> <strong>소울 소탕권</strong>은 <code>1~35단계</code>에서 소탕당 <strong>2개</strong>, <strong style="color:#fde047;">36~89단계에서 3개</strong>씩 줍니다! 반드시 <strong>36단계 이상 달성 후</strong> 소울 소탕권에 투자하세요!
+            <strong>[보물던전 3 핵심 효율 컷!]</strong> <strong>소울 소탕권</strong>은 <code>1~35단계</code>에서 소탕당 <strong>2개</strong>, <strong style="color:#fde047;">36~89단계에서 3개</strong>씩 줍니다! 반드시 <strong>36단계 이상 달성 후</strong> 소울 소탕권에 투자하세요!<br>
+            ※ ${resIcon('res_dragon_glyph.png')}<strong>드래곤 문양 조각</strong>은 보물던전 2에서 수급 가능하므로 <strong>보물던전 3에서는 선택하지 마세요!</strong>
           </div>
           <ul class="ency-list">
-            <li><strong>보물던전 3 구성품:</strong> 절망의 정수 · 소울 소탕권 · ${resIcon('res_dragon_glyph.png')}드래곤 문양 조각 · 드래곤의 영혼 · 몬스터 정수 · ${resIcon('ancient_stone.png')}고대의 돌</li>
+            <li><strong>보물던전 3 핵심 구성품:</strong> 절망의 정수 · 소울 소탕권 · ${resIcon('ancient_stone.png')}고대의 돌 · 드래곤의 영혼 · 몬스터 정수 <small style="color:#94a3b8;">(드래곤 문양 조각 제외)</small></li>
             <li><strong style="color:#fda4af;">[1단계 · 3차 Lv.45까지]</strong> 우선 <strong>절망의 정수</strong>를 선택해 3차 전직 Lv.45까지 빠르게 올립니다.</li>
             <li><strong style="color:#7dd3fc;">[2단계 · 3차 Lv.45 이후 최우선]</strong> 36단계 이상에서 <strong>소울 소탕권(3개/회)</strong>에 집중해 <strong>고대 소울(코어) 6슬롯 종결</strong>을 먼저 맞춥니다.</li>
-            <li><strong style="color:#fde047;">[3단계 · 고대 소울 완성 후]</strong> <strong>드래곤의 영혼 / ${resIcon('res_dragon_glyph.png')}드래곤 문양 조각</strong>으로 드래곤 레벨과 문양작을 진행합니다.</li>
-            <li><strong style="color:#cbd5e1;">[4단계 · 필요 시 / 엔드 종결]</strong> <strong>몬스터 정수</strong>는 카드 필요 시 선택하며, ${resIcon('ancient_stone.png')}<strong>고대의 돌</strong>은 완전 종결(5고패 돌파/각성) 유저 전용입니다.</li>
+            <li><strong style="color:#c084fc;">[3단계 · 고대 소울 완성 후]</strong> ${resIcon('ancient_stone.png')}<strong>고대의 돌</strong>로 <strong>5고패 올 1각 ➔ 올 2각</strong>을 최우선으로 올린 뒤, 아래 심화 비교표에 따라 <strong>고패 올 3각 / 3차 Lv.55</strong>를 선택합니다.</li>
+            <li><strong style="color:#fde047;">[필요 시 선택]</strong> <strong>드래곤의 영혼</strong>(승급 컷·마법석 [용기사] 조건 직전 부족분 보충)과 <strong>몬스터 정수</strong>(카드 필요 시)는 본인 상황에 맞춰 필요할 때만 유동적으로 선택하세요.</li>
           </ul>
+        </div>
+
+        <div class="ency-block" style="border-left-color:#38bdf8;">
+          <h3>4. [심화] 보물던전 3 엔드 효율 비교 (5고패 각성 vs 3차 전직 Lv.55)</h3>
+          <div class="ency-callout tip" style="margin-top:4px;">
+            <strong>[핵심 요약]</strong> 고대 소울 6슬롯 완성 후에는 3차 Lv.55를 바로 달리기보다 <strong>5고패 올 1각 ➔ 올 2각</strong>을 먼저 끝내는 것이 열쇠 대비 효율이 압도적으로 높습니다. 아래 입력칸에 본인 보물던전 3 보상량을 넣으면 즉시 비교됩니다.
+          </div>
+
+          <div class="grid-3" style="gap:8px; background:#0b1120; border:1px solid #334155; border-radius:10px; padding:10px 12px; margin-bottom:12px;">
+            <div>
+              <label style="font-size:11.5px; color:#fda4af;">보던3 1회당 절망의 정수</label>
+              <input type="number" id="t3sim_j3_rew" value="8900" min="1" step="100" oninput="updateTreasure3EffSim()" style="padding:6px 8px; font-size:13px; font-weight:800; color:#fde047;">
+            </div>
+            <div>
+              <label style="font-size:11.5px; color:#67e8f9;">보던3 1회당 고대의 돌</label>
+              <input type="number" id="t3sim_ap_rew" value="1919" min="1" step="50" oninput="updateTreasure3EffSim()" style="padding:6px 8px; font-size:13px; font-weight:800; color:#67e8f9;">
+            </div>
+            <div>
+              <label style="font-size:11.5px; color:#cbd5e1;">현재 3차 전직 레벨 (40~54)</label>
+              <input type="number" id="t3sim_cur_j3" value="50" min="40" max="54" oninput="updateTreasure3EffSim()" style="padding:6px 8px; font-size:13px; font-weight:800; color:#ffffff;">
+            </div>
+          </div>
+
+          <div id="t3_eff_sim_table_wrap" style="margin-bottom:12px;"></div>
+          <div id="t3_eff_sim_verdict" class="ency-callout gold" style="margin-bottom:0;"></div>
         </div>
 
         <div class="ency-jump-bar">

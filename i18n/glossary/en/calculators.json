@@ -428,6 +428,18 @@
     "마리 차감 ·": "deducted ·",
     "더 높아야 합니다.": "must be higher.",
     "더 높아야 합니다": "must be higher",
-    "각": "each"
+    "각": "each",
+    "Lv.1~100 + 승급 반영 · 붉양님 데이터": "Lv.1–100 + Promotion included",
+    "👑 구간 내 승급 비용(20/40/60/80레벨 돌파) 자동 합산": "👑 Auto-include promotion costs (Lv.20 / 40 / 60 / 80 breakthroughs)",
+    "승급 비용 포함 (Lv.20: 1.5만 / Lv.40: 6만 / Lv.60: 23.5만 / Lv.80: 85만)": "Include promotion cost (Lv.20: 15k / Lv.40: 60k / Lv.60: 235k / Lv.80: 850k)",
+    "현재 레벨이 딱 20/40/60/80일 때 '이미 승급 완료함' (승급비 제외)": "If current level is exactly 20/40/60/80, 'Already promoted' (exclude promotion cost)",
+    "📊 [드래곤 육성] 레벨별 필요 드래곤의 영혼 전체 기준표 펼치기 (Lv.1 ~ 99)": "📊 [Dragon Growth] Expand Full Required Dragon Souls Table (Lv.1 ~ 99)",
+    "수호신 잠재능력": "Guardian Potential",
+    "(25,000 증표 ➔ 1만 강화석 고정 교환)": "(25,000 Tokens ➔ 10k Enhancement Stones fixed exchange)",
+    "구간 총 필요:": "Range Total Needed:",
+    "보유 강화석:": "Owned Enhancement Stones:",
+    "보유 증표:": "Owned Tokens:",
+    "추가 필요 증표": "Additional Tokens Needed",
+    "증표 기준)": "Tokens per run)"
   }
 }

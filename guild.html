@@ -240,12 +240,13 @@
     .roster-switch-wrap input:checked + .roster-switch-track::after { transform: translateX(16px); background: #ffffff; }
     .opt-roster-section { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #334155; }
     .opt-roster-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-    .opt-roster-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
-    @media (max-width: 640px) { .opt-roster-grid { grid-template-columns: 1fr; } }
-    .opt-roster-card { background: #0f172a; border: 1.5px solid #334155; border-radius: 11px; padding: 11px 12px; }
+    .opt-roster-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 900px) { .opt-roster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .opt-roster-grid { grid-template-columns: 1fr; } }
+    .opt-roster-card { background: #0f172a; border: 1.5px solid #334155; border-radius: 11px; padding: 8px 10px; }
     .opt-roster-chip {
       display: inline-flex; align-items: center; gap: 4px; background: #1e293b; border: 1px solid #475569;
-      color: #f8fafc; padding: 4px 8px; border-radius: 7px; font-size: 12px; font-weight: 700; margin: 4px 4px 0 0;
+      color: #f8fafc; padding: 2.5px 6px; border-radius: 5px; font-size: 11px; font-weight: 700; margin: 2.5px 3px 0 0;
     }
     .opt-roster-leftover { margin-top: 10px; background: #0b1120; border: 1px dashed #475569; border-radius: 10px; padding: 9px 12px; font-size: 12px; color: #cbd5e1; }
     .manual-hits-box { margin-top: 12px; background: linear-gradient(135deg, rgba(16, 185, 129, 0.10) 0%, #0b1120 100%); border: 1.5px solid #10b981; border-radius: 12px; padding: 12px 14px; }
@@ -268,8 +269,8 @@
     .manual-ac-item:hover, .manual-ac-item.active { background: #1e3a8a; color: #ffffff; }
     .manual-ac-item.depleted { opacity: 0.45; }
     .manual-ac-item mark { background: none; color: #fde047; font-weight: 900; }
-    .manual-chips-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 9px; border-top: 1px dashed rgba(51, 65, 85, 0.8); }
-    .manual-hit-chip { display: inline-flex; align-items: center; gap: 5px; background: #0f172a; border: 1px solid #10b981; color: #ecfdf5; padding: 4px 9px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.15s; }
+    .manual-chips-wrap { display: flex; flex-wrap: wrap; gap: 4px; max-height: 110px; overflow-y: auto; margin-top: 10px; padding-top: 9px; border-top: 1px dashed rgba(51, 65, 85, 0.8); }
+    .manual-hit-chip { display: inline-flex; align-items: center; gap: 5px; background: #0f172a; border: 1px solid #10b981; color: #ecfdf5; padding: 2.5px 7px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; transition: all 0.15s; }
     .manual-hit-chip:hover { border-color: #f43f5e; background: rgba(244, 63, 94, 0.16); }
     .opt-roster-chip.is-manual { background: rgba(16, 185, 129, 0.16); border: 1px solid #10b981; color: #ecfdf5; cursor: pointer; }
     .opt-roster-chip.is-manual:hover { border-color: #f43f5e; background: rgba(244, 63, 94, 0.2); }
@@ -437,33 +438,6 @@
     @media (max-width: 820px) { .m-roster-2col { grid-template-columns: 1fr; } }
     .m-compact-table th { padding: 6px 6px !important; font-size: 11.5px !important; }
     .m-compact-table td { padding: 4px 6px !important; font-size: 12px !important; line-height: 1.3 !important; }
-
-    /* 2) 전 구역 편성표 / 현황판 3열 고정(6구역 = 딱 2줄) + 슬림 칩 */
-    .opt-roster-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-      gap: 8px !important;
-    }
-    @media (max-width: 900px) { .opt-roster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
-    @media (max-width: 560px) { .opt-roster-grid { grid-template-columns: 1fr !important; } }
-    .opt-roster-card { padding: 8px 10px !important; }
-    .opt-roster-chip {
-      padding: 2.5px 6px !important;
-      font-size: 11px !important;
-      margin: 2.5px 3px 0 0 !important;
-      border-radius: 5px !important;
-    }
-
-    /* 3) 이미 친 인원 기투입 칩 영역 최대 높이 제한 + 컴팩트 */
-    .manual-chips-wrap {
-      gap: 4px !important;
-      max-height: 110px;
-      overflow-y: auto;
-    }
-    .manual-hit-chip {
-      padding: 2.5px 7px !important;
-      font-size: 11px !important;
-      border-radius: 6px !important;
-    }
 
     /* 4) 타수 배분 오더 테이블 슬림화 (한 눈에 더 많이 들어오게) */
     .ord-compact-table th { padding: 7px 6px !important; font-size: 12px !important; }
@@ -637,10 +611,6 @@
     html.theme-light .container :is(div, span, label)[style*="background:rgba(15,23,42"] {
       background: #e9eff7 !important; border-color: #cbd5e1 !important; color: #0f172a !important;
     }
-    html.theme-light #btn_major_update_boost { background: #e2e8f0 !important; border-color: #94a3b8 !important; color: #1e293b !important; }
-    html.theme-light #btn_major_update_boost.is-on { background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%) !important; border-color: #b91c1c !important; color: #ffffff !important; box-shadow: 0 3px 12px rgba(220, 38, 38, 0.35) !important; }
-    html.theme-light #btn_major_update_boost.is-on span,
-    html.theme-light #btn_major_update_boost.is-on strong { color: #fef08a !important; }
     html.theme-light .compare-toggle-label { background: #dbeafe !important; border-color: #38bdf8 !important; color: #0c4a6e !important; }
 
     /* 부드러운 쿨그레이 예측 게이지 바 & 고대비 배지 */
@@ -733,6 +703,219 @@
     html.theme-light .sheet-progress-track { background: #cbd5e1 !important; border-color: #94a3b8 !important; }
     html.theme-light .chip-switch-btn.to-done { background: #dcfce7 !important; border-color: #10b981 !important; color: #065f46 !important; }
     html.theme-light .chip-switch-btn.to-plan { background: #e0f2fe !important; border-color: #0284c7 !important; color: #0369a1 !important; }
+
+    /* ==================== 📋 전체 종합 순위: 카드형 / 한눈에 표 전환 & 고가독성 테이블 ==================== */
+    .ov-view-seg {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: #0b1120;
+      border: 1.5px solid #475569;
+      border-radius: 9px;
+      padding: 2.5px;
+    }
+    .ov-view-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #94a3b8;
+      padding: 4.5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .ov-view-btn:hover:not(.active) { color: #f8fafc; }
+    .ov-view-btn.active {
+      background: linear-gradient(135deg, #0284c7, #1d4ed8);
+      border-color: #7dd3fc;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(56, 189, 248, 0.35);
+    }
+
+    .ov-table-hint {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #94a3b8;
+      margin-bottom: 8px;
+      padding: 0 2px;
+    }
+    .ov-table-wrap { border-radius: 12px; overflow-x: auto; }
+    .ov-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+    .ov-table thead th {
+      position: sticky; top: 0; z-index: 5;
+      padding: 10px 12px;
+      font-size: 12px; font-weight: 800;
+      letter-spacing: -0.2px;
+      user-select: none;
+    }
+    .ov-th-sort { cursor: pointer; transition: color 0.15s; }
+    .ov-th-sort:hover { color: #fde047 !important; }
+    .ov-sort-arrow { color: #fde047; font-size: 10px; margin-left: 2px; }
+
+    .ov-row { cursor: pointer; transition: background 0.14s ease; }
+    .ov-row:nth-child(even):not(.our-guild-row) { background: rgba(255, 255, 255, 0.02); }
+    .ov-row:hover { background: rgba(56, 189, 248, 0.10) !important; }
+    .ov-row.is-expanded { background: rgba(56, 189, 248, 0.13) !important; }
+    .ov-row td { padding: 8px 12px !important; vertical-align: middle; }
+
+    .ov-col-rank { text-align: center; }
+    .ov-rank-num { font-size: 12.5px; font-weight: 800; color: #94a3b8; }
+    .ov-rank-top10 {
+      display: inline-block; min-width: 26px; height: 22px; line-height: 20px;
+      border-radius: 6px; font-size: 11.5px; font-weight: 900;
+      background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+
+    .ov-col-name { text-align: left; min-width: 210px; }
+    .ov-name-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .ov-guild-title { font-size: 13.5px; font-weight: 800; color: #f8fafc; letter-spacing: -0.2px; }
+    .ov-guild-title.is-our { color: #fde047; }
+    .ov-main-zone-pill {
+      display: inline-flex; align-items: center; gap: 3px;
+      font-size: 10.5px; font-weight: 700; color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.72); border: 1px solid #334155;
+      padding: 1px 6px; border-radius: 5px; white-space: nowrap;
+    }
+    .ov-main-zone-pill svg { width: 12px; height: 12px; vertical-align: -1px; }
+    .ov-expand-caret { margin-left: auto; font-size: 10px; color: #64748b; padding-left: 4px; }
+
+    .ov-col-score { text-align: right; min-width: 195px; }
+    .ov-score-top { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-bottom: 4px; }
+    .ov-score-val { font-size: 13.5px; font-weight: 900; color: #f8fafc; }
+    .ov-prog-pill {
+      font-size: 10px; font-weight: 800; padding: 1px 5px; border-radius: 4px;
+      background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .ov-prog-pill.is-up { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.45); }
+    .ov-score-bar-track {
+      width: 100%; height: 6px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(71, 85, 105, 0.55); overflow: hidden;
+    }
+    .ov-score-bar-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%);
+      transition: width 0.25s ease;
+    }
+    .ov-score-bar-fill.is-top3  { background: linear-gradient(90deg, #f59e0b 0%, #fde047 100%); }
+    .ov-score-bar-fill.is-top10 { background: linear-gradient(90deg, #0ea5e9 0%, #2dd4bf 100%); }
+    .ov-score-bar-fill.is-our   { background: linear-gradient(90deg, #059669 0%, #34d399 100%); }
+
+    .ov-col-stones { text-align: right; white-space: nowrap; }
+    .ov-stones-wrap { display: inline-flex; align-items: center; justify-content: flex-end; gap: 5px; }
+    .ov-stones-val { font-size: 13px; font-weight: 800; color: #34d399; }
+    .ov-buff-pill {
+      font-size: 10px; font-weight: 900; padding: 1px 5px; border-radius: 4px;
+      background: rgba(250, 204, 21, 0.18); color: #fde047; border: 1px solid rgba(234, 179, 8, 0.5);
+    }
+
+    .ov-col-zones { text-align: center; white-space: nowrap; }
+    .ov-zones-cell { display: inline-flex; flex-direction: column; align-items: center; gap: 3px; }
+    .ov-zone-cnt-pill {
+      font-size: 11px; font-weight: 800; color: #cbd5e1;
+      background: rgba(51, 65, 85, 0.65); padding: 1px 7px; border-radius: 999px;
+    }
+    .ov-zone-cnt-pill.is-full { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); }
+    .ov-zone-badges { display: inline-flex; gap: 3.5px; align-items: center; justify-content: center; }
+    .ov-zbadge {
+      position: relative;
+      width: 22px; height: 22px;
+      border-radius: 6px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(71, 85, 105, 0.45);
+      background: rgba(15, 23, 42, 0.55);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .ov-zbadge svg { width: 14px; height: 14px; display: block; }
+    .ov-zbadge.off { opacity: 0.24; border-color: rgba(71, 85, 105, 0.3); background: rgba(15, 23, 42, 0.35); }
+    .ov-zbadge.off svg { filter: grayscale(1) !important; }
+    .ov-zbadge.on:hover { transform: scale(1.16); z-index: 3; }
+
+    /* 구역별 활성 엠블럼 컬러 (다크 모드) */
+    .ov-zbadge.on.z-ice    { background: rgba(14, 165, 233, 0.22); border-color: #38bdf8; }
+    .ov-zbadge.on.z-fire   { background: rgba(249, 115, 22, 0.22); border-color: #fb923c; }
+    .ov-zbadge.on.z-heaven { background: rgba(234, 179, 8, 0.22);  border-color: #facc15; }
+    .ov-zbadge.on.z-abyss  { background: rgba(244, 63, 94, 0.22);  border-color: #fb7185; }
+    .ov-zbadge.on.z-grass  { background: rgba(34, 197, 94, 0.22);  border-color: #4ade80; }
+    .ov-zbadge.on.z-dark   { background: rgba(168, 85, 247, 0.24); border-color: #c084fc; }
+
+    /* Top 5 점령권 강조 (글로우 + 우상단 골드 점) */
+    .ov-zbadge.on.is-top5 { border-width: 1.5px; }
+    .ov-zbadge.on.is-top5.z-ice    { box-shadow: 0 0 8px rgba(56, 189, 248, 0.55); }
+    .ov-zbadge.on.is-top5.z-fire   { box-shadow: 0 0 8px rgba(249, 115, 22, 0.55); }
+    .ov-zbadge.on.is-top5.z-heaven { box-shadow: 0 0 8px rgba(250, 204, 21, 0.6); }
+    .ov-zbadge.on.is-top5.z-abyss  { box-shadow: 0 0 8px rgba(244, 63, 94, 0.55); }
+    .ov-zbadge.on.is-top5.z-grass  { box-shadow: 0 0 8px rgba(34, 197, 94, 0.55); }
+    .ov-zbadge.on.is-top5.z-dark   { box-shadow: 0 0 8px rgba(168, 85, 247, 0.6); }
+    .ov-zbadge.on.is-top5::after {
+      content: ""; position: absolute; top: -2.5px; right: -2.5px;
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #facc15; border: 1px solid #0f172a;
+    }
+
+    /* 정찰 (점선 + 반투명) */
+    .ov-zbadge.on.is-scout { border-style: dashed; opacity: 0.58; box-shadow: none !important; }
+
+    .ov-detail-row td { padding: 0 !important; border-bottom: 1.5px solid #38bdf8 !important; }
+    .ov-detail-inner { background: #0b1120; padding: 10px 14px; text-align: left; }
+    .ov-detail-zone-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: #131d33; border: 1px solid #334155; border-radius: 7px;
+      padding: 3.5px 8px; font-size: 11.5px; color: #e2e8f0;
+    }
+    .ov-detail-zone-chip .ov-num { color: #38bdf8; font-weight: 800; }
+    .ov-detail-zone-chip small { color: #94a3b8; }
+
+    /* 라이트 모드 전용 고가독성 스타일 */
+    html.theme-light .ov-view-seg { background: #e2e8f0 !important; border-color: #94a3b8 !important; }
+    html.theme-light .ov-view-btn { color: #475569 !important; }
+    html.theme-light .ov-view-btn:hover:not(.active) { color: #0f172a !important; }
+    html.theme-light .ov-view-btn.active { background: #0284c7 !important; border-color: #0369a1 !important; color: #ffffff !important; }
+    html.theme-light .ov-table-hint { color: #475569 !important; }
+    html.theme-light .ov-row { background: #ffffff; }
+    html.theme-light .ov-row:nth-child(even):not(.our-guild-row) { background: #f8fafc; }
+    html.theme-light .ov-row:hover { background: #e0f2fe !important; }
+    html.theme-light .ov-row.is-expanded { background: #dbeafe !important; }
+    html.theme-light .ov-rank-num { color: #64748b !important; }
+    html.theme-light .ov-rank-top10 { background: #dbeafe !important; color: #0369a1 !important; border-color: #60a5fa !important; }
+    html.theme-light .ov-guild-title { color: #0f172a !important; }
+    html.theme-light .ov-guild-title.is-our { color: #065f46 !important; }
+    html.theme-light .ov-main-zone-pill { background: #f1f5f9 !important; border-color: #cbd5e1 !important; color: #334155 !important; }
+    html.theme-light .ov-score-val { color: #0f172a !important; }
+    html.theme-light .ov-prog-pill { background: #e0f2fe !important; color: #0369a1 !important; border-color: #7dd3fc !important; }
+    html.theme-light .ov-prog-pill.is-up { background: #dcfce7 !important; color: #166534 !important; border-color: #4ade80 !important; }
+    html.theme-light .ov-score-bar-track { background: #e2e8f0 !important; border-color: #cbd5e1 !important; }
+    html.theme-light .ov-stones-val { color: #047857 !important; }
+    html.theme-light .ov-buff-pill { background: #fef3c7 !important; color: #92400e !important; border-color: #f59e0b !important; }
+    html.theme-light .ov-zone-cnt-pill { background: #e2e8f0 !important; color: #334155 !important; }
+    html.theme-light .ov-zone-cnt-pill.is-full { background: #dbeafe !important; color: #0369a1 !important; border-color: #60a5fa !important; }
+    html.theme-light .ov-zbadge.off {
+      background: #f1f5f9 !important;
+      border-color: #e2e8f0 !important;
+      opacity: 0.55 !important;
+    }
+    html.theme-light .container .ov-zbadge.off svg { filter: grayscale(1) opacity(0.32) !important; }
+    html.theme-light .container .ov-zbadge.on svg  { filter: none !important; }
+    html.theme-light .ov-zbadge.on.z-ice    { background: #e0f2fe !important; border-color: #0284c7 !important; }
+    html.theme-light .ov-zbadge.on.z-fire   { background: #ffedd5 !important; border-color: #ea580c !important; }
+    html.theme-light .ov-zbadge.on.z-heaven { background: #fef9c3 !important; border-color: #ca8a04 !important; }
+    html.theme-light .ov-zbadge.on.z-abyss  { background: #ffe4e6 !important; border-color: #e11d48 !important; }
+    html.theme-light .ov-zbadge.on.z-grass  { background: #dcfce7 !important; border-color: #16a34a !important; }
+    html.theme-light .ov-zbadge.on.z-dark   { background: #f3e8ff !important; border-color: #9333ea !important; }
+    html.theme-light .ov-zbadge.on.is-top5::after { border-color: #ffffff !important; background: #eab308 !important; }
+    html.theme-light .ov-zbadge.on.is-scout { opacity: 0.62 !important; }
+    html.theme-light .ov-detail-inner { background: #f1f5f9 !important; }
+    html.theme-light .ov-detail-zone-chip { background: #ffffff !important; border-color: #cbd5e1 !important; color: #1e293b !important; }
+    html.theme-light .ov-detail-zone-chip .ov-num { color: #0369a1 !important; }
+    html.theme-light .ov-detail-zone-chip small { color: #64748b !important; }
 
     /* ==================== 6구역 1줄 정렬 그리드 (예상 커트라인 · 예상 유입 요약) ==================== */
     .zone-6col-grid {
@@ -912,6 +1095,9 @@
     <!-- 3. 미출현(0점) 존버 감시 배너 -->
     <div id="missing_lurkers_container"></div>
 
+    <!-- 3.2 전 구역 현재 등수(커트라인) 한눈에 보기 (길드원 분석 비밀번호 없이 공개) -->
+    <div id="zone_current_rank_summary_container"></div>
+
     <!-- 3.5 전 구역 강자 유입 예상 길드 목록 (플래너 비밀번호 연동 후 표시) -->
     <div id="predicted_inflow_overview_container"></div>
 
@@ -934,7 +1120,12 @@
           <span id="view_subtitle" style="font-size:12px; color:#94a3b8;">저번 주 대비 진행률(%) · 분산/몰빵/정찰 성향 태그 자동 분석</span>
         </div>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;" onclick="event.stopPropagation();">
-          <div id="zone_search_box" style="display:flex; gap:6px; flex-wrap:wrap;">
+          <div id="zone_search_box" style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <div class="ov-view-seg" id="all_view_mode_seg" role="radiogroup" aria-label="전체 종합 순위 보기 방식">
+              <button type="button" class="ov-view-btn active" id="ov_btn_card" onclick="setAllGuildViewMode('card')">카드형</button>
+              <button type="button" class="ov-view-btn" id="ov_btn_table" onclick="setAllGuildViewMode('table')">한눈에 표</button>
+            </div>
+            <input type="text" id="guildSearchInput" placeholder="길드명 검색..." onkeyup="renderAllGuildCards()" style="padding:6px 10px; font-size:12.5px;">
             <input type="text" id="guildSearchInput" placeholder="길드명 검색..." onkeyup="renderAllGuildCards()" style="padding:6px 10px; font-size:12.5px;">
             <select id="guildSortSelect" onchange="renderAllGuildCards()" style="padding:6px 10px; font-size:12.5px;">
               <option value="total">총 점수 높은 순</option>
@@ -992,6 +1183,36 @@
   const SPREADSHEET_ID = "1k5IvfxaEFlI6BKYIbHnbKIY71lxBlVN4i1UU7S1LTeY";
   const GOOGLE_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxjyf_C3Me9HLimtqH4hQ_FZ5vT6QlymFIA4F1FgRv093rTTUYzhqxEX8KwvRUlJmwB/exec";
   const SAVED_GUILDS_KEY = "shk_saved_guilds_v1";
+  const LAST_ACTIVE_GUILD_KEY = "shk_last_active_guild_v1";
+  const SAVED_MEMBER_PWS_KEY = "shk_saved_member_pws_v1";
+
+  function loadSavedMemberPwMap() {
+    try { return JSON.parse(localStorage.getItem(SAVED_MEMBER_PWS_KEY) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function getSavedMemberPw(gKey) {
+    return (gKey && loadSavedMemberPwMap()[gKey]) ? String(loadSavedMemberPwMap()[gKey]) : "";
+  }
+  function saveMemberPwToLocal(gKey, pw) {
+    if (!gKey || !pw) return;
+    const map = loadSavedMemberPwMap();
+    map[gKey] = pw;
+    try { localStorage.setItem(SAVED_MEMBER_PWS_KEY, JSON.stringify(map)); } catch (e) {}
+  }
+  function removeSavedMemberPw(e, gKey) {
+    if (e) e.stopPropagation();
+    const map = loadSavedMemberPwMap();
+    delete map[gKey];
+    try { localStorage.setItem(SAVED_MEMBER_PWS_KEY, JSON.stringify(map)); } catch (e) {}
+    renderGuildTargetPlanner();
+    if (currentGuildHubTab === 'order') renderOrderTabView();
+    if (currentGuildHubTab === 'member') renderMemberTabView();
+    showGuildToast("저장된 길드원 시트 비밀번호 기록을 삭제했습니다.");
+  }
+  function quickUnlockMemberPower(scope) {
+    const savedPw = getSavedMemberPw(OUR_GUILD_KEY);
+    if (!savedPw) { showGuildToast("⚠️ 저장된 비밀번호가 없습니다."); return; }
+    syncMemberPowerSheet(savedPw, scope);
+  }
   let isVerifyingGuildPw = false;
 
   /* ==================== 📊 단일 타겟 시트 로딩 퍼센티지 컨트롤러 (중복 표시 방지 + 100% 완료 대기) ==================== */
@@ -1227,14 +1448,24 @@
       shortName: profile.shortName || profile.guildName,
       memberWebhookUrl: profile.memberWebhookUrl || ""
     };
-    try { localStorage.setItem(SAVED_GUILDS_KEY, JSON.stringify(map)); } catch (e) {}
+    try {
+      localStorage.setItem(SAVED_GUILDS_KEY, JSON.stringify(map));
+      localStorage.setItem(LAST_ACTIVE_GUILD_KEY, profile.guildKey);
+    } catch (e) {}
     renderSavedGuildSwitchers();
   }
   function removeSavedGuildCredential(e, gKey) {
     if (e) e.stopPropagation();
     const map = loadSavedGuildsMap();
     delete map[gKey];
-    try { localStorage.setItem(SAVED_GUILDS_KEY, JSON.stringify(map)); } catch (e) {}
+    try {
+      localStorage.setItem(SAVED_GUILDS_KEY, JSON.stringify(map));
+      if (localStorage.getItem(LAST_ACTIVE_GUILD_KEY) === gKey) {
+        const restKeys = Object.keys(map);
+        if (restKeys.length > 0) localStorage.setItem(LAST_ACTIVE_GUILD_KEY, restKeys[0]);
+        else localStorage.removeItem(LAST_ACTIVE_GUILD_KEY);
+      }
+    } catch (e) {}
     renderSavedGuildSwitchers();
   }
   function quickSwitchSavedGuild(gKey) {
@@ -1409,11 +1640,14 @@
     const timeText = document.getElementById("sync_time_text");
     const now = new Date();
     const timeStr = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
-    const ended = isSeasonEnded(currentSelectedSheet);
+    const phase = getSeasonPhase(currentSelectedSheet);
     if (statusText) {
+      const phaseTxt = phase === 'final'
+        ? '스캔 완료 · 최종 결과'
+        : (phase === 'scanning' ? '쟁탈 종료 · 최종 스캔 중 (00:30 확정)' : '실시간 연동 완료');
       statusText.innerText = isFromCache
         ? `[${currentSelectedSheet || '캐시'}] 캐시 즉시 표시 · 최신화 중...`
-        : `[${currentSelectedSheet || '기본 시트'}] ${ended ? '최종 결과 로드 완료 (종료됨)' : '실시간 연동 완료'}`;
+        : `[${currentSelectedSheet || '기본 시트'}] ${phaseTxt}`;
     }
     if (timeText) timeText.innerText = isFromCache ? "(백그라운드 동기화 중)" : `(최근 동기화: ${timeStr})`;
 
@@ -1424,6 +1658,7 @@
     renderGuildTargetPlanner();
     renderZoneCutlineSummary();
     renderMissingLurkersBanner();
+    renderZoneCurrentRankSummary();
     renderPredictedInflowOverview();
     renderTagFilterChips();
     renderCurrentView();
@@ -1455,8 +1690,7 @@
       if (!c || !Array.isArray(c.seasons) || c.seasons.length === 0 || !Array.isArray(c.curRows)) return false;
       latestActiveSheetName = c.seasons[0];
       availableSeasons = c.seasons.map((sName, idx) => {
-        const ended = isSeasonEnded(sName);
-        const tag = ended ? " [종료]" : (idx === 0 ? " (최신·진행중)" : "");
+        const tag = getSeasonOptionTag(sName, idx);
         return { name: `${sName}${tag}`, sheetName: sName };
       });
       currentSelectedSheet = c.curSheet || availableSeasons[0].sheetName;
@@ -1479,6 +1713,8 @@
     const overlay = document.getElementById("gate_lock_overlay");
     const cancelBtn = document.getElementById("gate_cancel_back_btn");
     if (cancelBtn) cancelBtn.style.display = "none";
+
+    // 1) 현재 탭 세션이 있으면 그대로 복원
     if (activeGuildPw) {
       try {
         const cachedProf = JSON.parse(sessionStorage.getItem("guild_auth_profile") || "null");
@@ -1489,11 +1725,26 @@
         }
       } catch (e) {}
       verifyGatePassword(activeGuildPw, true);
-    } else {
-      if (overlay) overlay.style.display = "flex";
-      const pwInput = document.getElementById("gate_password_input");
-      if (pwInput) setTimeout(() => pwInput.focus(), 100);
+      return;
     }
+
+    // 2) 브라우저를 껐다 켠 경우: 이전에 비밀번호 입력해둔 로컬 캐시(shk_saved_guilds_v1)가 있으면 자동 입장!
+    const savedMap = loadSavedGuildsMap();
+    const lastKey = localStorage.getItem(LAST_ACTIVE_GUILD_KEY) || "";
+    const autoEntry = (lastKey && savedMap[lastKey]) ? savedMap[lastKey] : Object.values(savedMap)[0];
+    if (autoEntry && autoEntry.pw) {
+      activeGuildPw = autoEntry.pw;
+      applyGuildProfile(autoEntry);
+      if (overlay) overlay.style.display = "none";
+      tryHydrateGuildCacheInstant();
+      verifyGatePassword(autoEntry.pw, true);
+      return;
+    }
+
+    // 3) 저장된 길드 캐시가 전혀 없을 때만 비밀번호 입력창 표시
+    if (overlay) overlay.style.display = "flex";
+    const pwInput = document.getElementById("gate_password_input");
+    if (pwInput) setTimeout(() => pwInput.focus(), 100);
   }
 
   async function verifyGatePassword(overridePw = null, isSilent = false) {
@@ -1529,8 +1780,7 @@
         if (Array.isArray(json.seasons) && json.seasons.length > 0 && Array.isArray(json.curRows)) {
           latestActiveSheetName = json.seasons[0];
           availableSeasons = json.seasons.map((sName, idx) => {
-            const ended = isSeasonEnded(sName);
-            const tag = ended ? " [종료]" : (idx === 0 ? " (최신·진행중)" : "");
+            const tag = getSeasonOptionTag(sName, idx);
             return { name: `${sName}${tag}`, sheetName: sName };
           });
           currentSelectedSheet = json.curSheet || availableSeasons[0].sheetName;
@@ -1592,6 +1842,13 @@
           sessionStorage.removeItem("guild_auth_pw");
           sessionStorage.removeItem("guild_auth_profile");
           activeGuildPw = "";
+          try {
+            const sMap = loadSavedGuildsMap();
+            Object.keys(sMap).forEach(k => { if (sMap[k] && sMap[k].pw === val) delete sMap[k]; });
+            localStorage.setItem(SAVED_GUILDS_KEY, JSON.stringify(sMap));
+            localStorage.removeItem(LAST_ACTIVE_GUILD_KEY);
+          } catch (e) {}
+          renderSavedGuildSwitchers();
           document.getElementById("gate_lock_overlay").style.display = "flex";
         } else {
           alert("비밀번호가 일치하지 않습니다.");
@@ -1734,7 +1991,7 @@
 
   async function loadSingleSheetParsed(sheetName, forceFresh = false) {
     if (!sheetName) return parseSheetRows([]);
-    const ended = isSeasonEnded(sheetName);
+    const ended = (getSeasonPhase(sheetName) === 'final');
     if (!forceFresh && parsedSheetMemoryCache.has(sheetName)) {
       const cached = parsedSheetMemoryCache.get(sheetName);
       if (ended || (Date.now() - cached.ts) < 15000) return cached.parsed;
@@ -1766,12 +2023,13 @@
     return fallbackParsed;
   }
 
-  function isSeasonEnded(sheetName) {
-    if (!sheetName) return false;
+  // 3단계 상태 반환: 'live'(진행중) | 'scanning'(23:55~00:29 종료·스캔중) | 'final'(00:30~ 스캔완료·최종)
+  function getSeasonPhase(sheetName) {
+    if (!sheetName) return 'live';
     if (latestActiveSheetName && sheetName !== latestActiveSheetName) {
       const idxCur = availableSeasons.findIndex(s => s.sheetName === sheetName);
       const idxLatest = availableSeasons.findIndex(s => s.sheetName === latestActiveSheetName);
-      if (idxCur > idxLatest && idxLatest !== -1) return true;
+      if (idxCur > idxLatest && idxLatest !== -1) return 'final';
     }
     const now = new Date();
     const m = sheetName.match(/(?:(\d{2,4})년\s*)?(\d{1,2})월\s*(\d{1,2})주차/);
@@ -1779,28 +2037,45 @@
       let yr = m[1] ? parseInt(m[1], 10) : now.getFullYear();
       if (yr < 100) yr += 2000;
       const mo = parseInt(m[2], 10), wk = parseInt(m[3], 10);
+      // scanner.py와 100% 동일한 목요일 기준 주차 → 해당 주 일요일 계산
       const firstDay = new Date(yr, mo - 1, 1);
-      const firstSunOffset = (7 - firstDay.getDay()) % 7;
-      const baseSunDate = (firstDay.getDay() === 0) ? (1 + wk * 7) : (1 + firstSunOffset + (wk - 1) * 7);
-      const deadline = new Date(yr, mo - 1, baseSunDate, 23, 50, 0);
-      if (now.getTime() >= deadline.getTime()) return true;
+      const firstThuDate = 1 + (4 - firstDay.getDay() + 7) % 7;
+      const baseSunDate = firstThuDate + (wk - 1) * 7 + 3;
+      const battleEnd = new Date(yr, mo - 1, baseSunDate, 23, 55, 0);      // 일요일 23:55 종료~스캔중
+      const scanDone  = new Date(yr, mo - 1, baseSunDate + 1, 0, 30, 0);   // 월요일 00:30 스캔완료 최종
+      if (now.getTime() >= scanDone.getTime()) return 'final';
+      if (now.getTime() >= battleEnd.getTime()) return 'scanning';
+      return 'live';
     }
-    if (now.getDay() === 0 && (now.getHours() > 23 || (now.getHours() === 23 && now.getMinutes() >= 50))) return true;
-    return false;
+    if (now.getDay() === 0 && (now.getHours() > 23 || (now.getHours() === 23 && now.getMinutes() >= 55))) return 'scanning';
+    return 'live';
+  }
+
+  function isSeasonEnded(sheetName) {
+    return getSeasonPhase(sheetName) !== 'live';
+  }
+
+  function getSeasonOptionTag(sheetName, idx) {
+    const phase = getSeasonPhase(sheetName);
+    if (phase === 'final') return " [최종]";
+    if (phase === 'scanning') return " [종료·스캔중]";
+    return idx === 0 ? " (최신·진행중)" : "";
   }
 
   function isPredictionFrozenWeek(sheetName) {
     if (!sheetName) return false;
     if (latestActiveSheetName && sheetName === latestActiveSheetName) return false;
-    return isSeasonEnded(sheetName);
+    return getSeasonPhase(sheetName) === 'final';
   }
 
   const ACC_STATE_KEY = 'shk_guild_acc_state_v1';
   let guildAccCollapsed = {
     ref_guild_calib_box: true,
     guild_target_planner_box: false,
+    opt_roster_acc_box: false,
     zone_cutline_card_box: false,
     missing_lurkers_card_box: false,
+    zone_current_rank_card_box: false,
     predicted_inflow_card_box: false,
     main_viewer_card: false
   };
@@ -1822,23 +2097,29 @@
   function updateSeasonEndBadgeUI() {
     const badgeEl = document.getElementById("season_end_status_badge");
     const liveDot = document.getElementById("sync_live_dot");
-    const ended = isSeasonEnded(currentSelectedSheet);
+    const phase = getSeasonPhase(currentSelectedSheet);
     if (badgeEl) {
-      if (ended) {
+      if (phase === 'final') {
         badgeEl.style.background = "rgba(239, 68, 68, 0.18)";
         badgeEl.style.borderColor = "#ef4444";
         badgeEl.style.color = "#fca5a5";
-        badgeEl.innerText = `마감 완료 (일요일 23:50 종료)`;
+        badgeEl.innerText = "스캔 완료 · 최종 확정 (00:30 마감)";
+      } else if (phase === 'scanning') {
+        badgeEl.style.background = "rgba(245, 158, 11, 0.22)";
+        badgeEl.style.borderColor = "#f59e0b";
+        badgeEl.style.color = "#fde047";
+        badgeEl.innerText = "쟁탈 종료 · 최종 스캔 중 (00:30 확정)";
       } else {
         badgeEl.style.background = "rgba(16, 185, 129, 0.18)";
         badgeEl.style.borderColor = "#10b981";
         badgeEl.style.color = "#6ee7b7";
-        badgeEl.innerText = `진행 중 (일요일 23:50 마감)`;
+        badgeEl.innerText = "진행 중 (일요일 23:55 종료)";
       }
     }
     if (liveDot) {
-      liveDot.style.background = ended ? "#ef4444" : "#10b981";
-      liveDot.style.boxShadow = ended ? "0 0 8px #ef4444" : "0 0 8px #10b981";
+      const col = phase === 'final' ? "#ef4444" : (phase === 'scanning' ? "#f59e0b" : "#10b981");
+      liveDot.style.background = col;
+      liveDot.style.boxShadow = `0 0 8px ${col}`;
     }
   }
 
@@ -1879,8 +2160,7 @@
       validSheets.reverse();
       latestActiveSheetName = validSheets[0].sheetName;
       availableSeasons = validSheets.map((item, idx) => {
-        const ended = isSeasonEnded(item.sheetName);
-        return { name: `${item.sheetName}${ended ? " [종료]" : (idx === 0 ? " (최신·진행중)" : "")}`, sheetName: item.sheetName };
+        return { name: `${item.sheetName}${getSeasonOptionTag(item.sheetName, idx)}`, sheetName: item.sheetName };
       });
     } else {
       availableSeasons = [{ name: "26년 11월 2주차 [종료]", sheetName: "26년 11월 2주차" }];
@@ -2145,7 +2425,7 @@
       return `<div onclick="switchZoneView('${zk}')" style="background:#0f172a; border:1.5px solid ${isEasy ? '#10b981' : '#334155'}; border-radius:11px; padding:10px 10px; cursor:pointer; font-size:11.5px; box-shadow:${isEasy ? '0 0 14px rgba(16,185,129,0.25)' : 'none'}; transition:all 0.2s;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; padding-bottom:5px; border-bottom:1px solid #1e293b; gap:4px;">
           <strong style="color:#ffffff; font-size:13px; display:inline-flex; align-items:center; gap:4px;">${cfg.icon} ${cfg.name}</strong>
-          ${isEasy ? `<span style="background:#059669; color:#fef08a; font-size:10px; font-weight:800; padding:1px 5px; border-radius:4px;">🎯 최저</span>` : ''}
+          ${isEasy ? `<span class="tac-tag tag-our" style="font-size:10px; padding:1px 5px;">🎯 최저</span>` : ''}
         </div>
         <div style="background:#131d33; border:1px solid ${isEasy ? '#059669' : '#1e3a8a'}; border-radius:7px; padding:5px 7px; margin-bottom:6px;">
           <div style="display:flex; justify-content:space-between; align-items:center; font-size:10.5px; color:#93c5fd; font-weight:700;">
@@ -2212,6 +2492,107 @@
         <div class="acc-body-wrap" style="margin-top:10px; padding-top:10px;">
           <div style="display:flex; flex-wrap:wrap; gap:6px; max-height:160px; overflow-y:auto;">${itemsHtml}</div>
         </div>
+      </div>`;
+  }
+
+  let selectedCurrentCutRank = 1;
+  function onCurrentCutlineRankChange(rankVal) {
+    selectedCurrentCutRank = parseInt(rankVal, 10) || 1;
+    renderZoneCurrentRankSummary();
+  }
+
+  function renderZoneCurrentRankSummary() {
+    const box = document.getElementById("zone_current_rank_summary_container");
+    if (!box) return;
+    if (!guildDatabase || guildDatabase.length === 0) {
+      box.innerHTML = '';
+      return;
+    }
+
+    const cutRanks = [1, 2, 3, 4, 5, 10, 20, 50];
+    let easiestZone = null, lowestCurScore = Infinity;
+
+    ZONE_KEYS.forEach(zk => {
+      const list = zoneRankings[zk] || [];
+      const curSc = list[selectedCurrentCutRank - 1]?.score || 0;
+      if (curSc > 0 && curSc < lowestCurScore) {
+        lowestCurScore = curSc;
+        easiestZone = zk;
+      }
+    });
+
+    const fmtMan = (sc) => (!sc || sc <= 0) ? '-' : (sc >= 10000 ? `${(sc / 10000).toFixed(1)}만` : `${sc.toLocaleString()}`);
+
+    const cardsHtml = ZONE_KEYS.map(zk => {
+      const cfg = ZONE_CONFIG[zk];
+      const list = zoneRankings[zk] || [];
+      const isEasy = (zk === easiestZone);
+      const selEntry = list[selectedCurrentCutRank - 1] || null;
+      const curSel = selEntry ? selEntry.score : 0;
+      const curHolder = selEntry ? selEntry.guildName : '';
+      const ourEntry = list.find(x => isOurGuild(x.guildName));
+
+      const miniRowsHtml = cutRanks.map(rNum => {
+        const entry = list[rNum - 1] || null;
+        const curV = entry ? entry.score : 0;
+        const gName = entry ? entry.guildName : '';
+        const isOurs = gName && isOurGuild(gName);
+        const isSelRank = (rNum === selectedCurrentCutRank);
+        const isTierDivider = (rNum === 10);
+        const rowStyle = [
+          'display:flex; justify-content:space-between; align-items:center; padding:2px 5px; font-size:11px; gap:4px;',
+          isTierDivider ? 'margin-top:3px; padding-top:4px; border-top:1px dashed #334155;' : '',
+          isSelRank ? 'background:rgba(16,185,129,0.22); border-radius:4px; font-weight:900; color:#fde047;' : 'color:#cbd5e1;'
+        ].join(' ');
+        const scoreCell = curV > 0
+          ? `<span style="display:inline-flex; align-items:center; gap:4px; min-width:0; justify-content:flex-end;">
+               <span style="max-width:58px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:10px; color:${isOurs ? '#34d399' : '#94a3b8'}; font-weight:${isOurs ? '900' : '600'};">${escHtml(gName)}</span>
+               <strong style="color:${isSelRank ? '#fde047' : '#38bdf8'}; white-space:nowrap;">${fmtMan(curV)}</strong>
+             </span>`
+          : '<span style="color:#64748b;">-</span>';
+        return `<div style="${rowStyle}" title="${curV > 0 ? `${rNum}위 ${gName} (${curV.toLocaleString()}점)` : `${rNum}위 데이터 없음`}">
+          <span style="font-weight:800; white-space:nowrap;">${rNum}위</span>${scoreCell}
+        </div>`;
+      }).join('');
+
+      return `<div onclick="switchZoneView('${zk}')" style="background:#0f172a; border:1.5px solid ${isEasy ? '#10b981' : '#334155'}; border-radius:11px; padding:10px 10px; cursor:pointer; font-size:11.5px; box-shadow:${isEasy ? '0 0 14px rgba(16,185,129,0.25)' : 'none'}; transition:all 0.2s;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; padding-bottom:5px; border-bottom:1px solid #1e293b; gap:4px;">
+          <strong style="color:#ffffff; font-size:13px; display:inline-flex; align-items:center; gap:4px;">${cfg.icon} ${cfg.name}</strong>
+          ${isEasy ? `<span class="tac-tag tag-our" style="font-size:10px; padding:1px 5px;">🎯 최저</span>` : (ourEntry ? `<span style="background:rgba(16,185,129,0.2); color:#6ee7b7; border:1px solid #10b981; font-size:10px; font-weight:800; padding:1px 5px; border-radius:4px;">우리 ${ourEntry.rank}위</span>` : '')}
+        </div>
+        <div style="background:#131d33; border:1px solid ${isEasy ? '#059669' : '#1e3a8a'}; border-radius:7px; padding:5px 7px; margin-bottom:6px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:10.5px; color:#6ee7b7; font-weight:700;">
+            <span>📊 현재 ${selectedCurrentCutRank}위</span>
+            ${ourEntry ? `<span style="color:#fde047; font-size:10px;">우리 ${ourEntry.rank}위</span>` : `<span style="color:#94a3b8; font-size:10px;">${list.length}팀</span>`}
+          </div>
+          <div style="font-size:12.5px; color:#fde047; font-weight:900; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+            ${curSel > 0 ? `${curSel.toLocaleString()}점` : '데이터 없음'}${curHolder ? ` <small style="color:#94a3b8; font-weight:700;">(${escHtml(curHolder)})</small>` : ''}
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:1px;">${miniRowsHtml}</div>
+      </div>`;
+    }).join('');
+
+    const optionsHtml = cutRanks.map(rNum => {
+      const rewardStone = getStoneRewardByRank(rNum).toLocaleString();
+      const bonusMap = { 1: '천상·절대 +50% / 외 +30%', 2: '천상·절대 +40% / 외 +25%', 3: '천상·절대 +30% / 외 +20%', 4: '천상·절대 +25% / 외 +15%', 5: '천상·절대 +20% / 외 +10%' };
+      return `<option value="${rNum}" ${selectedCurrentCutRank === rNum ? 'selected' : ''}>📊 현재 ${rNum}위 비교 (보상 ${rewardStone}개${bonusMap[rNum] ? ' · ' + bonusMap[rNum] : ''})</option>`;
+    }).join('');
+
+    const isCol = !!guildAccCollapsed['zone_current_rank_card_box'];
+    box.innerHTML = `
+      <div id="zone_current_rank_card_box" class="${isCol ? 'acc-collapsed' : ''}" style="background:#131d33; border:1.5px solid #10b981; border-radius:12px; padding:12px 15px; margin-bottom:14px;">
+        <div class="acc-header-bar" onclick="toggleGuildSectionAccordion('zone_current_rank_card_box', 'cur_rank_acc_btn')">
+          <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+            <strong style="font-size:14.5px; color:#ffffff;">📊 전 구역 현재 등수 한눈에 보기 (1·2·3·4·5·10·20·50위)</strong>
+            <span style="font-size:11px; color:#94a3b8;">실시간 현재 점수 기준 · 초록 테두리 = 최저컷 · 클릭 시 구역 이동</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:7px;" onclick="event.stopPropagation();">
+            <select onchange="onCurrentCutlineRankChange(this.value)" style="background:#0f172a; border:1.5px solid #10b981; color:#fde047; font-weight:800; font-size:12px; padding:5px 9px; border-radius:7px; cursor:pointer;">${optionsHtml}</select>
+            <span class="acc-arrow-pill" id="cur_rank_acc_btn" onclick="toggleGuildSectionAccordion('zone_current_rank_card_box', 'cur_rank_acc_btn')">${isCol ? '펴기 ▼' : '접기 ▲'}</span>
+          </div>
+        </div>
+        <div class="acc-body-wrap zone-6col-grid">${cardsHtml}</div>
       </div>`;
   }
 
@@ -2494,11 +2875,6 @@
     if (t >= 3500000) return 1.030;
     if (t >= 2000000) return 1.045;
     return 1.060;
-  }
-
-  // 기존 코드 호환 래퍼
-  function getGuildSpecUpMultiplier(guildPrevTotal, isSeasonDone = false) {
-    return getBaseUpdateMultiplier(guildPrevTotal, isSeasonDone);
   }
 
   function updateMajorBoostBtnUI() {
@@ -2964,6 +3340,7 @@
       if (json && json.ok && Array.isArray(json.rows)) {
         memberSheetPw = pwToUse;
         sessionStorage.setItem(`member_auth_pw_${OUR_GUILD_KEY}`, pwToUse);
+        saveMemberPwToLocal(OUR_GUILD_KEY, pwToUse);
         sessionStorage.setItem("unified_member_auth_pw", pwToUse);
         sessionStorage.setItem("unified_member_profile", JSON.stringify({
           guildKey: OUR_GUILD_KEY, guildName: OUR_GUILD_NAME, shortName: OUR_GUILD_SHORT, memberWebhookUrl: MEMBER_WEBHOOK_URL
@@ -2975,6 +3352,7 @@
         errMsg = "비밀번호가 일치하지 않습니다.";
         if (inputPw !== null) alert("길드원 투력 시트 비밀번호가 일치하지 않습니다.");
         sessionStorage.removeItem(`member_auth_pw_${OUR_GUILD_KEY}`);
+        if (getSavedMemberPw(OUR_GUILD_KEY) === pwToUse) { const m = loadSavedMemberPwMap(); delete m[OUR_GUILD_KEY]; try { localStorage.setItem(SAVED_MEMBER_PWS_KEY, JSON.stringify(m)); } catch (e) {} }
         memberSheetPw = "";
         memberPowerStats.linked = false;
       }
@@ -3042,8 +3420,13 @@
   }
 
   function computeLiveSeasonProgress() {
-    if (isPredictionFrozenWeek(currentSelectedSheet) || isSeasonEnded(currentSelectedSheet)) {
-      return { frozen: true, liveProgress: 1, firepowerRatio: 1, timeProgress: 1, prevAnchorWeight: 0, phaseLabel: '마감 완료', remainHours: 0 };
+    const phase = getSeasonPhase(currentSelectedSheet);
+    if (isPredictionFrozenWeek(currentSelectedSheet) || phase !== 'live') {
+      return {
+        frozen: true, liveProgress: 1, firepowerRatio: 1, timeProgress: 1, prevAnchorWeight: 0,
+        phaseLabel: phase === 'scanning' ? '종료 · 최종 스캔 중' : '스캔 완료 · 최종',
+        remainHours: 0
+      };
     }
     const curGrandTotal = guildDatabase.reduce((s, g) => s + (g.totalScore || 0), 0);
     const prevGrandTotal = prevGuildDatabase.reduce((s, g) => s + (g.totalScore || 0), 0);
@@ -3063,15 +3446,15 @@
       remainHours = ((7 - day) * 24) - hr - (mn / 60) - (10 / 60);
     } else if (day === 5) {
       timeProgress = 0.20 + (hr / 24) * 0.10; // 금: 0.20~0.30
-      remainHours = 48 + (23.833 - (hr + mn / 60));
+      remainHours = 48 + (23.917 - (hr + mn / 60));
     } else if (day === 6) {
       timeProgress = 0.30 + (hr / 24) * 0.25; // 토: 0.30~0.55
-      remainHours = 24 + (23.833 - (hr + mn / 60));
+      remainHours = 24 + (23.917 - (hr + mn / 60));
     } else {
       // 일요일
-      remainHours = Math.max(0, (23 * 60 + 50 - minOfDay) / 60);
-      if (minOfDay >= 23 * 60 + 50) timeProgress = 1.0;
-      else if (minOfDay >= 20 * 60) timeProgress = 0.83 + ((minOfDay - 1200) / 230) * 0.16; // 20:00~23:50 -> 0.83~0.99
+      remainHours = Math.max(0, (23 * 60 + 55 - minOfDay) / 60);
+      if (minOfDay >= 23 * 60 + 55) timeProgress = 1.0;
+      else if (minOfDay >= 20 * 60) timeProgress = 0.83 + ((minOfDay - 1200) / 235) * 0.16; // 20:00~23:50 -> 0.83~0.99
       else timeProgress = 0.55 + ((hr + mn / 60) / 20) * 0.28; // 00:00~20:00 -> 0.55~0.83
     }
 
@@ -3225,7 +3608,6 @@
     if (prog.frozen || prevGuildDatabase.length === 0) { virtualSpilloverMap = result; return result; }
 
     // Step A: 기존 진입자 현실 보정 (아직 화력이 남은 기존 진입 길드 보수적 반영)
-    const existingTopUpMap = new Map();
     ZONE_KEYS.forEach(zk => {
       (zoneRankings[zk] || []).forEach(it => {
         if (isOurGuild(it.guildName)) return;
@@ -3247,7 +3629,6 @@
         }
         if (boost > 0) {
           virtualBoard[zk].set(it.guildName, it.score + boost);
-          existingTopUpMap.set(`${zk}__${it.guildName}`, boost);
         }
       });
     });
@@ -3967,7 +4348,24 @@
 
     const leftHits = leftovers.reduce((a, b) => a + b.hits, 0), leftScore = leftovers.reduce((a, b) => a + b.score, 0);
     const leftHtml = leftovers.length > 0 ? `<div class="opt-roster-leftover"><strong style="color:#fde047;">🔋 잔여 미배정 타수 (${leftHits}타 · ${leftScore.toLocaleString()}점):</strong><div style="margin-top:4px;">${leftovers.map(m => `<span class="opt-roster-chip" style="border-color:#334155;">${escHtml(m.nick)} <strong style="color:#38bdf8;">${m.hits}타</strong></span>`).join('')}</div></div>` : '';
-    return `<div class="opt-roster-section"><div class="opt-roster-head"><div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"><strong style="font-size:14.5px; color:#fff;">🗺️ 구역별 최적화 편성표 (기입 ${rosterCount}명 기준)</strong><span style="font-size:12px; color:#6ee7b7; font-weight:800;">총 배정 ${totalScore.toLocaleString()}점 (${totalHits}타)</span></div><div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;"><label class="roster-switch-wrap" style="padding:4px 9px; font-size:11px; border-color:#10b981;"><input type="checkbox" ${copyExcludeCommitted ? 'checked' : ''} onchange="toggleCopyExcludeCommitted(this.checked)"><span class="roster-switch-track"></span><span>이미 친 인원 제외</span></label><button onclick="copyOptimalRosterPlan()" class="action-btn" style="background:#059669; padding:5px 11px; font-size:12px;">오더 복사</button></div></div><div class="opt-roster-grid">${cardsHtml}</div>${leftHtml}</div>`;
+    const isOptCol = !!guildAccCollapsed['opt_roster_acc_box'];
+    return `<div id="opt_roster_acc_box" class="opt-roster-section ${isOptCol ? 'acc-collapsed' : ''}">
+      <div class="opt-roster-head acc-header-bar" style="margin-bottom:0;" onclick="toggleGuildSectionAccordion('opt_roster_acc_box', 'opt_roster_acc_btn')">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <strong style="font-size:14.5px; color:#fff;">🗺️ 구역별 최적화 편성표 (기입 ${rosterCount}명 기준)</strong>
+          <span style="font-size:12px; color:#6ee7b7; font-weight:800;">총 배정 ${totalScore.toLocaleString()}점 (${totalHits}타)</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;" onclick="event.stopPropagation();">
+          <label class="roster-switch-wrap" style="padding:4px 9px; font-size:11px; border-color:#10b981;"><input type="checkbox" ${copyExcludeCommitted ? 'checked' : ''} onchange="toggleCopyExcludeCommitted(this.checked)"><span class="roster-switch-track"></span><span>이미 친 인원 제외</span></label>
+          <button onclick="copyOptimalRosterPlan()" class="action-btn" style="background:#059669; padding:5px 11px; font-size:12px;">오더 복사</button>
+          <span class="acc-arrow-pill" id="opt_roster_acc_btn" onclick="toggleGuildSectionAccordion('opt_roster_acc_box', 'opt_roster_acc_btn')">${isOptCol ? '펴기 ▼' : '접기 ▲'}</span>
+        </div>
+      </div>
+      <div class="acc-body-wrap" style="margin-top:10px; padding-top:0; border-top:none;">
+        <div class="opt-roster-grid">${cardsHtml}</div>
+        ${leftHtml}
+      </div>
+    </div>`;
   }
 
   function copyOptimalRosterPlan() {
@@ -3981,6 +4379,14 @@
     if (!memberPowerStats.linked) {
       const isL = Boolean(memberPowerStats.loading);
       const curPct = Math.round(SheetLoader.pct || 18);
+      const savedMemPw = getSavedMemberPw(OUR_GUILD_KEY);
+      const quickChipHtml = (savedMemPw && !isL)
+        ? `<span onclick="quickUnlockMemberPower('planner')"
+            style="display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border-radius:8px; font-size:12.5px; font-weight:900; cursor:pointer; background:linear-gradient(135deg,#0284c7,#1d4ed8); border:1.5px solid #7dd3fc; color:#ffffff; box-shadow:0 3px 12px rgba(56,189,248,0.35);">
+            <span>⚡ ${escHtml(OUR_GUILD_SHORT)} 바로 연동</span>
+            <span onclick="removeSavedMemberPw(event,'${escHtml(OUR_GUILD_KEY)}')" style="color:#fda4af; font-size:11px; padding-left:3px;" title="저장 삭제">✕</span>
+          </span>`
+        : '';
       box.classList.remove('acc-collapsed');
       box.innerHTML = `
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
@@ -3988,14 +4394,17 @@
             <div style="font-size:15.5px; font-weight:900; color:#fde047;">${isL ? '⏳' : '🔒'} ${escHtml(OUR_GUILD_SHORT)} 전략 플래너 · 전 구역 예상 커트라인 &amp; 유입 예측 (${isL ? '시트 로딩중...' : '잠금'})</div>
             <div style="font-size:12px; color:#94a3b8; margin-top:2px;">${isL ? '구글 시트에서 길드원 명단과 1타 점수를 불러오는 중입니다...' : '길드원 투력 시트 비밀번호(분배 담당자 전용)를 입력하면 <strong>1·2·3·4·5·10·20·50위 예상 커트라인 · 목표 배분 · 예상 유입</strong>이 열립니다.'}</div>
           </div>
-          <form onsubmit="event.preventDefault(); unlockMemberPowerFromInput();" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <input type="password" id="member_sync_pw_input" name="password" autocomplete="current-password" enterkeyhint="go" placeholder="비밀번호 입력" ${isL ? 'disabled' : ''}
-              onkeydown="if(event.key==='Enter'||event.keyCode===13){ event.preventDefault(); unlockMemberPowerFromInput(); }"
-              style="width:145px; padding:7px 10px; font-size:13px; font-weight:700; background:#0f172a; border:1.5px solid #f59e0b; color:#fff; border-radius:8px; outline:none;">
-            <button type="submit" ${isL ? 'disabled' : ''} class="action-btn" style="background:linear-gradient(135deg,#d97706,#b45309); padding:7px 14px; font-size:12.5px;">
-              ${isL ? '⏳ 시트 로딩중...' : '🔓 연동 및 잠금 해제'}
-            </button>
-          </form>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            ${quickChipHtml}
+            <form onsubmit="event.preventDefault(); unlockMemberPowerFromInput();" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <input type="password" id="member_sync_pw_input" name="password" autocomplete="current-password" enterkeyhint="go" placeholder="비밀번호 입력" ${isL ? 'disabled' : ''}
+                onkeydown="if(event.key==='Enter'||event.keyCode===13){ event.preventDefault(); unlockMemberPowerFromInput(); }"
+                style="width:145px; padding:7px 10px; font-size:13px; font-weight:700; background:#0f172a; border:1.5px solid #f59e0b; color:#fff; border-radius:8px; outline:none;">
+              <button type="submit" ${isL ? 'disabled' : ''} class="action-btn" style="background:linear-gradient(135deg,#d97706,#b45309); padding:7px 14px; font-size:12.5px;">
+                ${isL ? '⏳ 시트 로딩중...' : '🔓 연동 및 잠금 해제'}
+              </button>
+            </form>
+          </div>
         </div>
         <div id="planner_unlock_progress_wrap" class="sheet-progress-wrap ${(isL && SheetLoader.activeKey === 'planner') ? 'show' : ''}" style="margin:10px 0 0;">
           <div class="sheet-progress-top">
@@ -4104,7 +4513,175 @@
       </div>`;
   }
 
+  let allGuildViewMode = 'card'; // 'card' | 'table'
+  let expandedOverviewGuilds = new Set();
+
+  function syncAllGuildViewToggleUI() {
+    document.getElementById('ov_btn_card')?.classList.toggle('active', allGuildViewMode === 'card');
+    document.getElementById('ov_btn_table')?.classList.toggle('active', allGuildViewMode === 'table');
+  }
+
+  function setAllGuildViewMode(mode) {
+    allGuildViewMode = (mode === 'table') ? 'table' : 'card';
+    syncAllGuildViewToggleUI();
+    saveGuildUiPrefs();
+    renderAllGuildCards();
+  }
+
+  function sortAllGuildFromHeader(sortKey) {
+    const sel = document.getElementById('guildSortSelect');
+    if (sel) sel.value = sortKey;
+    renderAllGuildCards();
+  }
+
+  function toggleOverviewGuildDetail(safeEncName) {
+    const gName = decodeURIComponent(safeEncName);
+    if (expandedOverviewGuilds.has(gName)) expandedOverviewGuilds.delete(gName);
+    else expandedOverviewGuilds.add(gName);
+    renderAllGuildCards();
+  }
+
+  // 한눈에 표 전용 경량 6구역 미니 엠블럼 SVG (defs ID 충돌 0% · 다크/라이트 공용 고대비)
+  const OV_ZONE_MINI_SVG = {
+    ice: `<svg viewBox="0 0 24 24" fill="none"><polygon points="12,2 19,9.5 12,22 5,9.5" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5" stroke-linejoin="round"/><polyline points="5.5,9.5 12,12.5 18.5,9.5" stroke="#e0f2fe" stroke-width="1.4"/><line x1="12" y1="2.5" x2="12" y2="21.5" stroke="#e0f2fe" stroke-width="1.2"/></svg>`,
+    fire: `<svg viewBox="0 0 24 24" fill="none"><path d="M12.5 2C12.5 2 6 7.8 6 13.8C6 17.8 8.8 21 12 21C15.4 21 18 17.8 18 13.8C18 11 16.5 8.6 15 7.2C15 9.8 13.6 10.8 12.6 10.8C13.6 8.2 13.4 4.8 12.5 2Z" fill="#f97316" stroke="#c2410c" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 12.2C10.5 13.8 9.8 15.2 10 16.8C10.2 18 11 18.8 12 18.8C13 18.8 13.8 18 14 16.8C14.2 15.2 13.4 13.8 12 12.2Z" fill="#fde047"/></svg>`,
+    heaven: `<svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="4.8" rx="4.8" ry="1.6" stroke="#d97706" stroke-width="1.8" fill="#fef08a"/><path d="M11 14.5C8.5 11.5 5 8.5 2 8.2C2.5 11.5 4.4 13.8 7 15C4.5 15.5 3.2 16.8 2.8 18.8C5.8 18.6 8.8 17.2 11 15.8Z" fill="#facc15" stroke="#b45309" stroke-width="1.1" stroke-linejoin="round"/><path d="M13 14.5C15.5 11.5 19 8.5 22 8.2C21.5 11.5 19.6 13.8 17 15C19.5 15.5 20.8 16.8 21.2 18.8C18.2 18.6 15.2 17.2 13 15.8Z" fill="#facc15" stroke="#b45309" stroke-width="1.1" stroke-linejoin="round"/><polygon points="12,9.2 13.8,13.5 12,17.8 10.2,13.5" fill="#ffffff" stroke="#b45309" stroke-width="1.1"/></svg>`,
+    abyss: `<svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(-26 12 12)" fill="rgba(244,63,94,0.22)" stroke="#e11d48" stroke-width="1.6"/><circle cx="12" cy="12" r="4.6" fill="#0f172a" stroke="#a855f7" stroke-width="1.7"/><circle cx="12" cy="12" r="2.2" fill="#020617"/><circle cx="10.8" cy="10.8" r="0.9" fill="#fde047"/></svg>`,
+    grass: `<svg viewBox="0 0 24 24" fill="none"><path d="M20 4C12 4 5 9 5 17C5 18.6 5.6 20 5.6 20C5.6 20 7.2 20.5 8.8 20.5C16.6 20.5 20 13.2 20 4Z" fill="#22c55e" stroke="#15803d" stroke-width="1.5" stroke-linejoin="round"/><path d="M5.8 19.8C9.2 15 13 11 18.8 5.2" stroke="#dcfce7" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+    dark: `<svg viewBox="0 0 24 24" fill="none"><path d="M20.5 13.2A8.5 8.5 0 1 1 11.2 3.5A6.6 6.6 0 0 0 20.5 13.2Z" fill="#a855f7" stroke="#6b21a8" stroke-width="1.4" stroke-linejoin="round"/><path d="M16.5 5L17.3 7L19.3 7.8L17.3 8.6L16.5 10.6L15.7 8.6L13.7 7.8L15.7 7L16.5 5Z" fill="#facc15" stroke="#b45309" stroke-width="0.6"/></svg>`
+  };
+
+  function renderAllGuildOverviewTable(container, list, sortType) {
+    const maxScore = list.reduce((mx, g) => Math.max(mx, g.totalScore || 0), 1);
+    const showCompare = document.getElementById('chk_compare_prev')?.checked ?? true;
+    const arrow = (k) => sortType === k ? ' <span class="ov-sort-arrow">▼</span>' : '';
+
+    const rowsHtml = list.map((g, idx) => {
+      const rank = idx + 1;
+      const isOurs = isOurGuild(g.name);
+      const isExpanded = expandedOverviewGuilds.has(g.name);
+      const barPct = Math.max(2, Math.min(100, (g.totalScore / maxScore) * 100)).toFixed(1);
+      const maxBuff = g.records.reduce((mx, r) => Math.max(mx, getZoneBuffByRank(r.zoneKey, r.rank)), 0);
+
+      let rankHtml = `<span class="ov-rank-num">${rank}</span>`;
+      if (rank === 1) rankHtml = `<span class="rank-badge rank-1">1</span>`;
+      else if (rank === 2) rankHtml = `<span class="rank-badge rank-2">2</span>`;
+      else if (rank === 3) rankHtml = `<span class="rank-badge rank-3">3</span>`;
+      else if (rank <= 10) rankHtml = `<span class="ov-rank-top10">${rank}</span>`;
+
+      const mainCfg = g.maxZoneKey ? ZONE_CONFIG[g.maxZoneKey] : null;
+      const mainBadge = mainCfg
+        ? `<span class="ov-main-zone-pill" title="주력 구역: ${mainCfg.name} ${g.maxZoneRank}위">${mainCfg.icon}<span>${mainCfg.name} ${g.maxZoneRank}위</span></span>`
+        : '';
+
+      const keyTag = g.tags.find(t => t.key !== 'our' && t.key !== 'scout');
+      const keyTagHtml = keyTag ? `<span class="tac-tag ${keyTag.cls}" style="font-size:10px; padding:1px 5px;">${keyTag.label}</span>` : '';
+
+      let deltaPctHtml = '';
+      if (showCompare && g.progressPct !== null) {
+        const isUp = g.progressPct >= 100;
+        deltaPctHtml = `<span class="ov-prog-pill ${isUp ? 'is-up' : 'is-mid'}">${g.progressPct}%</span>`;
+      }
+
+      const barCls = isOurs ? 'is-our' : (rank <= 3 ? 'is-top3' : (rank <= 10 ? 'is-top10' : ''));
+
+      const zoneDotsHtml = ZONE_KEYS.map(zk => {
+        const rec = g.zoneMap[zk];
+        const zc = ZONE_CONFIG[zk];
+        const iconSvg = OV_ZONE_MINI_SVG[zk] || '';
+        if (rec) {
+          const isTop5 = rec.rank <= 5;
+          const dotTip = `${zc.name} ${rec.rank}위 · ${rec.score.toLocaleString()}점${isTop5 ? ' (점령권 Top5)' : (rec.isScout ? ' (정찰)' : '')}`;
+          const cls = `ov-zbadge on z-${zk}${isTop5 ? ' is-top5' : ''}${rec.isScout ? ' is-scout' : ''}`;
+          return `<span class="${cls}" title="${escHtml(dotTip)}">${iconSvg}</span>`;
+        }
+        return `<span class="ov-zbadge off z-${zk}" title="${zc.name} 미참여">${iconSvg}</span>`;
+      }).join('');
+
+      const encName = encodeURIComponent(g.name);
+      const rowCls = [
+        'ov-row',
+        isOurs ? 'our-guild-row' : '',
+        isExpanded ? 'is-expanded' : ''
+      ].filter(Boolean).join(' ');
+
+      let detailRowHtml = '';
+      if (isExpanded) {
+        const allTagsHtml = g.tags.map(t => `<span class="tac-tag ${t.cls}">${t.label}</span>`).join('');
+        const prevBarHtml = g.prevInfo
+          ? buildGuildProgressAndPredHtml(g.totalScore, g.prevInfo.totalScore, 0, 0, g.name)
+          : '';
+        const recChips = g.records.map(r => {
+          const zc = ZONE_CONFIG[r.zoneKey];
+          return `<span class="ov-detail-zone-chip" style="border-color:${r.rank <= 5 ? zc.color : ''};">
+            ${zc.icon} <strong>${r.zone}</strong> ${r.rank}위 · <span class="ov-num">${r.score.toLocaleString()}점</span>
+            <small>(${r.stones.toLocaleString()}개${r.isScout ? ' · 정찰' : ''})</small>
+          </span>`;
+        }).join('');
+        detailRowHtml = `<tr class="ov-detail-row"><td colspan="5">
+          <div class="ov-detail-inner">
+            ${allTagsHtml ? `<div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:7px;">${allTagsHtml}</div>` : ''}
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:${prevBarHtml ? '8px' : '0'};">${recChips}</div>
+            ${prevBarHtml}
+          </div>
+        </td></tr>`;
+      }
+
+      return `<tr class="${rowCls}" onclick="toggleOverviewGuildDetail('${encName}')">
+        <td class="ov-col-rank">${rankHtml}</td>
+        <td class="ov-col-name">
+          <div class="ov-name-line">
+            <strong class="ov-guild-title ${isOurs ? 'is-our' : ''}">${isOurs ? '👑 ' : ''}${escHtml(g.name)}</strong>
+            ${mainBadge}
+            ${keyTagHtml}
+            <span class="ov-expand-caret">${isExpanded ? '▲' : '▾'}</span>
+          </div>
+        </td>
+        <td class="ov-col-score">
+          <div class="ov-score-top">
+            ${deltaPctHtml}
+            <strong class="ov-score-val">${g.totalScore.toLocaleString()}</strong>
+          </div>
+          <div class="ov-score-bar-track"><div class="ov-score-bar-fill ${barCls}" style="width:${barPct}%;"></div></div>
+        </td>
+        <td class="ov-col-stones">
+          <div class="ov-stones-wrap">
+            <strong class="ov-stones-val">${g.totalStones.toLocaleString()}</strong>
+            ${maxBuff > 0 ? `<span class="ov-buff-pill">+${maxBuff}%</span>` : ''}
+          </div>
+        </td>
+        <td class="ov-col-zones">
+          <div class="ov-zones-cell">
+            <span class="ov-zone-cnt-pill ${g.count >= 5 ? 'is-full' : ''}">${g.count}곳</span>
+            <div class="ov-zone-badges">${zoneDotsHtml}</div>
+          </div>
+        </td>
+      </tr>${detailRowHtml}`;
+    }).join('');
+
+    container.innerHTML = `
+      <div class="ov-table-hint">
+        <span>💡 <strong>행 클릭</strong> 시 구역별 상세 점수·전주 비교가 펼쳐집니다 · <strong>열 제목 클릭</strong> 시 즉시 정렬</span>
+        <span>표시 중 <strong>${list.length}개</strong> 길드</span>
+      </div>
+      <div class="table-container ov-table-wrap">
+        <table class="custom-table ov-table">
+          <thead>
+            <tr>
+              <th style="width:56px;">순위</th>
+              <th style="text-align:left;" class="ov-th-sort" onclick="sortAllGuildFromHeader('name')">길드명 · 주력 구역${arrow('name')}</th>
+              <th style="width:230px; text-align:right;" class="ov-th-sort" onclick="sortAllGuildFromHeader('total')">총 투입 점수${arrow('total')}</th>
+              <th style="width:140px; text-align:right;" class="ov-th-sort" onclick="sortAllGuildFromHeader('stones')">총 각성석 보상${arrow('stones')}</th>
+              <th style="width:176px;" class="ov-th-sort" onclick="sortAllGuildFromHeader('count')">참여 지대${arrow('count')}</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>`;
+  }
+
   function renderAllGuildCards() {
+    syncAllGuildViewToggleUI();
     const q = (document.getElementById("guildSearchInput")?.value || "").trim().toLowerCase();
     const sortType = document.getElementById("guildSortSelect")?.value || "total";
     let list = guildDatabase.filter(g => (!q || g.name.toLowerCase().includes(q)) && (currentTagFilter === 'all' || g.tagKeys.includes(currentTagFilter)));
@@ -4119,9 +4696,17 @@
     const container = document.getElementById("guildCardContainer");
     if (!container) return;
     if (list.length === 0) {
+      container.style.display = "grid";
       container.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding:40px; color:#94a3b8; background:#0f172a; border-radius:12px; border:1px dashed #334155;">조건에 맞는 길드 데이터가 없습니다.</div>`;
       return;
     }
+
+    if (allGuildViewMode === 'table') {
+      container.style.display = "block";
+      renderAllGuildOverviewTable(container, list, sortType);
+      return;
+    }
+    container.style.display = "grid";
 
     container.innerHTML = list.map(g => {
       const isOurs = isOurGuild(g.name);
@@ -4418,7 +5003,6 @@
   }
 
   let memAcList = [];
-  let memAcFocusIdx = -1;
   let guildToastTimer = null;
 
   function showGuildToast(msg) {
@@ -4445,16 +5029,6 @@
   function saveOrderPlannedHits() {
     try { localStorage.setItem(`shk_guild_order_planned_${OUR_GUILD_KEY}_v1`, JSON.stringify(orderPlannedHits)); } catch (e) {}
   }
-
-  // applyGuildProfile / applyLoadedPairAndRender / renderGuildTargetPlanner 호출 시 통합 탭도 함께 갱신되도록 후킹
-  const _origApplyGuildProfile = applyGuildProfile;
-  applyGuildProfile = function(profile) {
-    _origApplyGuildProfile(profile);
-    loadOrderPlannedHits();
-    loadRefGuildCalibState();
-    if (currentGuildHubTab === 'order') renderOrderTabView();
-    if (currentGuildHubTab === 'member') renderMemberTabView();
-  };
 
   const _origRenderGuildTargetPlanner = renderGuildTargetPlanner;
   renderGuildTargetPlanner = function() {
@@ -4483,12 +5057,26 @@
     const isL = Boolean(memberPowerStats.loading);
     const inpId = `tab_member_unlock_pw_${tabKey}`;
     const curPct = Math.round(SheetLoader.pct || 18);
+    const savedMemPw = getSavedMemberPw(OUR_GUILD_KEY);
+    const quickBoxHtml = (savedMemPw && !isL)
+      ? `<div style="max-width:340px; margin:0 auto 14px; background:#0f172a; border:1px solid #334155; border-radius:10px; padding:10px 12px; text-align:left;">
+          <div style="font-size:11.5px; font-weight:800; color:#7dd3fc; margin-bottom:7px;">⚡ 저장된 길드원 시트 바로 연동 (클릭 시 즉시 로딩)</div>
+          <div style="display:flex; justify-content:center;">
+            <span onclick="quickUnlockMemberPower('tab_${tabKey}')"
+              style="display:inline-flex; align-items:center; gap:7px; padding:8px 16px; border-radius:8px; font-size:13px; font-weight:900; cursor:pointer; background:linear-gradient(135deg,#0284c7,#1d4ed8); border:1.5px solid #7dd3fc; color:#ffffff; box-shadow:0 3px 12px rgba(56,189,248,0.35);">
+              <span>🔓 ${escHtml(OUR_GUILD_SHORT)} 바로 열기</span>
+              <span onclick="removeSavedMemberPw(event,'${escHtml(OUR_GUILD_KEY)}')" style="color:#fda4af; font-size:11.5px; padding-left:3px;" title="저장 삭제">✕</span>
+            </span>
+          </div>
+        </div>`
+      : '';
     return `<div class="card" style="border:2px solid #f59e0b; text-align:center; padding:32px 20px;">
       <div style="font-size:34px; margin-bottom:10px;">${isL ? '⏳' : '🔒'}</div>
       <h3 style="font-size:18px; color:#fde047; margin-bottom:8px;">${tabTitle} — ${isL ? '시트 로딩중...' : '길드원 투력 시트 연동 필요'}</h3>
       <p style="font-size:13px; color:#cbd5e1; margin-bottom:16px;">${isL
         ? '구글 시트에서 길드원 명단과 1타 점수를 불러오고 있습니다. 잠시만 기다려 주세요...'
         : '길드원 투력 시트 비밀번호를 한 번만 입력하면<br><strong>쟁탈전 플래너 · 실시간 컷 타수 배분 · 길드원 점수 입력</strong> 3개 탭이 모두 즉시 열립니다!'}</p>
+      ${quickBoxHtml}
       <form onsubmit="event.preventDefault(); unlockMemberPowerFromTabInput('${tabKey}');" style="display:inline-flex; gap:8px; flex-wrap:wrap; justify-content:center;">
         <input type="password" id="${inpId}" name="password" autocomplete="current-password" enterkeyhint="go" placeholder="길드원 시트 비밀번호" ${isL ? 'disabled' : ''}
           onkeydown="if(event.key==='Enter'||event.keyCode===13){ event.preventDefault(); unlockMemberPowerFromTabInput('${tabKey}'); }"
@@ -4528,7 +5116,6 @@
     const zk = orderSelectedZone;
     const isDoneMode = (orderInputMode === 'done');
     const store = isDoneMode ? manualCommittedHits : orderPlannedHits;
-    const otherStore = isDoneMode ? orderPlannedHits : manualCommittedHits;
     if (!store[zk]) store[zk] = {};
 
     const curHere = Number(store[zk][nick]) || 0;
@@ -5043,7 +5630,6 @@
     if (!dd) return;
     const q = String(query || '').trim().toLowerCase();
     memAcList = (memberPowerStats.allRoster || []).filter(m => !q || m.nick.toLowerCase().includes(q));
-    memAcFocusIdx = -1;
     if (memAcList.length === 0) { dd.innerHTML = `<div style="padding:10px 12px; color:#fda4af; font-size:12.5px;">등록된 길드원이 아닙니다.</div>`; dd.style.display = 'block'; return; }
     dd.innerHTML = memAcList.map((m, i) => `<div class="manual-ac-item" data-idx="${i}" onmousedown="pickMemTabNick('${escHtml(m.nick)}')"><span>${escHtml(m.nick)}</span><span style="font-size:11.5px; color:${m.hitScore>0?'#6ee7b7':'#fda4af'};">${m.hitScore>0?m.hitScore.toLocaleString()+'점':'미기입'}</span></div>`).join('');
     dd.style.display = 'block';
@@ -5461,7 +6047,9 @@
         orderMode: orderInputMode,
         orderFilter: orderFilterMode,
         cutRank: selectedTargetCutRank,
-        zoneSort: zoneLeaderboardSort
+        curCutRank: selectedCurrentCutRank,
+        zoneSort: zoneLeaderboardSort,
+        allViewMode: allGuildViewMode
       }));
     } catch (e) {}
   }
@@ -5475,12 +6063,19 @@
       if (p.orderMode === 'plan' || p.orderMode === 'done') orderInputMode = p.orderMode;
       if (p.orderFilter) orderFilterMode = p.orderFilter;
       if (p.cutRank) selectedTargetCutRank = parseInt(p.cutRank, 10) || 1;
-      if (p.zoneSort) zoneLeaderboardSort = p.zoneSort;
+      if (p.curCutRank) selectedCurrentCutRank = parseInt(p.curCutRank, 10) || 1;
+      if (p.allViewMode === 'card' || p.allViewMode === 'table') allGuildViewMode = p.allViewMode;
       if (p.hubTab && ['strategy', 'order', 'member'].includes(p.hubTab)) {
         currentGuildHubTab = p.hubTab;
       }
     } catch (e) {}
   }
+
+  const _origOnCurrentCutlineRankChange = onCurrentCutlineRankChange;
+  onCurrentCutlineRankChange = function(rankVal) {
+    _origOnCurrentCutlineRankChange(rankVal);
+    saveGuildUiPrefs();
+  };
 
   // 탭 전환 · 컷 등수 변경 · 구역 정렬 · 타수 배분 조작 시 UI 상태도 즉시 로컬 저장
   const _origSwitchGuildHubTab = switchGuildHubTab;

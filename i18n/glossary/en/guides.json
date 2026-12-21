@@ -1259,7 +1259,14 @@
     "배 더 높음": "× higher",
     "각 VS 앜메": " Awk VS Archmage",
     "각 · 3차/4차 주스킬 자동 인식)": " Awk · Auto-detect Tier 3/4 Main Skill)",
-    "각) 이상 권장": " Awk) or higher recommended"
+    "각) 이상 권장": " Awk) or higher recommended",
+    "3차 핵심 버프 (251배)": "Tier 3 Core Buff (251×)",
+    "3각 시 267.4배": "267.4× at Awk 3",
+    "3차 251배": "Tier 3 251×",
+    "3각 251배 버프": "Awk 3 251× Buff",
+    "시너지 후 ➔": "After Synergy ➔",
+    "Lv.0 ~ Lv.85 · 슈프림 · 그림리퍼 · 소울이터 전원 오픈!": "Lv.0 ~ Lv.85 · Supreme · Grim Reaper · Soul Eater All Open!",
+    "전원 오픈!": "All Open!"
   },
   "patterns": [
     {
