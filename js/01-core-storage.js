@@ -1,7 +1,7 @@
 // =========================================================================
   // [SECTION 1] 전역 상태 · 숫자 포맷 · 시즌 테마 · 후원 팝오버
   // =========================================================================
-  let currentMainMode = 'helpers'; // 'helpers' | 'guides' | 'calcs'
+  let currentMainMode = 'community'; // 'helpers' | 'guides' | 'calcs'
   // ==================== 프리미엄 커스텀 SVG 아이콘 팩 (로마숫자 I~V · 스킬 · 영웅) ====================
   const UI_SVG = {
     roman(step, size = 22) {
@@ -167,7 +167,7 @@
   // =========================================================================
   const HELP_GUIDE_DATA = {
     'tab-growth-calc': {
-      title: '4차 전직·드래곤 Lv.100·혼합 열쇠 안내',
+      title: '⚔️ 전직 · 드래곤 · 수호신 재화 계산기 사용법',
       html: `<ol>
         <li>상단 탭에서 <strong>[1차 전직 / 2차 전직 / 3차 전직 / 드래곤 육성 / 수호신 재화]</strong> 중 원하는 항목을 선택하세요.</li>
         <li><strong>1차 전직</strong>은 시련의 탑+보물던전 1, <strong>2차 전직</strong>은 극한의 탑+보물던전 2, <strong>3차 전직</strong>은 절망의 탑 기준으로 필요 열쇠를 계산합니다.</li>
@@ -323,10 +323,10 @@
       </ol>`
     },
     'rune': {
-      title: '🛡️ 룬 착용 도우미 v.2.0.0 사용법',
+      title: '룬 & 마법석 도우미 v.2.0.0 사용법',
       html: `<ol>
-        <li><strong>내 직업·주속성</strong> 및 캐릭터 스펙 조건(엘리시아/오버드라이브/솔라리스/출혈 등)을 설정하세요.</li>
-        <li><strong>[고대 / 영원 / 불멸]</strong> 탭에서 보유 중인 룬을 모두 클릭하면 최선의 10칸 배치와 동일 배율 대체 룬이 자동 계산됩니다.</li>
+        <li><strong>내 직업·주속성</strong> 및 캐릭터 스펙 조건(엘리시아/오버드라이브/솔라리스/출혈/마법석 조건 등)을 설정하세요.</li>
+        <li><strong>[고대 / 영원 / 불멸 룬]</strong>과 <strong>[마법석 64종]</strong>에서 보유 항목을 체크하면 10칸 룬+마법석 동시 최적 배치와 동일 배율 대체 룬이 자동 계산됩니다.</li>
       </ol>`
     }
   };
@@ -387,12 +387,15 @@
     const newbieContainer = document.getElementById("mode_newbie_container");
     const guidesContainer = document.getElementById("mode_guides_container");
 
+    document.getElementById("btn_mode_community")?.classList.toggle("active", mode === 'community');
     document.getElementById("btn_mode_helpers")?.classList.toggle("active", mode === 'helpers');
     document.getElementById("btn_mode_guides")?.classList.toggle("active", mode === 'guides');
     document.getElementById("btn_mode_calcs")?.classList.toggle("active", mode === 'calcs');
     document.getElementById("btn_mode_encyclopedia")?.classList.toggle("active", mode === 'encyclopedia');
     const encyEl = document.getElementById("mode_encyclopedia_container");
     if (encyEl) encyEl.style.display = "none";
+    const commEl = document.getElementById("mode_community_container");
+    if (commEl) commEl.style.display = "none";
 
     const deepHub = document.getElementById("deep_hub_view");
     const deepSections = deepHub ? Array.from(deepHub.children).filter(el => el.classList.contains("hub-section")) : [];
@@ -435,17 +438,24 @@
       newbieContainer.style.display = "none";
       if (encyEl) encyEl.style.display = "block";
       openEncyclopediaHub();
+    } else if (mode === 'community') {
+      guidesContainer.style.display = "none";
+      deepContainer.style.display = "none";
+      newbieContainer.style.display = "none";
+      if (commEl) commEl.style.display = "block";
+      if (typeof window.openCommunityHub === 'function') window.openCommunityHub();
     }
   }
     
 
   function resetToHome() {
-    switchMainMode('helpers');
+    switchMainMode('community');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function openDeepCalculator(calcTabId, skipScroll = false) {
     const _ec = document.getElementById("mode_encyclopedia_container"); if (_ec) _ec.style.display = "none";
+    const _cm = document.getElementById("mode_community_container"); if (_cm) _cm.style.display = "none";
     const _sd = document.getElementById("mode_stage_diag_container"); if (_sd) _sd.style.display = "none";
     if (calcTabId !== 'tab-connect' && calcTabId !== 'tab-union' && calcTabId !== 'tab-mcard' && calcTabId !== 'tab-btrait' && calcTabId !== 'tab-deck' && calcTabId !== 'tab-guardian-book') currentMainMode = 'calcs';
     
@@ -552,7 +562,6 @@
     else if (calcTabId === 'tab-refine') { initRefSimUI(); }
     else if (calcTabId === 'tab-passive-break') { calculateAncientPassiveBreak(); }
     else if (calcTabId === 'tab-passive-mult' || calcTabId === 'tab-passive-step') { renderAncientPassiveMultTables(); }
-    if (!skipScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function handleFloatingBack() {
@@ -678,7 +687,15 @@
       const bBtn = document.getElementById(`banner_slot_btn_${n}`);
       if (bBtn) { bBtn.classList.toggle('active', n === cur); bBtn.innerText = `${n}. ${name}`; }
       const mBtn = document.getElementById(`modal_slot_btn_${n}`);
-      if (mBtn) { mBtn.classList.toggle('active', n === cur); mBtn.innerHTML = `<span style="color:#fde047;">#${n}</span> ${name}`; }
+      if (mBtn) {
+        mBtn.classList.toggle('active', n === cur);
+        mBtn.textContent = '';
+        const tag = document.createElement('span');
+        tag.style.color = '#fde047';
+        tag.textContent = `#${n} `;
+        mBtn.appendChild(tag);
+        mBtn.appendChild(document.createTextNode(String(name).slice(0, 12)));
+      }
     });
     const activeBadge = document.getElementById('modal_active_slot_label');
     if (activeBadge) activeBadge.innerText = `현재 선택: #${cur} ${window.shkSlotMeta.names[cur]}`;
@@ -698,14 +715,26 @@
     } catch (e) {}
   }
 
+  let _hasPendingAutoSave = false;
+
   function triggerAutoSave() {
     if (isRestoringState) return;
+    _hasPendingAutoSave = true;
     if (saveDebounceTimer) clearTimeout(saveDebounceTimer);
     saveDebounceTimer = setTimeout(() => {
-      if (window.requestIdleCallback) requestIdleCallback(() => saveUserSettings(false));
+      saveDebounceTimer = null;
+      _hasPendingAutoSave = false;
+      if (window.requestIdleCallback) requestIdleCallback(() => saveUserSettings(false), { timeout: 1500 });
       else saveUserSettings(false);
-    }, 600);
+    }, 1200);
   }
+
+  window.addEventListener('pagehide', () => {
+    if (_hasPendingAutoSave && !isRestoringState) {
+      _hasPendingAutoSave = false;
+      saveUserSettings(false);
+    }
+  });
 
   function saveUnionDataToLocal(forceEmpty = false) {
     if (!isUnionStorageReady && !forceEmpty) return;
@@ -765,7 +794,7 @@
       const inputsData = {};
       document.querySelectorAll('input[id], select[id]').forEach(el => {
         if (['rune_search_input', 'union_search_input', 'global_omni_input', 'trait2_lv_slider', 'trait4_lv_slider', 'ui_tog_solaris9', 'ui_tog_bleed'].includes(el.id)) return;
-        if (el.id.startsWith('eq_inv_') || el.id.startsWith('u_brk_') || el.id.startsWith('sc_gem_add_') || el.id.startsWith('minv_') || el.id.startsWith('diag_')) return;
+        if (el.id.startsWith('eq_inv_') || el.id.startsWith('u_brk_') || el.id.startsWith('sc_gem_add_') || el.id.startsWith('minv_') || el.id.startsWith('diag_') || el.id.startsWith('shk_') || el.id.startsWith('fb_') || el.id.startsWith('comm_') || el.id.startsWith('gb_') || el.id.startsWith('ss_')) return;
         inputsData[el.id] = (el.type === 'checkbox') ? el.checked : el.value;
       });
 
@@ -795,7 +824,16 @@
         guardianBookMeta,
         msEnabled: (typeof msEnabled !== 'undefined') ? msEnabled : true,
         msOwnedMap: (typeof msOwnedMap !== 'undefined') ? msOwnedMap : {},
-        msCondState: (typeof msCondState !== 'undefined') ? msCondState : null
+        msCondState: (typeof msCondState !== 'undefined') ? msCondState : null,
+        deckHelperPref: (typeof deckHelperPref !== 'undefined') ? deckHelperPref : null,
+        extraCondFlags: {
+          traitUseOvergrowth: typeof traitUseOvergrowth !== 'undefined' ? Boolean(traitUseOvergrowth) : false,
+          reaperHas3Ancient: typeof reaperHas3Ancient !== 'undefined' ? Boolean(reaperHas3Ancient) : false,
+          hasElemCreate10: typeof hasElemCreate10 !== 'undefined' ? Boolean(hasElemCreate10) : false,
+          trait4thMainSkill3Awk: typeof trait4thMainSkill3Awk !== 'undefined' ? Boolean(trait4thMainSkill3Awk) : true,
+          mage4th80Mode: typeof mage4th80Mode !== 'undefined' ? mage4th80Mode : 'fate2',
+          trait4thExSkillMode: typeof trait4thExSkillMode !== 'undefined' ? trait4thExSkillMode : 'auto'
+        }
       };
 
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -822,6 +860,7 @@
         setTimeout(() => widget.classList.remove('saved-flash'), 700);
       }
       updateAllSlotUI();
+      if (typeof window.shkNotifyCloudDirty === 'function') window.shkNotifyCloudDirty(isManual);
     } catch (e) {}
   }
 
@@ -856,6 +895,18 @@
       if (typeof state.msEnabled === 'boolean' && typeof msEnabled !== 'undefined') msEnabled = state.msEnabled;
       if (state.msOwnedMap && typeof msOwnedMap !== 'undefined') msOwnedMap = { ...state.msOwnedMap };
       if (state.msCondState && typeof msCondState !== 'undefined') msCondState = { ...createDefaultMsCondState(), ...state.msCondState };
+      if (state.deckHelperPref && typeof deckHelperPref !== 'undefined') {
+        deckHelperPref = { ...deckHelperPref, ...state.deckHelperPref, showCompare: false, showRoadmap: false };
+      }
+      if (state.extraCondFlags) {
+        const ef = state.extraCondFlags;
+        if (typeof ef.traitUseOvergrowth === 'boolean' && typeof traitUseOvergrowth !== 'undefined') traitUseOvergrowth = ef.traitUseOvergrowth;
+        if (typeof ef.reaperHas3Ancient === 'boolean' && typeof reaperHas3Ancient !== 'undefined') reaperHas3Ancient = ef.reaperHas3Ancient;
+        if (typeof ef.hasElemCreate10 === 'boolean' && typeof hasElemCreate10 !== 'undefined') hasElemCreate10 = ef.hasElemCreate10;
+        if (typeof ef.trait4thMainSkill3Awk === 'boolean' && typeof trait4thMainSkill3Awk !== 'undefined') trait4thMainSkill3Awk = ef.trait4thMainSkill3Awk;
+        if (ef.mage4th80Mode && typeof mage4th80Mode !== 'undefined') mage4th80Mode = ef.mage4th80Mode;
+        if (ef.trait4thExSkillMode && typeof trait4thExSkillMode !== 'undefined') trait4thExSkillMode = ef.trait4thExSkillMode;
+      }
 
       if (state.inputs) {
         Object.keys(state.inputs).forEach(id => {
@@ -1253,11 +1304,13 @@
       currentTrait3rdLv = lv;
       syncSoulConnectJobLv();
     } else if (fieldType === 'job4Lv') {
+      const prevLv4 = currentTrait4thLv;
       const lv = Math.max(0, Math.min(85, parseInt(val, 10) || 0));
       const jc4Cur = document.getElementById('jc4_cur_lv');
       if (jc4Cur) jc4Cur.value = String(lv);
       currentTrait4thLv = lv;
       syncSoulConnectJobLv();
+      if (typeof handleTrait4thCrossAlerts === 'function') handleTrait4thCrossAlerts(prevLv4, lv);
     } else if (fieldType === 'drgLv') {
       const lv = Math.max(1, Math.min(100, parseInt(val, 10) || 1));
       const drgCur = document.getElementById('drg_cur_lv');
@@ -1443,6 +1496,7 @@
     }
 
     const runeCnt = ownedRunes.size;
+    const msCnt = (typeof msOwnedMap !== 'undefined' && msOwnedMap) ? Object.keys(msOwnedMap).length : 0;
     let coreCnt = 0;
     ownedCoresMap.forEach(v => coreCnt += v);
     let uSkillCnt = 0, uHeroCnt = 0;
@@ -1463,7 +1517,7 @@
           <span style="color:#c084fc; font-weight:900; font-size:12px;">편집 ➔</span>
         </div>
         <div onclick="closeMasterInventoryModal(); switchMainMode('helpers'); openRuneHelperView();" style="background:#131d33; border:1.5px solid #f43f5e; border-radius:10px; padding:10px 12px; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
-          <div><div style="font-size:13px; font-weight:900; color:#ffe4e6;">🛡️ 보유 룬(고대·영원·불멸) 도감</div><div style="font-size:11.5px; color:#cbd5e1; margin-top:2px;">총 <strong style="color:#fde047;">${runeCnt}개</strong> 룬 보유 체크됨</div></div>
+          <div><div style="font-size:13px; font-weight:900; color:#ffe4e6;">보유 룬 · 마법석 도감</div><div style="font-size:11.5px; color:#cbd5e1; margin-top:2px;">룬 <strong style="color:#fde047;">${runeCnt}개</strong> · 마법석 <strong style="color:#c084fc;">${msCnt}종</strong> 보유 체크됨</div></div>
           <span style="color:#fb7185; font-weight:900; font-size:12px;">편집 ➔</span>
         </div>
         <div onclick="closeMasterInventoryModal(); switchMainMode('helpers'); openDeepCalculator('tab-connect');" style="background:#131d33; border:1.5px solid #38bdf8; border-radius:10px; padding:10px 12px; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
@@ -1645,7 +1699,7 @@
   function onMasterSpecTextareaInput(val) {
     const btn = document.getElementById('btn_apply_master_code');
     if (!btn) return;
-    const hasCode = /SHK-(?:ALL2|ALL|V1)-/.test(val || '');
+    const hasCode = /SHK-(?:ALL3|ALL2|ALL|V2|V1)-/.test(val || '');
     if (hasCode) {
       btn.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
       btn.style.borderColor = '#6ee7b7';
@@ -1679,6 +1733,7 @@
     }
   }
 
+  // 구버전(SHK-V1 / SHK-ALL2 / SHK-ALL) 호환용 Base64 인코더/디코더
   function encodeCompactPayload(obj) {
     const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(obj))))
       .replace(/\+/g, '.').replace(/\//g, '_').replace(/=+$/, '');
@@ -1691,7 +1746,67 @@
     return JSON.parse(decodeURIComponent(escape(atob(b64))));
   }
 
-  // 스냅샷 1개를 초압축 객체로 변환 (기존 대비 85~90% 용량 절감!)
+  // 신버전(SHK-V2 / SHK-ALL3) 12-bit LZW 동기 초압축 인코더/디코더 (기존 대비 약 68% 단축 · 무손실)
+  function encodeLzwPayload(obj) {
+    const bytes = new TextEncoder().encode(JSON.stringify(obj));
+    if (!bytes.length) return '';
+    const dict = new Map();
+    for (let i = 0; i < 256; i++) dict.set(String.fromCharCode(i), i);
+    let nextCode = 256;
+    const codes = [];
+    let w = String.fromCharCode(bytes[0]);
+    for (let i = 1; i < bytes.length; i++) {
+      const c = String.fromCharCode(bytes[i]);
+      const wc = w + c;
+      if (dict.has(wc)) {
+        w = wc;
+      } else {
+        codes.push(dict.get(w));
+        if (nextCode < 4095) dict.set(wc, nextCode++);
+        w = c;
+      }
+    }
+    codes.push(dict.get(w));
+
+    let bin = '';
+    for (let i = 0; i < codes.length; i += 2) {
+      const c1 = codes[i];
+      const c2 = (i + 1 < codes.length) ? codes[i + 1] : 4095;
+      bin += String.fromCharCode((c1 >> 4) & 255, ((c1 & 15) << 4) | ((c2 >> 8) & 15), c2 & 255);
+    }
+    return btoa(bin).replace(/\+/g, '.').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function decodeLzwPayload(tokenStr) {
+    let b64 = String(tokenStr || '').replace(/[\s\-\u2013\u2014\u2212\u200B\uFEFF]/g, '').replace(/\./g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    const bin = atob(b64);
+    const codes = [];
+    for (let i = 0; i + 2 < bin.length; i += 3) {
+      const b0 = bin.charCodeAt(i), b1 = bin.charCodeAt(i + 1), b2 = bin.charCodeAt(i + 2);
+      codes.push((b0 << 4) | (b1 >> 4));
+      const c2 = ((b1 & 15) << 8) | b2;
+      if (c2 !== 4095) codes.push(c2);
+    }
+    if (!codes.length) return null;
+    const dict = [];
+    for (let i = 0; i < 256; i++) dict.push(String.fromCharCode(i));
+    let w = dict[codes[0]];
+    let outStr = w;
+    for (let i = 1; i < codes.length; i++) {
+      const k = codes[i];
+      const entry = (k < dict.length) ? dict[k] : (k === dict.length ? w + w.charAt(0) : null);
+      if (entry === null) throw new Error('Invalid LZW code');
+      outStr += entry;
+      if (dict.length < 4095) dict.push(w + entry.charAt(0));
+      w = entry;
+    }
+    const bytes = new Uint8Array(outStr.length);
+    for (let i = 0; i < outStr.length; i++) bytes[i] = outStr.charCodeAt(i);
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+
+  // 스냅샷 1개를 초압축 객체로 변환
   function buildCompactSlotFromSnap(snap, slotName) {
     if (!snap || (!snap.s300 && !snap.union && !snap.calc && !snap.minv && !snap.gems)) return null;
     const s300 = snap.s300 ? JSON.parse(snap.s300) : {};
@@ -1703,7 +1818,9 @@
     RUNE_DB.forEach((r, idx) => runeIdxMap.set(r.id, idx));
     const runeIndices = (s300.ownedRunes || []).map(id => runeIdxMap.get(id)).filter(i => i !== undefined);
 
-    const uSpecs = uObj.unionUserSpecs || s300.unionUserSpecs || { skill: {}, hero: {} };
+    const uFromUnion = uObj.unionUserSpecs;
+    const hasUnionObjData = uFromUnion && (Object.keys(uFromUnion.skill || {}).length > 0 || Object.keys(uFromUnion.hero || {}).length > 0);
+    const uSpecs = hasUnionObjData ? uFromUnion : (s300.unionUserSpecs || { skill: {}, hero: {} });
     const compactU = { s: [], h: [] };
     Object.entries(uSpecs.skill || {}).forEach(([uid, sp]) => {
       if (sp && sp.owned) compactU.s.push([uid.replace('skill_', ''), sp.lv, sp.brk, sp.awk]);
@@ -1712,7 +1829,6 @@
       if (sp && sp.owned) compactU.h.push([uid.replace('hero_', ''), sp.lv, sp.brk, sp.awk]);
     });
 
-    // 기본값과 다른(사용자가 실제 변경한) 입력값만 저장해서 용량 극소화
     const mergedInputs = { ...(s300.inputs || {}), ...(cObj.fields || {}) };
     const diffInputs = {};
     Object.entries(mergedInputs).forEach(([k, v]) => {
@@ -1731,16 +1847,19 @@
     const gMap = { ancient:'a', mythic:'m', legend:'l', unique:'u', advanced:'d' };
     const gArr = snap.gems ? JSON.parse(snap.gems) : [];
     const compactGems = gArr.map(g => [gMap[g.tier] || 'a', g.chain, g.pt, g.atk || 0, g.amp || 0]);
-    
+
     const compactDiag = (typeof packStageDiagForCode === 'function') ? packStageDiagForCode(s300.stageDiagState, runeIdxMap) : null;
     return {
       dg: compactDiag,
       mc: s300.mcardUserSpecs || {},
       mcc: s300.mcardCondState || null,
+      tc: s300.transCheckState || null,
       bt: s300.basicTraitState || null,
       gb: s300.guardianBookSpecs || null,
       gbm: s300.guardianBookMeta || null,
       ms: (typeof packMagicStonesForCode === 'function') ? packMagicStonesForCode(s300.msOwnedMap, s300.msCondState, s300.msEnabled ?? true) : null,
+      dkp: s300.deckHelperPref || null,
+      ecf: s300.extraCondFlags || null,
       t2f: [s300.trait2SealAwk65 ?? true, s300.trait2Job1Lv80 ?? false],
       gm: compactGems,
       sn: slotName || '계정',
@@ -1796,9 +1915,12 @@
       stageDiagState: (typeof unpackStageDiagFromCode === 'function' && cs.dg) ? unpackStageDiagFromCode(cs.dg) : createDefaultStageDiagState(),
       mcardUserSpecs: cs.mc || {},
       mcardCondState: cs.mcc || { narita3: false, hcrit: false, idealSyn: false, jobTier: 3, chap: 800, scoreOverride: '' },
+      transCheckState: cs.tc || { is3rdJob: false, anc1_frenzy: false, anc2_pierce: false, anc3_elem: false },
       basicTraitState: cs.bt || { lv: 25000, subTab: 'basic', job3Lv10: true, job3Lv30: true },
       guardianBookSpecs: cs.gb || {},
       guardianBookMeta: cs.gbm || { hideDone: false, holdToken: 0, holdStone: 0, holdScroll: 0, dungeonRew: 3000, treas2Rew: 5000 },
+      deckHelperPref: cs.dkp || null,
+      extraCondFlags: cs.ecf || null,
       ...(() => {
         if (typeof unpackMagicStonesFromCode === 'function' && cs.ms) {
           const u = unpackMagicStonesFromCode(cs.ms);
@@ -1827,7 +1949,7 @@
     };
     const gRev = { a:'ancient', m:'mythic', l:'legend', u:'unique', d:'advanced' };
     const expGems = (cs.gm || []).map((x, i) => ({
-    id: `gem_imp_${Date.now()}_${i}`, tier: gRev[x[0]] || 'ancient', chain: x[1], pt: x[2], atk: x[3] || 0, amp: x[4] || 0
+      id: `gem_imp_${Date.now()}_${i}`, tier: gRev[x[0]] || 'ancient', chain: x[1], pt: x[2], atk: x[3] || 0, amp: x[4] || 0
     }));
     return {
       s300: JSON.stringify(s300),
@@ -1846,11 +1968,11 @@
       const snap = JSON.parse(localStorage.getItem(SLOT_DATA_PREFIX + curSlot) || 'null');
       const compact = buildCompactSlotFromSnap(snap, slotName);
       if (!compact) return '';
-      const payload = { v: 1, ...compact };
-      const blocks = encodeCompactPayload(payload);
+      const payload = { v: 2, ...compact };
+      const blocks = encodeLzwPayload(payload);
       const jobKr = payload.j === 'reaper' ? '사신' : (payload.j === 'mage' ? '아크메이지' : '팬텀');
       const elemKr = payload.e === 'fire' ? '화염' : (payload.e === 'light' ? '번개' : '어둠');
-      return `[소헌키스펙:${slotName}/${jobKr}/${elemKr}/룬${payload.r.length}/소울${payload.c.length}/유니온${payload.u.s.length + payload.u.h.length}]\nSHK-V1-${blocks}`;
+      return `[소헌키스펙:${slotName}/${jobKr}/${elemKr}/룬${payload.r.length}/소울${payload.c.length}/유니온${payload.u.s.length + payload.u.h.length}]\nSHK-V2-${blocks}`;
     } catch (e) {
       return '코드 생성 중 오류가 발생했습니다.';
     }
@@ -1864,7 +1986,17 @@
       el.id = 'global_copy_toast';
       document.body.appendChild(el);
     }
-    el.innerHTML = `<div style="font-size:14px; font-weight:900; color:#6ee7b7;">${title}</div>${subText ? `<div style="font-size:11.5px; color:#cbd5e1; margin-top:3px;">${subText}</div>` : ''}`;
+    el.textContent = '';
+    const titleDiv = document.createElement('div');
+    titleDiv.style.cssText = 'font-size:14px; font-weight:900; color:#6ee7b7;';
+    titleDiv.textContent = String(title || '');
+    el.appendChild(titleDiv);
+    if (subText) {
+      const subDiv = document.createElement('div');
+      subDiv.style.cssText = 'font-size:11.5px; color:#cbd5e1; margin-top:3px;';
+      subDiv.textContent = String(subText);
+      el.appendChild(subDiv);
+    }
     el.classList.remove('show');
     void el.offsetWidth;
     el.classList.add('show');
@@ -1877,16 +2009,93 @@
     const code = generateReadableMasterSpecCode();
     copyTextToClipboardSafe(code, ok => {
       if (ok) {
-        showGlobalCopyToast('복사 완료되었습니다!', '시뮬레이터 전용 저장 코드(SHK-V1) · 카톡/메모장에 붙여넣어 보관하세요.');
+        showGlobalCopyToast('복사 완료되었습니다!', '초압축 저장 코드(SHK-V2) · 카톡/메모장에 붙여넣어 보관하세요.');
       }
       if (msgEl) {
         msgEl.style.color = ok ? '#34d399' : '#fbbf24';
         msgEl.innerText = ok
-          ? `✅ 현재 슬롯 저장 코드가 복사되었습니다! (${code.length.toLocaleString()}자)`
+          ? `✅ 현재 슬롯 초압축 저장 코드가 복사되었습니다! (${code.length.toLocaleString()}자)`
           : '⚠️ 자동 복사가 차단되었습니다. 위 입력창을 길게 눌러 전체 복사해 주세요.';
       }
     });
   }
+
+  // Firebase 클라우드 동기화 전용: 3슬롯 초압축 코드(SHK-ALL3) 무음 추출/복원 헬퍼 (SHK-ALL2 하위호환)
+  window.shkExportAllSlotsCode = function() {
+    try {
+      if (localStorage.getItem(STORAGE_KEY)) syncActiveSlotStorage();
+      const compactSlots = {};
+      [1, 2, 3].forEach(n => {
+        const snap = JSON.parse(localStorage.getItem(SLOT_DATA_PREFIX + n) || 'null');
+        compactSlots[n] = buildCompactSlotFromSnap(snap, window.shkSlotMeta.names[n]);
+      });
+      const allPayload = {
+        v: 'ALL3',
+        a: window.shkSlotMeta.activeSlot || 1,
+        n: window.shkSlotMeta.names,
+        s: compactSlots
+      };
+      return `SHK-ALL3-${encodeLzwPayload(allPayload)}`;
+    } catch (e) {
+      return '';
+    }
+  };
+
+  window.shkHasMeaningfulLocalData = function() {
+    try {
+      if (localStorage.getItem(STORAGE_KEY)) syncActiveSlotStorage();
+      return [1, 2, 3].some(n => {
+        const snap = JSON.parse(localStorage.getItem(SLOT_DATA_PREFIX + n) || 'null');
+        if (!snap || !snap.s300) return false;
+        const s = JSON.parse(snap.s300);
+        const hasUnion = s.unionUserSpecs && (Object.keys(s.unionUserSpecs.skill || {}).length > 0 || Object.keys(s.unionUserSpecs.hero || {}).length > 0);
+        return (s.ownedRunes?.length > 0) || (s.ownedCoresEntries?.length > 0) || hasUnion || Object.keys(s.mcardUserSpecs || {}).length > 0;
+      });
+    } catch (e) {
+      return false;
+    }
+  };
+
+  window.shkImportAllSlotsCodeSilent = function(rawCode, skipLiveRefresh = false) {
+    try {
+      const m = String(rawCode || '').match(/(SHK-(?:ALL3|ALL2)-)([A-Za-z0-9._\-\s]+)/);
+      if (!m) return false;
+      const decoded = (m[1] === 'SHK-ALL3-') ? decodeLzwPayload(m[2]) : decodeCompactPayload(m[2]);
+      if (!decoded || !decoded.s) return false;
+      window.shkSlotMeta.activeSlot = decoded.a || 1;
+      if (decoded.n) window.shkSlotMeta.names = { ...window.shkSlotMeta.names, ...decoded.n };
+      saveSlotMeta();
+      const expandedSnaps = {};
+      [1, 2, 3].forEach(n => {
+        const snap = expandCompactSlotToSnap(decoded.s[n]);
+        expandedSnaps[n] = snap;
+        if (snap) localStorage.setItem(SLOT_DATA_PREFIX + n, JSON.stringify(snap));
+        else localStorage.removeItem(SLOT_DATA_PREFIX + n);
+      });
+      const activeSnap = expandedSnaps[window.shkSlotMeta.activeSlot] || null;
+      if (skipLiveRefresh) {
+        // 리로드 직전에는 메모리 재렌더링(자동저장 유발) 없이 localStorage 5키만 깨끗하게 덮어쓰기
+        if (saveDebounceTimer) { clearTimeout(saveDebounceTimer); saveDebounceTimer = null; }
+        _hasPendingAutoSave = false;
+        const keyPairs = [
+          [STORAGE_KEY, activeSnap?.s300],
+          [UNION_STORAGE_KEY_FINAL, activeSnap?.union],
+          [ALL_CALC_INPUTS_STORAGE_KEY, activeSnap?.calc],
+          [MASTER_INV_STORAGE_KEY, activeSnap?.minv],
+          [SC_GEMS_STORAGE_KEY, activeSnap?.gems]
+        ];
+        keyPairs.forEach(([k, v]) => {
+          if (v) localStorage.setItem(k, v);
+          else localStorage.removeItem(k);
+        });
+      } else {
+        applySnapshotToLiveApp(activeSnap);
+      }
+      return true;
+    } catch (e) {
+      return false;
+    }
+  };
 
   function copyAllSlotsBackupCode() {
     try {
@@ -1897,23 +2106,23 @@
         compactSlots[n] = buildCompactSlotFromSnap(snap, window.shkSlotMeta.names[n]);
       });
       const allPayload = {
-        v: 'ALL2',
+        v: 'ALL3',
         a: window.shkSlotMeta.activeSlot || 1,
         n: window.shkSlotMeta.names,
         s: compactSlots
       };
-      const blocks = encodeCompactPayload(allPayload);
-      const fullCode = `[소헌키3슬롯통합백업:${window.shkSlotMeta.names[1]}/${window.shkSlotMeta.names[2]}/${window.shkSlotMeta.names[3]}]\nSHK-ALL2-${blocks}`;
+      const blocks = encodeLzwPayload(allPayload);
+      const fullCode = `[소헌키3슬롯통합백업:${window.shkSlotMeta.names[1]}/${window.shkSlotMeta.names[2]}/${window.shkSlotMeta.names[3]}]\nSHK-ALL3-${blocks}`;
 
       const msg = document.getElementById('master_code_status_msg');
       copyTextToClipboardSafe(fullCode, ok => {
         if (ok) {
-          showGlobalCopyToast('3슬롯 전체 코드 복사 완료되었습니다!', '시뮬레이터 전용 통합 저장 코드(SHK-ALL2) · 카톡/메모장에 보관하세요.');
+          showGlobalCopyToast('3슬롯 전체 초압축 코드 복사 완료!', '시뮬레이터 전용 통합 저장 코드(SHK-ALL3) · 카톡/메모장에 보관하세요.');
         }
         if (msg) {
           msg.style.color = ok ? '#34d399' : '#fbbf24';
           msg.innerText = ok
-            ? `✅ 3슬롯 전체 초압축 코드(SHK-ALL2) 복사 완료! (${fullCode.length.toLocaleString()}자 · 모바일 카톡 호환)`
+            ? `✅ 3슬롯 전체 초압축 코드(SHK-ALL3) 복사 완료! (${fullCode.length.toLocaleString()}자 · 기존 대비 약 68% 단축)`
             : '⚠️ 자동 복사가 차단되었습니다. 위 입력창을 길게 눌러 전체 복사해 주세요.';
         }
       });
@@ -1926,29 +2135,27 @@
     const area = document.getElementById('master_spec_code_textarea');
     const msg = document.getElementById('master_code_status_msg');
     if (!area || !area.value.trim()) {
-      if (msg) { msg.style.color = '#f87171'; msg.innerText = '❌ 먼저 위 입력창에 저장 코드(SHK-V1 / SHK-ALL2)를 붙여넣어 주세요.'; }
+      if (msg) { msg.style.color = '#f87171'; msg.innerText = '❌ 먼저 위 입력창에 저장 코드(SHK-V2 / SHK-ALL3 / 구버전)를 붙여넣어 주세요.'; }
       return;
     }
 
-    // 카톡 닉네임·시간·줄바꿈·이전 코드가 섞여 있어도 정확한 코드 토큰만 안전하게 추출!
     const cleaned = area.value.replace(/[\u200B\uFEFF]/g, '');
-    const allMatches = Array.from(cleaned.matchAll(/(SHK-(?:ALL2|ALL|V1)-)([A-Za-z0-9._\-\u2013\u2014\u2212\s]+)/g));
+    const allMatches = Array.from(cleaned.matchAll(/(SHK-(?:ALL3|ALL2|ALL|V2|V1)-)([A-Za-z0-9._\-\u2013\u2014\u2212\s]+)/g));
     if (allMatches.length === 0) {
-      if (msg) { msg.style.color = '#f87171'; msg.innerText = '❌ 인게임 아이디(UID)·닉네임은 불러올 수 없습니다! 이 툴에서 [코드 복사] 버튼으로 발급받은 SHK-V1 / SHK-ALL2 코드를 붙여넣어 주세요.'; }
+      if (msg) { msg.style.color = '#f87171'; msg.innerText = '❌ 인게임 아이디(UID)·닉네임은 불러올 수 없습니다! 이 툴에서 [코드 복사] 버튼으로 발급받은 저장 코드를 붙여넣어 주세요.'; }
       return;
     }
 
-    // 여러 코드가 섞였다면 SHK-ALL2/ALL을 우선, 그중에서도 가장 마지막(방금 붙여넣은) 코드 선택
-    const allTypeMatches = allMatches.filter(m => m[1] === 'SHK-ALL2-' || m[1] === 'SHK-ALL-');
+    const allTypeMatches = allMatches.filter(m => ['SHK-ALL3-', 'SHK-ALL2-', 'SHK-ALL-'].includes(m[1]));
     const picked = allTypeMatches.length > 0 ? allTypeMatches[allTypeMatches.length - 1] : allMatches[allMatches.length - 1];
     const prefix = picked[1];
     const tokenBody = picked[2];
 
-    if (prefix === 'SHK-ALL2-' || prefix === 'SHK-ALL-') {
+    if (prefix === 'SHK-ALL3-' || prefix === 'SHK-ALL2-' || prefix === 'SHK-ALL-') {
       if (!confirm('📦 [3슬롯 전체 통합 코드]를 감지했습니다!\n불러오면 현재 기기의 1·2·3번 슬롯 이름과 모든 기록이 새 코드의 데이터로 덮어씌워진 뒤 자동 저장됩니다.\n\n계속 진행하시겠습니까?')) return;
       try {
-        const decoded = decodeCompactPayload(tokenBody);
-        if (prefix === 'SHK-ALL2-' && decoded && decoded.s) {
+        const decoded = (prefix === 'SHK-ALL3-') ? decodeLzwPayload(tokenBody) : decodeCompactPayload(tokenBody);
+        if ((prefix === 'SHK-ALL3-' || prefix === 'SHK-ALL2-') && decoded && decoded.s) {
           window.shkSlotMeta.activeSlot = decoded.a || 1;
           if (decoded.n) window.shkSlotMeta.names = { ...window.shkSlotMeta.names, ...decoded.n };
           saveSlotMeta();
@@ -1961,7 +2168,6 @@
           });
           applySnapshotToLiveApp(expandedSnaps[window.shkSlotMeta.activeSlot] || null);
         } else if (decoded && decoded.slots) {
-          // 구버전 SHK-ALL 하위 호환
           window.shkSlotMeta.activeSlot = decoded.activeSlot || 1;
           if (decoded.names) window.shkSlotMeta.names = { ...window.shkSlotMeta.names, ...decoded.names };
           saveSlotMeta();
@@ -1977,26 +2183,25 @@
         if (msg) { msg.style.color = '#34d399'; msg.innerText = '🎉 1·2·3번 전체 슬롯 이름과 스펙을 모두 성공적으로 불러왔습니다!'; }
         alert('🎉 1·2·3번 슬롯 전체 데이터와 슬롯 이름이 모두 복원되었습니다!');
       } catch (err) {
-        if (msg) { msg.style.color = '#f87171'; msg.innerText = '❌ 코드가 손상되었거나 뒷부분이 잘렸습니다. 카톡 [전체보기]에서 끝까지 복사했는지 확인해 주세요!'; }
+        if (msg) { msg.style.color = '#f87171'; msg.innerText = '❌ 코드가 손상되었거나 뒷부분이 잘렸습니다. 끝까지 복사했는지 확인해 주세요!'; }
       }
       return;
     }
 
-    // 단일 슬롯 코드 (SHK-V1-)
+    // 단일 슬롯 코드 (SHK-V2- / SHK-V1-)
     const curSlot = window.shkSlotMeta.activeSlot || 1;
     const curName = window.shkSlotMeta.names[curSlot] || `슬롯 ${curSlot}`;
     if (!confirm(`⚠️ 스펙 코드를 불러오면 현재 선택된 [#${curSlot} ${curName}] 슬롯의 기존 기록이 사라지고 새 코드의 데이터로 덮어씌워진 뒤 자동 저장됩니다.\n\n계속 진행하시겠습니까?`)) return;
 
     try {
-      const payload = decodeCompactPayload(tokenBody);
-      if (!payload || payload.v !== 1) throw new Error('Invalid code');
+      const payload = (prefix === 'SHK-V2-') ? decodeLzwPayload(tokenBody) : decodeCompactPayload(tokenBody);
+      if (!payload || (payload.v !== 1 && payload.v !== 2)) throw new Error('Invalid code');
 
       if (payload.sn && typeof payload.sn === 'string') {
         window.shkSlotMeta.names[curSlot] = payload.sn.trim().slice(0, 12);
         saveSlotMeta();
       }
 
-      // 신규 압축 필드(f) 포함 시 스냅샷으로 100% 일괄 복원, 구버전 SHK-V1도 호환
       if (payload.f) {
         const snap = expandCompactSlotToSnap(payload);
         if (snap) localStorage.setItem(SLOT_DATA_PREFIX + curSlot, JSON.stringify(snap));
@@ -2377,17 +2582,135 @@
 
   function clearAllStageDiagInputs() {
     if (typeof stageDiagState === 'undefined' || typeof createDefaultStageDiagState !== 'function') return;
-    if (!confirm('진단실에 입력된 내 현재 세팅(룬 · 소울 · 1~4차 특성 · 몬스터 카드)을 모두 비우시겠습니까?\n(현재/목표 스테이지는 유지됩니다)')) return;
+    if (!confirm('진단실에 입력된 내 현재 세팅(룬·마법석 · 소울 · 1~4차 특성 · 몬스터 카드 · 스킬·영웅 · 유니온)을 모두 비우시겠습니까?\n(현재/목표 스테이지는 유지됩니다)')) return;
     const def = createDefaultStageDiagState();
     stageDiagState.runes = def.runes;
     stageDiagState.cores = def.cores;
     stageDiagState.trait1 = def.trait1;
     stageDiagState.trait2Initialized = false;
     stageDiagState.trait2 = def.trait2;
+    stageDiagState.trait3Elem = def.trait3Elem;
     stageDiagState.trait3 = def.trait3;
     stageDiagState.trait4 = def.trait4;
     stageDiagState.mcards = def.mcards;
+    stageDiagState.runeMs = def.runeMs;
+    stageDiagState.deck = def.deck;
+    stageDiagState.union = def.union;
     if (typeof renderStageDiagAll === 'function') renderStageDiagAll();
     triggerAutoSave();
     showGlobalCopyToast('진단실 입력 전체 비우기 완료', '현재 장착 세팅 입력칸이 모두 초기화되었습니다.');
   }
+
+  // ==================== version.json 단일 연동 (배너·푸터 자동 표시 + 중앙 업데이트 팝업) ====================
+  let shkBootedAppVer = "";
+
+  function shkApplyAppVersionUI(ver) {
+    const cleanVer = String(ver || "").trim().replace(/^v\.?/i, "");
+    if (!cleanVer) return;
+    document.querySelectorAll(".shk-app-version").forEach(el => {
+      el.textContent = `v.${cleanVer}`;
+    });
+  }
+
+  // 최초 렌더링 깜빡임 방지: 직전 저장 버전 즉시 반영
+  try {
+    const cachedVer = localStorage.getItem("shk_app_version");
+    if (cachedVer) shkApplyAppVersionUI(cachedVer);
+  } catch (e) {}
+
+  window.shkShowUpdateCenterModal = function(latestVer) {
+    if (document.getElementById("shk_update_center_modal")) return;
+
+    const cleanVer = String(latestVer || "").trim().replace(/^v\.?/i, "");
+    const ov = document.createElement("div");
+    ov.id = "shk_update_center_modal";
+    ov.style.cssText = [
+      "position:fixed", "inset:0", "z-index:99999",
+      "display:flex", "align-items:center", "justify-content:center",
+      "padding:18px", "background:rgba(2, 6, 23, 0.78)",
+      "backdrop-filter:blur(5px)", "-webkit-backdrop-filter:blur(5px)"
+    ].join(";");
+
+    ov.innerHTML = `
+      <div style="width:100%; max-width:350px; background:linear-gradient(165deg,#0f172a 0%,#172554 65%,#0b1120 100%); border:2px solid #38bdf8; border-radius:16px; padding:22px 20px; text-align:center; color:#f8fafc; box-shadow:0 22px 50px rgba(0,0,0,0.85), 0 0 24px rgba(56,189,248,0.35);">
+        <div style="display:inline-block; background:rgba(56,189,248,0.2); border:1px solid #38bdf8; color:#7dd3fc; font-size:11px; font-weight:800; padding:3px 10px; border-radius:999px; margin-bottom:10px;">
+          NEW UPDATE · v.${cleanVer}
+        </div>
+        <div style="font-size:17px; font-weight:900; color:#ffffff; margin-bottom:8px; word-break:keep-all;">
+          새로운 버전이 업데이트되었습니다!
+        </div>
+        <div style="font-size:12.5px; color:#cbd5e1; line-height:1.55; margin-bottom:16px; word-break:keep-all;">
+          최신 기능과 버그 수정 사항을 적용하려면<br>아래 버튼을 눌러 새로고침해 주세요.
+        </div>
+        <button type="button" id="shk_force_refresh_btn" onclick="shkForceHardRefresh('${cleanVer}')"
+          style="width:100%; padding:12px 14px; border-radius:11px; border:1.5px solid #7dd3fc; background:linear-gradient(135deg,#0284c7 0%,#2563eb 100%); color:#ffffff; font-size:14px; font-weight:900; cursor:pointer; box-shadow:0 6px 18px rgba(37,99,235,0.45);">
+          지금 업데이트 (강제 새로고침)
+        </button>
+      </div>`;
+
+    document.body.appendChild(ov);
+  };
+
+  window.shkForceHardRefresh = async function(latestVer = "") {
+    const btn = document.getElementById("shk_force_refresh_btn");
+    if (btn) {
+      btn.disabled = true;
+      btn.innerText = "캐시 정리 및 새로고침 중...";
+    }
+    const cleanVer = String(latestVer || "").trim().replace(/^v\.?/i, "");
+    try {
+      if (cleanVer) localStorage.setItem("shk_app_version", cleanVer);
+      if ("caches" in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map(k => caches.delete(k)));
+      }
+      if ("serviceWorker" in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map(r => r.unregister()));
+      }
+    } catch (e) {}
+
+    const url = new URL(window.location.href);
+    url.searchParams.set("v", cleanVer || String(Date.now()));
+    url.searchParams.set("_r", String(Date.now()));
+    window.location.replace(url.toString());
+  };
+
+  async function shkCheckRemoteVersion(isInitial = false) {
+    try {
+      const res = await fetch(`version.json?_t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      const remoteVer = String(data && data.v || "").trim().replace(/^v\.?/i, "");
+      if (!remoteVer) return;
+
+      // 1) 상단 배너 & 하단 푸터 버전 자동 동기화
+      shkApplyAppVersionUI(remoteVer);
+
+      // 2) 업데이트 감지 (기존 저장 버전 또는 접속 당시 버전과 다르면 중앙 팝업)
+      let savedVer = "";
+      try { savedVer = String(localStorage.getItem("shk_app_version") || "").trim().replace(/^v\.?/i, ""); } catch (e) {}
+
+      if (isInitial || !shkBootedAppVer) {
+        shkBootedAppVer = savedVer || remoteVer;
+        if (!savedVer) {
+          try { localStorage.setItem("shk_app_version", remoteVer); } catch (e) {}
+        } else if (savedVer !== remoteVer) {
+          window.shkShowUpdateCenterModal(remoteVer);
+        }
+      } else if (remoteVer !== shkBootedAppVer) {
+        window.shkShowUpdateCenterModal(remoteVer);
+      }
+    } catch (e) {}
+  }
+
+  // 최초 로드 즉시 동기화 · 탭 복귀 시 · 5분마다 자동 버전 체크
+  if (document.readyState === "loading") {
+    window.addEventListener("DOMContentLoaded", () => shkCheckRemoteVersion(true));
+  } else {
+    shkCheckRemoteVersion(true);
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") shkCheckRemoteVersion(false);
+  });
+  setInterval(() => shkCheckRemoteVersion(false), 5 * 60 * 1000);

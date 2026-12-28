@@ -922,7 +922,118 @@
     "을 먼저 끝내는 것이 열쇠 대비 효율이 압도적으로 높습니다. 아래 입력칸에 본인 보물던전 3 보상량을 넣으면 즉시 비교됩니다.": "first gives overwhelmingly higher efficiency per Key. Enter your Treasure Dungeon 3 rewards below to compare instantly.",
     "보던3 1회당 절망의 정수": "Essence of Despair per TD3 Run",
     "보던3 1회당 고대의 돌": "Ancient Stones per TD3 Run",
-    "현재 3차 전직 레벨 (40~54)": "Current Tier 3 Level (40–54)"
+    "현재 3차 전직 레벨 (40~54)": "Current Tier 3 Level (40–54)",
+    "룬 & 마법석 도우미 v.2.0.0 (10칸 + 마법석 64종 통합)": "Rune & Magic Stone Helper v.2.0.0 (10 Slots + 64 Magic Stones)",
+    "룬 마법석 통합 도우미 64종 방어구 반지 목걸이 엠블렘 심연장식 무기 천상 명황 과성장 마녀 토테미즘": "Rune Magic Stone Helper 64 Types Armor Ring Necklace Emblem Abyss Accessory Weapon Celestial Underworld Emperor Overgrowth Witch Totemism",
+    "룬 · 마법석 10칸": "Rune · Magic Stone 10 Slots",
+    "룬 & 마법석 도우미로 이동": "Go to Rune & Magic Stone Helper",
+    "소울커넥트 코어": "Soul Connect Core",
+    "2차 전직 특성": "Tier 2 Traits",
+    "1차 전직 특성": "Tier 1 Traits",
+    "4차 소울 링크": "Tier 4 Soul Link",
+    "몬스터 카드 3장": "3 Monster Cards",
+    "스킬 · 영웅 덱": "Skill · Hero Deck",
+    "스킬·영웅 도우미로 이동": "Go to Skill & Hero Helper",
+    "유니온 배치": "Union Layout",
+    "유니온 도우미로 이동": "Go to Union Helper",
+    "현재 추천과 동일(최적)": "Matches Recommendation (Optimal)",
+    "내 현재 룬·마법석 / 소울 / 특성 / 몬카 / 스킬·영웅 / 유니온": "My Current Runes·Magic Stones / Soul / Traits / Monster Cards / Skills·Heroes / Union",
+    "먼저 [룬 & 마법석 도우미]에서 보유 중인 룬을 선택해 주세요.": "Please select your owned Runes in [Rune & Magic Stone Helper] first.",
+    "+ 마법석 미장착": "+ No Magic Stone",
+    "아직 [룬 & 마법석 도우미]에 보유 중인 룬이 선택되어 있지 않습니다.": "No owned Runes are selected in [Rune & Magic Stone Helper] yet.",
+    "룬 & 마법석 도우미에서 상세 보기 ➔": "View details in Rune & Magic Stone Helper ➔",
+    "현재 장착 룬이 [룬 & 마법석 도우미]에 체크된 보유 룬 추천보다 높습니다.": "Your equipped Rune is higher than the recommendation from Runes checked in [Rune & Magic Stone Helper].",
+    "착용 중인 상위 룬을 [룬 & 마법석 도우미] 보유 목록에도 체크해 주세요.": "Please also check your equipped higher-tier Runes in [Rune & Magic Stone Helper].",
+    "슬롯 클릭 시 해당 부위 룬 + (불멸 룬은 마법석까지) 선택창이 열립니다.": "Click a slot to select its Rune (and Magic Stone for Immortal Runes).",
+    "3차 속성 버프 선택": "Select Tier 3 Element Buff",
+    "(현재 추천:": "(Current Rec:",
+    "(변경)": "(Changed)",
+    "현재 선택한 3차 속성 버프와 특화가 추천과 일치합니다.": "Your selected Tier 3 Element Buff & Specializations match the recommendation.",
+    "불멸 룬 선택 시 상단에서 장착 중인 마법석(전용·공용)과 등급도 함께 설정할 수 있습니다": "When selecting an Immortal Rune, you can also set your equipped Magic Stone (Exclusive/Common) & tier at the top.",
+    "선택 불멸 룬:": "Selected Immortal Rune:",
+    "· 마법석:": "· Magic Stone:",
+    "마법석 해제": "Unequip Magic Stone",
+    "장착 적용 ✓": "Apply Equipped ✓",
+    "먼저 [스킬 & 영웅 도우미] 또는 [유니온 도우미]에서 보유 스킬·영웅을 등록해 주세요.": "Please register your owned Skills & Heroes in [Skill & Hero Helper] or [Union Helper] first.",
+    "유니온·인벤토리의 돌파·각성 스펙이 자동 반영됩니다": "BT & Awakening specs from Union/Inventory are auto-applied.",
+    "장착 해제": "Unequip",
+    "슬롯을 클릭해 현재 인게임에서 장착 중인 스킬·영웅을 선택하거나": "Click a slot to select your currently equipped in-game Skill/Hero, or",
+    "후 다르게 낀 칸만 수정하세요.": "then edit only the slots that differ.",
+    "스킬·영웅 도우미로 이동 ➔": "Go to Skill & Hero Helper ➔",
+    "현재 장착 중인 스킬·영웅 덱이 보유 스펙 기준 최고 배율(최적)입니다.": "Your equipped Skill & Hero deck is the highest multiplier (Optimal) for your owned specs.",
+    "+ 클릭 선택": "+ Click to Select",
+    "미등록": "Unregistered",
+    "추천 교체 권장": "Recommended to Swap",
+    "미부여": "None",
+    "내 현재 스킬": "My Current Skills",
+    "내 현재 영웅": "My Current Heroes",
+    "먼저 [유니온 세팅 도우미]에서 보유 스킬·영웅 스펙을 등록해 주세요.": "Please register your owned Skill & Hero specs in [Union Setup Helper] first.",
+    "유니온 점수 높은 순 정렬 · 이미 다른 칸에 배치된 항목을 누르면 자동으로 위치가 이동합니다": "Sorted by Union Score · Clicking an item already placed in another slot will move it automatically.",
+    "칸 비우기": "Clear Slot",
+    "미보유": "Not Owned",
+    "각 칸을 클릭해 현재 인게임 유니온 배치를 입력하거나": "Click each slot to enter your current in-game Union layout, or",
+    "[스킬+영웅 전체 추천 복사]": "[Copy All Skill+Hero Recs]",
+    "후 다른 칸만 수정해 비교해 보세요.": "then adjust only the differing slots to compare.",
+    "유니온 도우미로 이동 ➔": "Go to Union Helper ➔",
+    "입력하신 유니온 배치가 보유 스펙 기준 최고 효율(최적)입니다.": "Your entered Union layout is the highest efficiency (Optimal) for your owned specs.",
+    "내 현재 배치:": "My Current Layout:",
+    "도우미 추천:": "Helper Rec:",
+    "현재 탭 추천 복사": "Copy Current Tab Rec",
+    "스킬+영웅 전체 복사": "Copy All Skill+Hero",
+    "룬 & 마법석 도우미 ➔": "Rune & Magic Stone Helper ➔",
+    "2. 보물던전 2차 사용처 (2차 Lv.90 ➔ 수호신 올 6돌·잠재 10단위 ➔ 정령 ➔ 드래곤 문양)": "2. Treasure Dungeon 2 Priority (Tier 2 Lv.90 ➔ All Guardians BT 6 & Pot. by 10s ➔ Spirits ➔ Dragon Emblem)",
+    "보던2": "TD2",
+    "[2단계 · 수호신 재화 — 올 6돌 & 잠재 10단위 균등 우선!]": "[Phase 2 · Guardian Resources — All BT 6 & Even Potential by 10s First!]",
+    "수호신의 증표": "Guardian Token",
+    "기본 우선순위:": "Base Priority:",
+    "내 메인 수호신 10돌 이후에는 도감 100%작을 미리 달리지 말고,": "After your main Guardian reaches BT 10, don't rush 100% Codex early—",
+    "전체 수호신 올 6돌 해금 + 잠재능력 10단위씩(10➔20➔30...) 균등 투자": "unlock BT 6 on all Guardians + invest Potential evenly in steps of 10 (10➔20➔30...).",
+    "고대 도감 코어 획득 시 전환:": "Pivot when Ancient Codex Core drops:",
+    "소울커넥트에서": "In Soul Connect,",
+    "[고대 코어3: 수호신 도감]": "[Ancient Core 3: Guardian Codex]",
+    "이 나왔을 때 그 시점에 맞춰": "when you roll this, pivot at that point to",
+    "수호신 5종 도감 100%작 (3종 최소 효율 ➔ 5종 MAX)": "5 Guardians 100% Codex (3 for min efficiency ➔ 5 for MAX)",
+    "속성 시너지 400점+": "Elemental Synergy 400+ pts",
+    "필수!)": "Required!)",
+    "3. 보물던전 3차 사용처 (3차 Lv.45 ➔ 소울 적정선[36단+!] & 열쇠 존버 ➔ 5고패 각성 ➔ 3차 Lv.55)": "3. Treasure Dungeon 3 Priority (Tier 3 Lv.45 ➔ Good Souls [Stage 36+!] & Hoard Keys ➔ 5 Ancient Passives Awk ➔ Tier 3 Lv.55)",
+    "[1단계 · 3차 Lv.40까지]": "[Phase 1 · Up to Tier 3 Lv.40]",
+    "[2단계 · 유효 소울 확보 후 열쇠 존버]": "[Phase 2 · Hoard Keys After Good Souls]",
+    "3차 Lv.40 이후 36단계 이상에서": "After Tier 3 Lv.40, at Stage 36+,",
+    "에 투자합니다. 단, 6슬롯 완전 종결은 확률(운) 비중이 너무 커서 전부 올인하지 말고": "invest in Souls. However, 6-slot perfection is heavily RNG-dependent, so don't go all-in—",
+    "유효 신화 · 유효 고대 코어가 어느 정도 모였다면 보던3 열쇠를 존버": "once you have solid Mythic & Ancient Cores, hoard TD3 Keys",
+    "[3단계 · 스킬·영웅 각성작 완료 + 5고패 제작 후]": "[Phase 3 · After Skill/Hero Awk + 5 Ancient Passives]",
+    "5고대 패시브까지 갖춰졌다면 존버해 둔 열쇠를": "Once you have 5 Ancient Passives, spend your hoarded keys on",
+    "에 투자해": "to work on",
+    "를 진행합니다.": ".",
+    "유효 신화·고대 소울 확보 후 열쇠를 존버해 두었다가,": "Hoard keys after securing good Mythic/Ancient Souls,",
+    "스킬·영웅 각성작 완료 + 5고대 패시브 제작": "then after Skill/Hero Awk + 5 Ancient Passives,",
+    "이 끝난 시점에는 3차 Lv.55를 바로 달리기보다": "instead of rushing Tier 3 Lv.55 immediately,",
+    "1. 수호신 올 6돌·잠재 10단위 균등 & 고대 도감 코어(5종 100%) 투자 순서": "1. Guardian All BT 6 · Even Potential by 10s & Ancient Codex Core (5× 100%) Order",
+    "[핵심 원칙] 올 6돌 + 잠재 10단위 균등이 최우선 ➔ 고대 도감 코어 획득 시 5종 100% 전환!": "[Core Rule] All BT 6 + Even Potential by 10s First ➔ Pivot to 5× 100% on Ancient Codex Core!",
+    "이 없는 상태에서 5종 10돌에 증표를 먼저 묶어두기보다,": "without it, rather than locking Tokens into 5× BT 10 early,",
+    "전원 올 6돌 해금 후 잠재능력을 10단위씩 골고루 올리는 것": "unlocking All BT 6 and raising Potential evenly by 10s",
+    "이 훨씬 효율적입니다. 추후": "is far more efficient. Later,",
+    "고대 도감 코어를 얻었을 때": "when you get the Ancient Codex Core,",
+    "10돌파 시": "at BT 10,",
+    "전투 시작 즉시 변신 + 영구 지속": "Instant Transform at battle start + Permanent duration",
+    "이 열립니다. (3차 공용: 아우렐 / 3차 전용: 카르미나·루시엘·아자엘 / 4차 전용: 녹티엘·세라핀·카밀라 / 4차 공용: 연나래)": "unlocks. (Tier 3 Common: Aurel / Tier 3 Excl: Karmina·Luciel·Azael / Tier 4 Excl: Noctiel·Seraphin·Camilla / Tier 4 Common: Yeonnarae)",
+    "[2단계 · 최우선] 전체 수호신 올 3돌 ➔ 올 6돌 해금 & 잠재 10단위씩 균등 투자:": "[Phase 2 · Top Priority] All Guardians BT 3 ➔ BT 6 & Even Potential by 10s:",
+    "남은 모든 수호신을 먼저": "Raise all remaining Guardians first to",
+    "올 6돌": "All BT 6",
+    "까지 올려 잠재능력 보유효과를 전부 연 뒤, 전원 잠재능력을": "to unlock all Potential owned effects, then raise everyone's Potential",
+    "10단위씩(10➔20➔30...)": "in steps of 10 (10➔20➔30...)",
+    "골고루 올립니다.": "evenly.",
+    "[3단계 · 코어 획득 시] [고대 코어3: 수호신 도감] 나오면 5종 도감 100% 완성:": "[Phase 3 · On Core Drop] Complete 5× 100% Codex when [Ancient Core 3: Guardian Codex] rolls:",
+    "고대 도감 코어를 획득한 시점부터 메인 포함": "Once you get the Ancient Codex Core, pick 5 Guardians (incl. main)",
+    "5종을 골라 10돌·Lv.100·잠재 100": "and max them to BT 10 · Lv.100 · Pot. 100",
+    "으로 집중 마감해": "to complete",
+    "도감 100% 3종(최소 효율) ➔ 5종(MAX)": "3× 100% Codex (Min Eff.) ➔ 5× (MAX)",
+    "을 채웁니다.": ".",
+    "[4단계] 나머지 6돌 수호신 전원 잠재능력 100 마스터 (10단위 균등!):": "[Phase 4] Max Potential 100 on all remaining BT 6 Guardians (Evenly by 10s!):",
+    "도감 5종 완료 후 남은 6돌 수호신들의 잠재능력을": "After completing 5 Codex entries, raise the remaining BT 6 Guardians' Potential",
+    "수호신 올 6돌파 달성 시 전원 잠재능력(보유효과) 해금!": "All Guardians at BT 6 unlocks everyone's Potential (Owned Effect)!",
+    "전원 잠재 10단위씩 균등 투자 ➔ 고대 도감 코어 획득 시 5종 100%!": "Evenly invest Potential by 10s ➔ 5× 100% on Ancient Codex Core!",
+    "먼저 [스킬 & 영웅 도우미] 또는 [유니온 도우미]에 보유 스펙을 등록해 주세요.": "Please register your owned specs in [Skill & Hero Helper] or [Union Helper] first."
   },
   "patterns": [
     {
@@ -940,6 +1051,118 @@
     {
       "regex": "(\\d+)편",
       "replace": "$1 guides"
+    },
+    {
+      "regex": "3차 속성 버프·특화 \\((\\d+)건\\)",
+      "replace": "Tier 3 Element Buff & Spec ($1)"
+    },
+    {
+      "regex": "3차 특화 \\((\\d+)줄\\)",
+      "replace": "Tier 3 Spec ($1 lines)"
+    },
+    {
+      "regex": "추천 마법석: (.+)",
+      "replace": "Rec. Magic Stone: $1"
+    },
+    {
+      "regex": "추천: (.+)",
+      "replace": "Rec: $1"
+    },
+    {
+      "regex": "룬 추천 변경사항 발생 — 추천 룬으로 변경 시 (.+?) 강해집니다!",
+      "replace": "Rune Recommendation Update — Switching to recommended Runes makes you $1 stronger!"
+    },
+    {
+      "regex": "· 4차 Lv\\.(\\d+) 연동",
+      "replace": "· Tier 4 Lv.$1 Synced"
+    },
+    {
+      "regex": "3차 속성 버프\\((.+?) ➔ (.+?)\\) 및 3차 특화 변경사항 발생 \\((\\d+)건 감지\\)",
+      "replace": "Tier 3 Element Buff ($1 ➔ $2) & Spec changes detected ($3)"
+    },
+    {
+      "regex": "3차 특화 변경사항 발생 \\((\\d+)건 감지\\)",
+      "replace": "Tier 3 Spec changes detected ($1)"
+    },
+    {
+      "regex": "\\[(.+?)\\] 현재 장착 룬 · 마법석 선택",
+      "replace": "[$1] Select Equipped Rune & Magic Stone"
+    },
+    {
+      "regex": "\\[(.+?) (\\d+)번 슬롯\\] 현재 장착 (.+?) 선택",
+      "replace": "[$1 Slot $2] Select Equipped $3"
+    },
+    {
+      "regex": "스킬 · 영웅 추천 변경사항 발생 — 추천 조합 적용 시 (.+?) 강해집니다!",
+      "replace": "Skill & Hero Rec. Update — Applying recommended deck makes you $1 stronger!"
+    },
+    {
+      "regex": "현재 전직 기준 스킬 (\\d+)칸 · 영웅 (\\d+)칸 \\(클릭하여 장착\\)",
+      "replace": "Current Class: $1 Skill slots · $2 Hero slots (Click to equip)"
+    },
+    {
+      "regex": "내 덱 상태이상 \\((\\d+)/3\\)",
+      "replace": "My Deck Ailments ($1/3)"
+    },
+    {
+      "regex": "현재 덱 배율: (.+)",
+      "replace": "Current Deck Multiplier: $1"
+    },
+    {
+      "regex": "내 현재 스킬 \\((\\d+)슬롯\\)",
+      "replace": "My Current Skills ($1 Slots)"
+    },
+    {
+      "regex": "내 현재 영웅 \\((\\d+)슬롯\\)",
+      "replace": "My Current Heroes ($1 Slots)"
+    },
+    {
+      "regex": "(\\d+)줄 특수\\(보라\\)",
+      "replace": "Row $1 Special (Purple)"
+    },
+    {
+      "regex": "(\\d+)줄 일반 (\\d+)번",
+      "replace": "Row $1 Normal #$2"
+    },
+    {
+      "regex": "\\[(.+?) 유니온 · (.+?)\\] 현재 배치 선택",
+      "replace": "[$1 Union · $2] Select Current Layout"
+    },
+    {
+      "regex": "(\\d+)줄 특수",
+      "replace": "Row $1 Special"
+    },
+    {
+      "regex": "(\\d+)줄 일반",
+      "replace": "Row $1 Normal"
+    },
+    {
+      "regex": "유니온 추천 변경사항 발생 — 추천 배치 적용 시 (.+?) 강해집니다!",
+      "replace": "Union Rec. Update — Applying recommended layout makes you $1 stronger!"
+    },
+    {
+      "regex": "스테이지 (.+?) 해금",
+      "replace": "Unlocks Stage $1"
+    },
+    {
+      "regex": "현재 vs 추천 배율 \\((스킬|영웅)\\)",
+      "replace": "Current vs Rec. Multiplier ($1)"
+    },
+    {
+      "regex": "(\\d+)줄 일반 · 특수",
+      "replace": "Row $1 Normal · Special"
+    },
+    {
+      "regex": "추천 (\\d+%|-) / (\\d+%|-) ",
+      "replace": "Rec. $1 / $2 "
+    },
+    {
+      "regex": "스킬 유니온 \\((\\d+)/5줄\\)",
+      "replace": "Skill Union ($1/5 Rows)"
+    },
+    {
+      "regex": "영웅 유니온 \\((\\d+)/5줄\\)",
+      "replace": "Hero Union ($1/5 Rows)"
     }
   ]
 }

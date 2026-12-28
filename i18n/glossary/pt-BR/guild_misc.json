@@ -742,6 +742,229 @@
     "코어 비우기 완료": "Cores Limpos",
     "도감 전체 비우기 완료": "Códice Limpo",
     "진단실 입력 전체 비우기 완료": "Entradas do Diagnóstico Limpas",
-    "현재 장착 세팅 입력칸이 모두 초기화되었습니다.": "Todos os campos da build atual foram redefinidos."
-  }
+    "현재 장착 세팅 입력칸이 모두 초기화되었습니다.": "Todos os campos da build atual foram redefinidos.",
+    "📊 투력 분석 (member)": "📊 Análise de Poder (member)",
+    "순위표": "Ranking",
+    "전서버 등수순 (총점)": "Por Rank Geral (Total)",
+    "🎯 정확도 계산중": "🎯 Calculando precisão",
+    "클릭 시 이번 주 예측 정확도 · 강세/이탈 분석 상세 보기": "Clique para ver detalhes de precisão da semana · análise de alta/queda",
+    "전서버 Top 10": "Top 10 Geral",
+    "각성석 1위": "1º em Awakening Stones",
+    "구역 1위 버프": "Buff 1º da Zona",
+    "존버중": "Segurando",
+    "몰빵준비중": "Prep. All-In",
+    "몰빵중": "All-In",
+    "분산투자": "Dividido",
+    "정찰병": "Recon",
+    "주력 이동": "Mudou Foco",
+    "화력폭발": "Explosão de Poder",
+    "화력급감": "Queda de Poder",
+    "인증된 시트 로드 오류": "Erro ao carregar planilha autenticada",
+    "인증 실패 또는 시트 데이터 없음": "Falha na autenticação ou sem dados na planilha",
+    "현재 각성석 1위": "Atual 1º em Awakening Stones",
+    "통합 2관왕 (전서버·각성석 1위)": "Coroa Dupla (1º Geral & Awakening Stones)",
+    "전서버 1위": "1º Geral",
+    "🎯 목표 플래너": "🎯 Planejador de Metas",
+    "🔒 플래너 · 예상컷": "🔒 Planejador · Corte Est.",
+    "📊 예상컷": "📊 Corte Est.",
+    "📈 현재등수": "📈 Rank Atual",
+    "🔥 유입요약": "🔥 Resumo Fluxo",
+    "⚙️ 분석옵션": "⚙️ Opções",
+    "🔧 결원보정": "🔧 Ajuste Vagas",
+    "📉 연속이탈 (-4%)": "📉 Queda Contínua (-4%)",
+    "📉 인원이탈 의심 (-3%)": "📉 Suspeita de Saída (-3%)",
+    "🔗 실측연동": "🔗 Dados Reais",
+    "마감 확정": "Finalizado",
+    "진행중 68%+": "Em andamento 68%+",
+    "정확도:": "Precisão:",
+    "🔥 초과(강자↑):": "🔥 Acima (Fortes↑):",
+    "🎯 적중(±5%):": "🎯 Acerto (±5%):",
+    "📉 미달(이탈/약세↓):": "📉 Abaixo (Queda↓):",
+    "➔ ⚡통계예상": "➔ ⚡Est. Estatística",
+    "길드원 시트 최신화 중...": "Atualizando planilha da guilda...",
+    "시트 저장 및 최신화 완료!": "Planilha salva e atualizada!",
+    "@복사": "@Copiar",
+    "@오더 복사": "@Copiar Ordem",
+    "강자 분산서브": "Sub-divisão de Forte",
+    "5위권 접전": "Disputa Top 5",
+    "⚡예상": "⚡Est.",
+    "배정 예정(🎯)과 이미 침(🔒) 기록을 모두 초기화할까요?": "Resetar todas as alocações planejadas (🎯) e já atacadas (🔒)?",
+    "🗑️ 예정 · 이미 침 배분을 전체 초기화했습니다.": "🗑️ Todas as alocações planejadas e atacadas foram resetadas.",
+    "6개 구역의 목표 등수 · 고정(📌) · 직접 목표점수 · 몰빵 설정을 모두 초기화할까요?": "Resetar todas as metas de rank, fixos (📌), pontuações alvo e configs de All-In das 6 zonas?",
+    "🎯 모든 구역 목표 설정을 초기화했습니다.": "🎯 Metas de todas as zonas resetadas.",
+    "@태그": "@Tag",
+    "(친 인원 제외 ON)": "(Excl. já atacaram ON)",
+    "미완료": "Pendente",
+    "자동 배분": "Auto-alocar",
+    "👑 버프최적+배분": "👑 Ótimo Buff+Alocar",
+    "🚀 목표컷 배분": "🚀 Alocar p/ Meta",
+    "친 인원 제외": "Excl. já atacaram",
+    "📋 복사": "📋 Copiar",
+    "📋 @복사": "📋 @Copiar",
+    "🎯 목표 전체": "🎯 Todas Metas",
+    "목표 등수 · 고정 · 직접 목표점수 · 몰빵 전부 초기화": "Resetar metas de rank, fixos, pontuações alvo e All-In",
+    "예정만": "Só Planejados",
+    "배정 예정(🎯) 타수만 초기화 (이미 침 유지)": "Resetar apenas ataques planejados (🎯) (mantém já atacados)",
+    "🗑️ 배분 전체(침 포함)": "🗑️ Tudo (incl. Atacou)",
+    "배정 예정(🎯) + 이미 침(🔒) 기록 모두 초기화": "Resetar registros planejados (🎯) + já atacados (🔒)",
+    "📋 @태그 미갱신 명단이 복사되었습니다!": "📋 Lista @Tag de desatualizados copiada!",
+    "📋 @태그 0점 미기입 명단이 복사되었습니다!": "📋 Lista @Tag de 0 pts / não preenchidos copiada!",
+    "최강자": "Mais Forte",
+    "성장왕": "Rei do Crescimento",
+    "성장여왕": "Rainha do Crescimento",
+    "⏳ 시트 저장 중...": "⏳ Salvando na planilha...",
+    "📋 @미갱신 복사": "📋 Copiar @Desatualizados",
+    "📋 0점 복사": "📋 Copiar 0 pts",
+    "📋 @0점 복사": "📋 Copiar @0 pts",
+    "📋 @미갱신 태그 복사": "📋 Copiar @Tag Desatualizados",
+    "미갱신 0명 ▾": "Desatualizados: 0 ▾",
+    "입력완료": "Preenchido",
+    "터치해 점수 입력": "Toque p/ inserir pontuação",
+    "배정 삭제": "Remover alocação",
+    "📋 ${tagLbl}전체 영역 오더가 복사되었습니다!": "📋 Ordem de todas as zonas copiada!",
+    "전체 영역 오더가 복사되었습니다!": "Ordem de todas as zonas copiada!",
+    "복사할 배정 인원이 없습니다.": "Nenhum membro alocado para copiar."
+  },
+  "patterns": [
+    {
+      "regex": "전서버 (\\d+)위",
+      "replace": "$1º Geral"
+    },
+    {
+      "regex": "존버중 \\(전주 (\\d+)%\\)",
+      "replace": "Segurando (Sem. ant. $1%)"
+    },
+    {
+      "regex": "몰빵준비중 \\((\\d+)%\\)",
+      "replace": "Prep. All-In ($1%)"
+    },
+    {
+      "regex": "몰빵중 \\(([^)]+)\\)",
+      "replace": "All-In ($1)"
+    },
+    {
+      "regex": "화력급감 \\((\\d+)%\\)",
+      "replace": "Queda de Poder ($1%)"
+    },
+    {
+      "regex": "화력폭발 \\(\\+(\\d+)%\\)",
+      "replace": "Explosão de Poder (+$1%)"
+    },
+    {
+      "regex": "이동 \\(([^➔]+)➔([^)]+)\\)",
+      "replace": "Moveu ($1➔$2)"
+    },
+    {
+      "regex": "분산투자 \\((\\d+)곳\\)",
+      "replace": "Dividido ($1 zonas)"
+    },
+    {
+      "regex": "(\\d+)곳",
+      "replace": "$1 zonas"
+    },
+    {
+      "regex": "🥷 존버\\((\\d+)\\)",
+      "replace": "🥷 Segurando ($1)"
+    },
+    {
+      "regex": "🔄 소폭결원반등 \\(\\+약 (\\d+)명\\)",
+      "replace": "🔄 Leve Rebote (+~$1)"
+    },
+    {
+      "regex": "📈 강세성장 \\(([^)]+)\\)",
+      "replace": "📈 Crescimento Forte ($1)"
+    },
+    {
+      "regex": "↓이탈/약세 ([^%]+)%",
+      "replace": "↓Queda/Fraqueza $1%"
+    },
+    {
+      "regex": "예상보다 강한 길드\\(↑(\\d+)개\\)",
+      "replace": "Guildas acima do esperado (↑$1)"
+    },
+    {
+      "regex": "예상치에 못 미치는 길드\\(↓(\\d+)개\\)",
+      "replace": "Guildas abaixo do esperado (↓$1)"
+    },
+    {
+      "regex": "예측치와 거의 일치\\(±5% 적중 (\\d+)%\\)",
+      "replace": "Quase exato (±5% acerto $1%)"
+    },
+    {
+      "regex": "⚡ 오프셋 ([+-]?[\\d.]+)% 즉시 보정",
+      "replace": "⚡ Aplicar offset $1% agora"
+    },
+    {
+      "regex": "\\(중앙오차 ([+-]?[\\d.]+)%\\)",
+      "replace": "(Erro mediano $1%)"
+    },
+    {
+      "regex": "\\(1인평균 ([^)]+)\\)",
+      "replace": "(Média/membro $1)"
+    },
+    {
+      "regex": "전주 강자 \\(총 ([^)]+)\\)",
+      "replace": "Forte Sem. Ant. (Total $1)"
+    },
+    {
+      "regex": "전주 강자 \\(([^)]+)\\)",
+      "replace": "Forte Sem. Ant. ($1)"
+    },
+    {
+      "regex": "타구역 (\\d+)곳 \\(([^)]+)\\)",
+      "replace": "$1 outras zonas ($2)"
+    },
+    {
+      "regex": "예상 (\\d+)위",
+      "replace": "Est. $1º"
+    },
+    {
+      "regex": "(\\d+)위",
+      "replace": "$1º"
+    },
+    {
+      "regex": "([\\d,]+)점",
+      "replace": "$1 pts"
+    },
+    {
+      "regex": "미갱신 (\\d+)명 ▾",
+      "replace": "Desatualizados: $1 ▾"
+    },
+    {
+      "regex": "재갱신 \\(([^)]+)\\)",
+      "replace": "Reatualizar ($1)"
+    },
+    {
+      "regex": "([^\\s]+)요일 최신",
+      "replace": "Mais recente ($1)"
+    },
+    {
+      "regex": "\\[([^\\]]+)\\] 길드원 시트 동기화 중\\.\\.\\.",
+      "replace": "[$1] Sincronizando planilha dos membros..."
+    },
+    {
+      "regex": "\\[([^\\]]+)\\] 점수 시트 저장 중\\.\\.\\.",
+      "replace": "[$1] Salvando pontuação na planilha..."
+    },
+    {
+      "regex": "길드 내 최고 화력 \\(3타 ([^)]+)\\)",
+      "replace": "Maior poder da guilda (3 hits $1)"
+    },
+    {
+      "regex": "이번주 성장 1위 \\(([^)]+)\\)",
+      "replace": "1º Crescimento da Semana ($1)"
+    },
+    {
+      "regex": "이번주 성장 2위 \\(([^)]+)\\)",
+      "replace": "2º Crescimento da Semana ($1)"
+    },
+    {
+      "regex": "전주 1타: ([^\\n]+)",
+      "replace": "Sem. ant. 1 hit: $1"
+    },
+    {
+      "regex": "([^\\s]+) 영역",
+      "replace": "Zona $1"
+    }
+  ]
 }

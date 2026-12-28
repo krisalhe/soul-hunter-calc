@@ -124,7 +124,7 @@
     { id:"imm_rg_chojeondo", tier:"immortal", part:"ring", name:"초전도", elem:"light", mult:24001, desc:"'과부하' 적 번개 속성 피해 +2,400,000% (24,001배)", cond:"뇌전검무 9돌파 필수" },
     { id:"imm_rg_jeolmang", tier:"immortal", part:"ring", name:"절망", elem:"dark", mult:24001, desc:"'공포' 적 어둠 속성 피해 +2,400,000% (24,001배)", cond:"암흑붕괴 9돌파 필수" },
     { id:"imm_rg_witch", tier:"immortal", part:"ring", name:"마녀의 반지", mult:250001, pairReq:"imm_nk_witch", desc:"모든 피해량 +25,000,000% (250,001배 곱연산, 세트 시 625억 배!)", cond:"⚠️ 목걸이 '마녀의 펜던트' 미장착 시 방무 100 고정!" },
-    { id:"imm_rg_daegi", tier:"immortal", part:"ring", name:"대기만성", mult:161161, desc:"룬공 증폭 16,000% × 모든 피해량 100,000% (총 161,161배)", cond:"전투 10초 경과 시 풀스택" },
+    { id:"imm_rg_daegi", tier:"immortal", part:"ring", name:"대기만성", mult:161161, desc:"룬공 증폭 16,000% × 모든 피해량 100,000% (전용 마법석 장착 시 2종 옵션 효율 제곱 증폭 ➔ 반지 종결!)", cond:"전투 10초 경과 (신화↑ 마법석 시 시작 풀스택)" },
     { id:"imm_rg_geukyeom", tier:"immortal", part:"ring", name:"극염", elem:"fire", mult:80001, desc:"3차 전직 버프 최대치일 때 불 속성 피해 +8,000,000% (80,001배)", cond:"화염 + 3차 버프 풀스택" },
     { id:"imm_rg_geuknoe", tier:"immortal", part:"ring", name:"극뇌", elem:"light", mult:80001, desc:"3차 전직 버프 최대치일 때 번개 속성 피해 +8,000,000% (80,001배)", cond:"번개 + 3차 버프 풀스택" },
     { id:"imm_rg_geukam", tier:"immortal", part:"ring", name:"극암", elem:"dark", mult:80001, desc:"3차 전직 버프 최대치일 때 어둠 속성 피해 +8,000,000% (80,001배)", cond:"어둠 + 3차 버프 풀스택" },
@@ -173,7 +173,7 @@
     { id:"imm_nk_nanta", tier:"immortal", part:"neck", name:"난타", jobType:"reaper", mult:24001, desc:"강타 필요 타수 5배, 공속 +50%, 룬 강타 피해 +2,400,000% (24,001배)", cond:"강타 타수 5배 페널티 주의" },
     { id:"imm_nk_witch", tier:"immortal", part:"neck", name:"마녀의 펜던트", mult:250001, pairReq:"imm_rg_witch", desc:"모든 피해량 +25,000,000% (250,001배 곱연산, 세트 시 625억 배!)", cond:"⚠️ 반지 '마녀의 반지' 미장착 시 방무 피해 100 고정!" },
     { id:"imm_nk_yonggisa", tier:"immortal", part:"neck", name:"용기사", mult:160001, desc:"드래곤 탑승 및 승급 3단계 시 모든 피해량 총 +16,000,000% (160,001배)", cond:"드래곤 승급 3단계 이상" },
-    { id:"imm_nk_geomap", tier:"immortal", part:"neck", name:"검압", jobType:"reaper", mult:80001, desc:"강타 필요 타수 3 고정 + 룬 강타 피해 +8,000,000% (회전율 보정 · 불멸 마마 이전 사신 1티어!)", cond:"대사신(강타) 전용" },
+    { id:"imm_nk_geomap", tier:"immortal", part:"neck", name:"검압", jobType:"reaper", mult:80001, desc:"강타 필요 타수 3 고정 + 룬 강타 피해 +8,000,000% (80,001배)", cond:"대사신(강타) 전용" },
     { id:"imm_nk_yeongchang", tier:"immortal", part:"neck", name:"영창", jobType:"mage", mult:80001, desc:"스킬 7개 이상 장착 시 룬 스킬 피해량 총 +8,000,000% (80,001배)", cond:"아크메이지(스킬 7개) 전용" },
     { id:"imm_nk_gunjip", tier:"immortal", part:"neck", name:"군집", jobType:"lord", mult:80001, desc:"영웅 6개 이상 장착 시 룬 영웅 스킬 피해량 총 +8,000,000% (80,001배)", cond:"팬텀(영웅 6명) 전용" },
     { id:"imm_nk_tamyok", tier:"immortal", part:"neck", name:"탐욕", mult:32001, desc:"보물던전 2 35단계 이상 시 룬공 증폭 총 +3,200,000% (32,001배)", cond:"보물던전 2 35단계 이상" },
@@ -253,7 +253,7 @@
     { id:"imm_ab_simyeonjeongbok", tier:"immortal", part:"abyss", name:"심연 정복자", mult:225001, desc:"태초의 심연 40단계 시 총 +22,500,000% (22.5만 배)", cond:"태초의 심연 40단계" },
     { id:"imm_ab_jeongbok", tier:"immortal", part:"abyss", name:"정복자", mult:300001, desc:"챕터 400 이상 시 룬공 총 +30,000,000% (30만 배)", cond:"스테이지 400챕터 이상" },
     { id:"imm_ab_simyeonjohwa", tier:"immortal", part:"abyss", name:"심연 조화", mult:300001, desc:"심연장식 시너지 30 이상 시 총 +30,000,000% (30만 배)", cond:"심연장식 시너지 30" },
-    { id:"imm_ab_night", tier:"immortal", part:"abyss", name:"영원의 순환:밤", mult:250001, pairWithEmblem:"imm_em_day", pairMult:3750001, desc:"'영원의 순환:낮' 장착 시 영구 지속 모든 피해량 총 +375,000,000% (375만 배, 세트 140조 배!)", cond:"엠블렘 '영원의 순환:낮'과 세트 필수" },
+    { id:"imm_ab_night", tier:"immortal", part:"abyss", name:"영원의 순환:밤", mult:500001, pairWithEmblem:"imm_em_day", pairMult:3750001, desc:"'영원의 순환:낮' 장착 시 영구 지속 모든 피해량 총 +375,000,000% (단독 5,000만% · 세트 140조 배!)", cond:"엠블렘 '영원의 순환:낮'과 세트 권장" },
     { id:"imm_ab_gaehwa", tier:"immortal", part:"abyss", name:"개화", mult:1500001, desc:"룬 획득 후 출석 10일 달성 시 심연장식 룬공 +150,000,000% (150만 배)", cond:"획득 후 10일 출석" },
     { id:"imm_ab_simyeondolpa", tier:"immortal", part:"abyss", name:"심연 돌파", mult:1200001, desc:"고대 이상 심연장식(해/별/달/숲) 1개당 3천만% (4개 시 +120,000,000%, 120만 배)", cond:"고대 심연장식 개수 비례" },
     { id:"imm_ab_geukhan", tier:"immortal", part:"abyss", name:"극한의 저력", mult:1200001, desc:"고대 패시브 각성 합계 6 이상 시 룬공 +120,000,000% (120만 배)", cond:"고대 패시브 각성 합 6 이상" },
@@ -308,7 +308,7 @@
     document.getElementById("floating_back_btn").style.display = "flex";
     document.getElementById("floating_guide_btn").style.display = "flex";
     document.getElementById("floating_back_text").innerText = "도우미 모음으로 돌아가기";
-    setFloatingGuideContext('rune', '룬 착용 도우미');
+    setFloatingGuideContext('rune', '룬 & 마법석 도우미');
 
     renderRuneHelperAccordions();
     calculateBestRuneLoadout();
@@ -451,7 +451,9 @@
     renderRuneHelperAccordions();
   }
 
+  window._cachedRuneSpecCtx = null;
   function getUserRuneSpecContext() {
+    if (window._cachedRuneSpecCtx) return window._cachedRuneSpecCtx;
     const sLv = parseInt(document.getElementById('rc_ref_scythe_lv')?.value ?? '15', 10);
     const oLv = parseInt(document.getElementById('rc_ref_orb_lv')?.value ?? '15', 10);
     const aLv = parseInt(document.getElementById('rc_ref_acc_lv')?.value ?? '15', 10);
@@ -525,13 +527,13 @@
       return 1;                              // 5개 미만 미발동
     }
     if (['anc_wp_jangjeon','ete_wp_jangjeon','imm_wp_jangjeon'].includes(r.id) && ctx.ancCore < 3) return 0;
-    if (r.id === 'imm_em_wonron' && ctx.ancPassive !== 'both' && ctx.ancPassive !== 'brk40') return 600001;
-    if (r.id === 'imm_ab_geukhan' && ctx.ancPassive !== 'both' && ctx.ancPassive !== 'awk6') return 400001;
-    if (r.id === 'imm_em_samsingi') return ctx.eternalWeapCnt <= 0 ? 300001 : (1 + ctx.eternalWeapCnt * 500000);
-    if (r.id === 'ete_em_jeongryeong' && !ctx.hasSpirit30) return 7501;
-    if (r.id === 'imm_em_jeongryeong' && !ctx.hasSpirit30) return 150001;
-    if (r.id === 'imm_ab_gaehwa' && !ctx.hasGaehwa) return 300001;
-    if ((r.id === 'imm_em_myeongseong' || r.id === 'imm_ab_goldcard') && !ctx.hasTitleCard) return 150001;
+    if (r.id === 'imm_em_wonron' && ctx.ancPassive !== 'both' && ctx.ancPassive !== 'brk40') return 1;
+    if (r.id === 'imm_ab_geukhan' && ctx.ancPassive !== 'both' && ctx.ancPassive !== 'awk6') return 1;
+    if (r.id === 'imm_em_samsingi') return ctx.eternalWeapCnt <= 0 ? 1 : (1 + ctx.eternalWeapCnt * 500000);
+    if (r.id === 'ete_em_jeongryeong' && !ctx.hasSpirit30) return 1;
+    if (r.id === 'imm_em_jeongryeong' && !ctx.hasSpirit30) return 1;
+    if (r.id === 'imm_ab_gaehwa' && !ctx.hasGaehwa) return 1;
+    if ((r.id === 'imm_em_myeongseong' || r.id === 'imm_ab_goldcard') && !ctx.hasTitleCard) return 1;
     if (['anc_ab_gwangpung','ete_ab_gwangpung','imm_ab_gwangpung'].includes(r.id)) return Math.max(1, Math.round((r.mult - 1) * Math.min(1, Math.max(0, Math.floor(ctx.atkSpd / 10) / 10))) + 1);
     if (['anc_ab_gwansok','ete_ab_gwansok','imm_ab_gwansok'].includes(r.id)) return Math.max(1, Math.round((r.mult - 1) * Math.min(1, Math.max(0, Math.floor(ctx.movSpd / 10) / 20))) + 1);
     if (r.id === 'imm_wp_sujip') return Math.max(11000000, Math.min(8, Math.floor(Math.max(0, ctx.immCollect) / 10)) * 11000000);
@@ -747,11 +749,6 @@
         if (n && (!n.elem || n.elem === currentRuneElem) && (!n.jobType || n.jobType === currentRuneJob)) {
           if (n.pairWithRing) {
             nMult = (r && r.id === n.pairWithRing) ? n.pairMult : 1;
-          } else if (n.id === 'imm_nk_geomap') {
-            // 사신 [불멸 검압]: 룬 강타 피해(80,001배) × 강타 타수 3고정 회전율 보정(4.5배) × 불멸 엠블렘(골렘화 등) 시너지(1.05배)
-            // ➔ 영원 마마(2.5억 배) 역전 & 불멸 마마(625억 배) 미만 완벽 정렬!
-            const embSyn = (activeEmblemTier === 'immortal') ? 1.05 : 1.0;
-            nMult = Math.max(1, getEffectiveRuneValue(n, new Set()) * 4.5 * embSyn);
           } else {
             nMult = Math.max(1, getEffectiveRuneValue(n, new Set()));
           }
@@ -790,6 +787,7 @@
         let aMult = 1;
         if (a) {
           if (a.pairWithEmblem && e && e.id === a.pairWithEmblem) aMult = a.pairMult;
+          else if (a.id === 'imm_ab_night') aMult = isUsingTotem ? 1 : (a.mult || 500001);
           else if (a.id === 'imm_ab_jeoju2') aMult = hasBleed ? a.mult : a.noBleedMult;
           else if (a.id === 'imm_ab_simyeondolpa') aMult = ancientAbyssCnt > 0 ? (1 + ancientAbyssCnt * 300000) : 1;
           else aMult = Math.max(1, getEffectiveRuneValue(a, new Set()));
@@ -963,6 +961,14 @@
       HELPER_DIFF_STATE.rune.diffs = {};
       if (window._latestBestRuneEval?.slots && typeof stageDiagState !== 'undefined') {
         stageDiagState.runes = { ...stageDiagState.runes, ...window._latestBestRuneEval.slots };
+        if (window._latestBestRuneEval.msSlots) {
+          const nextMs = {};
+          Object.keys(stageDiagState.runes).forEach(k => {
+            const m = window._latestBestRuneEval.msSlots[k];
+            nextMs[k] = m ? { id: m.id, tier: m.tier } : null;
+          });
+          stageDiagState.runeMs = nextMs;
+        }
       }
       calculateBestRuneLoadout();
     } else if (kind === 'connect') {
@@ -975,6 +981,7 @@
     } else if (kind === 'union') {
       HELPER_DIFF_STATE.union.prev = bm.snap;
       HELPER_DIFF_STATE.union.diffs = { skill: {}, hero: {} };
+      if (typeof syncRecUnionToDiagIfInputted === 'function') syncRecUnionToDiagIfInputted();
       calculateAndRenderUnionBoard();
     } else if (kind === 'mcard') {
       if (window._latestBestMcardEval?.cards && typeof stageDiagState !== 'undefined') {
@@ -985,6 +992,7 @@
       DECK_DIFF_STATE.prev = bm.snap;
       DECK_DIFF_STATE.diffs = {};
       persistPinnedLayout('deck', bm.snap);
+      if (typeof syncRecDeckToDiagIfInputted === 'function') syncRecDeckToDiagIfInputted();
       renderDeckHelperAll();
     }
 
@@ -1284,6 +1292,9 @@
   
     window._latestBestRuneEval = {
       log10: combinedLog10,
+      combinedLog10: combinedLog10,
+      hasMs: false,
+      msSlots: {},
       slots: {
         armor_top: finalArmor.slots[0]?.id || null,
         armor_mid: finalArmor.slots[1]?.id || null,
@@ -1533,14 +1544,81 @@
     if (badge) badge.innerText = `총 보유 선택: ${totalOwned}개`;
   }
 
-  function evaluateConnectCombo(combo) {
-    let totalHyperRatePct = 0, hasHyperRate = false, hasHyperDmg = false, hyperRateTier = null, hyperDmgTier = null;
+  // 몬스터 카드 시너지 실시간 연동 평가 (하크확+하크피 활성: 공포·치명·진화 / 미활성: 노련·공포·진화)
+  function getSoulConnectMcardSynEval(isHyperActive) {
+    const cacheKey = isHyperActive ? 'on' : 'off';
+    if (window._scMcardSynCache && window._scMcardSynCache[cacheKey]) {
+      return window._scMcardSynCache[cacheKey];
+    }
+
+    let result = isHyperActive
+      ? { synMult: 2640, label: '공포 9 · 치명 9 · 진화 9', source: '3신화 27P 기본 가정' }
+      : { synMult: 1232, label: '노련 9 · 공포 9 · 진화 9', source: '3신화 27P 기본 가정' };
+
+    if (typeof MONSTER_CARDS_DB !== 'undefined' && typeof mcardUserSpecs !== 'undefined' &&
+        typeof mcardCondState !== 'undefined' && typeof findBestSynergyAssignmentForCombo === 'function') {
+      const ownedList = [];
+      MONSTER_CARDS_DB.forEach(c => {
+        const sp = mcardUserSpecs[c.id];
+        if (sp && sp.owned) {
+          ownedList.push({ card: c, brk: sp.brk || 0, unlockedSyns: Array.isArray(sp.unlockedSyns) ? sp.unlockedSyns : [] });
+        }
+      });
+
+      if (ownedList.length > 0) {
+        const prevHcrit = mcardCondState.hcrit;
+        mcardCondState.hcrit = Boolean(isHyperActive);
+        try {
+          const totalScore = typeof getEffectiveMcardTotalScore === 'function' ? getEffectiveMcardTotalScore() : 0;
+          const synCache = new Map();
+          let bestTot = -1, bestSyn = null;
+          const evalCand = (arr) => {
+            const eq = evaluateMcardEquipEffects(arr, totalScore);
+            const sy = findBestSynergyAssignmentForCombo(arr, synCache);
+            const tot = eq.equipMult * sy.synMult;
+            if (tot > bestTot) { bestTot = tot; bestSyn = sy; }
+          };
+          const n = ownedList.length;
+          if (n <= 3) {
+            evalCand(ownedList);
+          } else {
+            for (let i = 0; i < n - 2; i++)
+              for (let j = i + 1; j < n - 1; j++)
+                for (let k = j + 1; k < n; k++)
+                  evalCand([ownedList[i], ownedList[j], ownedList[k]]);
+          }
+          if (bestSyn && bestSyn.details) {
+            const parts = MCARD_SYN_KEYS
+              .map(sk => ({ sk, d: bestSyn.details[sk] }))
+              .filter(x => x.d && x.d.pts >= 3)
+              .map(x => `${MCARD_SYN_META[x.sk].name} ${x.d.pts}`);
+            result = {
+              synMult: Math.max(1, bestSyn.synMult || 1),
+              label: parts.length ? parts.join(' · ') : '활성 시너지 없음',
+              source: '내 몬스터 카드 자동 연동'
+            };
+          }
+        } finally {
+          mcardCondState.hcrit = prevHcrit;
+        }
+      }
+    }
+
+    if (!window._scMcardSynCache) window._scMcardSynCache = {};
+    window._scMcardSynCache[cacheKey] = result;
+    return result;
+  }
+
+  function evaluateConnectCombo(combo, includeMcardSyn = true) {
+    let totalHyperRatePct = 0, hasHyperRate = false, hasHyperDmg = false;
     for (const item of combo) {
       if (item.core.isHyperRate) {
         const effStep = getEffectiveCoreStep(item.core, item.tier);
-        if (effStep > 0) { hasHyperRate = true; hyperRateTier = item.tier; totalHyperRatePct += (effStep === 1 ? 15 : (effStep === 2 ? 50 : 100)); }
+        if (effStep > 0) { hasHyperRate = true; totalHyperRatePct += (effStep === 1 ? 15 : (effStep === 2 ? 50 : 100)); }
       }
-      if (item.core.isHyperDmg) { hasHyperDmg = true; hyperDmgTier = item.tier; }
+      if (item.core.isHyperDmg) {
+        if (getEffectiveCoreStep(item.core, item.tier) > 0) hasHyperDmg = true;
+      }
     }
 
     const groups = { 1:[], 2:[], 3:[], 4:[], 5:[], 6:[] };
@@ -1564,34 +1642,35 @@
 
         if (c.isHyperDmg) {
           if (hasHyperRate && totalHyperRatePct > 0 && effStep > 0) {
-            const dmgMult = effStep === 1 ? 25 : (effStep === 2 ? 925 : 123425);
-            hyperDmgMult = Math.max(hyperDmgMult, Math.max(1, dmgMult * Math.min(1, totalHyperRatePct / 100)));
+            const dmgPct = effStep === 1 ? 2500 : (effStep === 2 ? 92500 : 12342500);
+            const rate = Math.min(1, totalHyperRatePct / 100);
+            const effHyperMult = 1 + (dmgPct / 100) * rate;
+            hyperDmgMult = Math.max(hyperDmgMult, effHyperMult);
           }
         } else if (effStep > 0 && !c.isHyperRate) {
           let tm = 1;
           if (c.isMark) {
-            // 적운영 본체 + 표식 코어(16P +1,000 / 20P +120,000% = ×1,201배 · 적운영 10돌은 최대 표식 2배 = 2,400개!) vs 주력 변신 수호신 본체 배율 비교
             const mainGrdVal = document.getElementById('sc_sel_main_grd')?.value ?? '2';
             const jeokBrkVal = document.getElementById('sc_sel_jeok_brk')?.value ?? '10';
             const mainGrdMult = { '0': 5316, '1': 13511, '2': 32960, '3': 239516, '4': 3025215 }[mainGrdVal] || 32960;
             const jeokMultMap = {
-              '6':  { 1: 51,  2: 301,  3: 360301  }, // 6~8돌: 최대 1,200표식 × 25% × 1,201
-              '9':  { 1: 131, 2: 781,  3: 936781  }, // 9돌:   최대 1,200표식 × 65% × 1,201
-              '10': { 1: 301, 2: 1801, 3: 2161801 }  // 10돌:  최대 2,400표식(2배!) × 75% × 1,201
+              '6':  { 1: 51,  2: 301,  3: 360301 },
+              '9':  { 1: 131, 2: 781,  3: 936781 },
+              '10': { 1: 301, 2: 1801, 3: 2161801 }
             };
             const jeokTotalMult = (jeokMultMap[jeokBrkVal] || jeokMultMap['10'])[effStep] || 1;
             tm = Math.max(1, jeokTotalMult / mainGrdMult);
           }
-          else if (c.isAwkSkill) tm = (effStep === 1 ? 50 : (effStep === 2 ? 350 : 3850)) / 100;
-          else tm = Math.max(1, (effStep === 1 ? c.p12 : (effStep === 2 ? (c.p12 + c.p16) : (c.p12 + c.p16 + c.p20))) / 100);
-          if (tm > 1) themePctByCoreId[c.id] = (themePctByCoreId[c.id] || 0) + tm;
+          else if (c.isAwkSkill) tm = 1 + (effStep === 1 ? 50 : (effStep === 2 ? 350 : 3850)) / 100;
+          else tm = 1 + (effStep === 1 ? c.p12 : (effStep === 2 ? (c.p12 + c.p16) : (c.p12 + c.p16 + c.p20))) / 100;
+          if (tm > 1) themePctByCoreId[c.id] = (themePctByCoreId[c.id] || 0) + (tm - 1);
         }
       }
 
-      const atkMult = sumAtkPct > 0 ? (sumAtkPct / 100) : 1;
-      const ampMult = sumAmpPct > 0 ? (sumAmpPct / 100) : 1;
+      const atkMult = 1 + (sumAtkPct / 100);
+      const ampMult = 1 + (sumAmpPct / 100);
       let themeTotalMult = 1;
-      for (const cid in themePctByCoreId) themeTotalMult *= themePctByCoreId[cid];
+      for (const cid in themePctByCoreId) themeTotalMult *= (1 + themePctByCoreId[cid]);
 
       if (num === 6 && hasHyperRate && hasHyperDmg && hyperDmgMult > 1) {
         themeTotalMult *= hyperDmgMult;
@@ -1601,11 +1680,18 @@
       groupMults[num] = gMult;
       totalLog10 += Math.log10(Math.max(1, gMult));
     }
-    return { totalLog10, groupMults };
+
+    const isHyperActive = Boolean(hasHyperRate && hasHyperDmg && totalHyperRatePct > 0);
+    const mcardSyn = (includeMcardSyn && combo.length > 0) ? getSoulConnectMcardSynEval(isHyperActive) : null;
+    if (mcardSyn && mcardSyn.synMult > 1) {
+      totalLog10 += Math.log10(mcardSyn.synMult);
+    }
+
+    return { totalLog10, groupMults, mcardSyn, isHyperActive };
   }
 
   function getSingleInstanceScore(inst) {
-    return evaluateConnectCombo([inst]).groupMults[inst.core.num] || 1;
+    return evaluateConnectCombo([inst], false).groupMults[inst.core.num] || 1;
   }
 
   const SC_GEMS_STORAGE_KEY = 'shk_sc_gems_inv_v1';
@@ -2074,14 +2160,14 @@
         const { effP, coreLog } = getCoreUnlockScore(inst, pSum);
         const hitMaxP = pSum >= maxP ? 1 : 0;
         const overPt = Math.max(0, pSum - maxP);
-        // 1순위: maxP 이상 달성(+1,000,000) > 2순위: 코어 해금배율·effP > 3순위: 불필요한 포인트 오버 최소화(뒷코어 배려) > 4순위: 공/공증·4칸 채움
+        // 1순위: maxP 이상 달성(+1,000,000) > 2순위: 코어 해금배율·effP > 3순위: 4칸 채움(+40) > 4순위: 포인트 오버 최소화(-2) > 5순위: 공/공증
         const statScore = Math.log10(1 + atkSum / 100) + Math.log10(1 + ampSum / 100);
         return (hitMaxP * 1000000)
           + (coreLog * 10000)
           + (effP * 100)
-          - (overPt * 3)
-          + (statScore * 0.25)
-          + (sub.length * 0.05)
+          + (sub.length * 40)
+          - (overPt * 2)
+          + (statScore * 0.5)
           + (tierSum * 0.001);
       }
 
@@ -2211,7 +2297,7 @@
           tSum += (tierWeight[g.tier] || 1);
         }
       }
-      return Math.log10(1 + atk / 100) + Math.log10(1 + amp / 100) + (cnt * 1e-4) + (tSum * 1e-6);
+      return (cnt * 100) + Math.log10(1 + atk / 100) + Math.log10(1 + amp / 100) + (tSum * 1e-6);
     };
 
     let p3Improved = true, p3Guard = 0;
@@ -2266,6 +2352,27 @@
                 }
               }
               if (!p3Improved) { assignments[a][ga] = gA; assignments[b][gb] = gB; }
+            }
+          }
+        }
+      }
+      if (p3Improved) continue;
+
+      // 3-D) 빈 소켓 구제 스왑: 코어 a에 빈 칸이 있고 남은 보석 u가 사슬 초과로 못 들어가면, 코어 b의 보석과 스왑 후 삽입
+      for (let a = 0; a < equippedCores.length && !p3Improved; a++) {
+        if (assignments[a].length >= 4) continue;
+        for (const u of unusedList) {
+          for (let b = 0; b < equippedCores.length && !p3Improved; b++) {
+            if (a === b) continue;
+            for (let gb = 0; gb < assignments[b].length && !p3Improved; gb++) {
+              const gB = assignments[b][gb];
+              assignments[b][gb] = u;
+              assignments[a].push(gB);
+              if (keepsLockedPoints(a) && keepsLockedPoints(b) && evalTotalGemStatObj() > curStatObj + 1e-9) {
+                usedGemIds.add(u.id); p3Improved = true; break;
+              }
+              assignments[a].pop();
+              assignments[b][gb] = gB;
             }
           }
         }
@@ -2822,6 +2929,7 @@
   }
 
   function calculateBestConnectLoadout() {
+    window._scMcardSynCache = {};
     syncScCondUI();
     renderSoulGemInventoryList();
     const allInstances = [];
@@ -2918,6 +3026,41 @@
     window._scEquippedGemIds = new Set();
     if (gemAssignments) gemAssignments.forEach(list => list.forEach(g => window._scEquippedGemIds.add(g.id)));
     renderSoulGemInventoryList();
+
+    // 보유 보석 포인트 부족 코어 안내 배너 (코어 등급은 내리지 않고 부족분만 표시)
+    let gemDeficitBanner = document.getElementById('sc_gem_mode_banner');
+    if (!gemDeficitBanner) {
+      const anchor = document.getElementById('sc_diff_summary_bar');
+      if (anchor && anchor.parentNode) {
+        gemDeficitBanner = document.createElement('div');
+        gemDeficitBanner.id = 'sc_gem_mode_banner';
+        anchor.parentNode.insertBefore(gemDeficitBanner, anchor);
+      }
+    }
+    if (gemDeficitBanner) {
+      const deficits = [];
+      if (gemAssignments && bestCombo.length) {
+        bestCombo.forEach((inst, i) => {
+          const maxP = CORE_TIER_META[inst.tier].maxP;
+          const pSum = (gemAssignments[i] || []).reduce((a, g) => a + g.pt, 0);
+          if (pSum < maxP) {
+            deficits.push(`[${CORE_TIER_META[inst.tier].kr}] ${inst.core.name} (${pSum}/${maxP}P · -${maxP - pSum}P)`);
+          }
+        });
+      }
+      if (deficits.length > 0) {
+        gemDeficitBanner.style.display = 'flex';
+        gemDeficitBanner.className = 'sc-gem-mode-banner is-future';
+        gemDeficitBanner.innerHTML = `
+          <div style="flex:1; min-width:200px; line-height:1.55;">
+            <strong style="color:#fde047; font-size:13px;">보석 포인트 부족 코어 감지 (${deficits.length}개) — 고포인트 보석 파밍 필요</strong><br>
+            <span style="font-size:11.5px; color:#e2e8f0;">부족 목록: <strong style="color:#fda4af;">${deficits.join(' · ')}</strong></span>
+          </div>
+          <button type="button" class="sc-gem-mode-btn" onclick="openScGemModal()">보유 보석 관리 ➔</button>`;
+      } else {
+        gemDeficitBanner.style.display = 'none';
+      }
+    }
     const tierKrMap = { ancient:'고대', mythic:'신화', legend:'전설', unique:'특급', advanced:'상급' };
 
     // 소울커넥트 추천 변경 감지 (코어 변경 + 보석 재배분)
@@ -3090,6 +3233,11 @@
         const cntLabel = cntInNum >= 2 ? ` <span style="color:#fda4af; font-size:12px;">(${cntInNum}개 중복 합연산 적용!)</span>` : (cntInNum === 0 ? ` <span style="color:#64748b; font-size:12px;">(미장착)</span>` : '');
         return `<div class="rune-mult-row"><span><strong>코어 ${num}</strong> (${CORE_GROUPS_META[num - 1].colorName}) 배율${cntLabel}</span><strong style="color:${m > 1 ? '#38bdf8' : '#64748b'};">${formatKoreanNumber(m)}배</strong></div>`;
       }).join('');
+      if (bestEval.mcardSyn) {
+        const ms = bestEval.mcardSyn;
+        const synBadge = bestEval.isHyperActive ? '하크확 ON' : '하크확 OFF';
+        rowsHtml += `<div class="rune-mult-row"><span>🃏 <strong>몬스터 카드 시너지 연동</strong> (${ms.label} · <small style="color:#94a3b8;">${synBadge} · ${ms.source}</small>)</span><strong style="color:#f0abfc;">${formatKoreanNumber(Math.round(ms.synMult))}배</strong></div>`;
+      }
       if (gemAssignments && totalEquippedGems > 0) {
         const gemMult = Math.round((1 + totalGemAtk / 100) * (1 + totalGemAmp / 100));
         rowsHtml += `<div class="rune-mult-row"><span>💎 <strong>장착 보석 ${totalEquippedGems}개 합연산</strong> (공 +${formatKoreanNumber(totalGemAtk)}% / 증폭 +${formatKoreanNumber(totalGemAmp)}%)</span><strong style="color:#fde047;">${gemMult > 1 ? formatKoreanNumber(gemMult) + '배' : '포인트 전용'}</strong></div>`;
@@ -3126,9 +3274,15 @@
       log10: bestEval.totalLog10,
       slots: Array.from({ length: 6 }, (_, i) => bestCombo[i] ? { tier: bestCombo[i].tier, coreId: bestCombo[i].core.id } : null)
     };
-    if (typeof mcardCondState !== 'undefined' && bestCombo.length > 0) {
-      mcardCondState.hcrit = bestCombo.some(x => x.core.id === 'c5_hcrit_rate') && bestCombo.some(x => x.core.id === 'c6_hcrit_dmg');
-      if (typeof calculateBestMcardLoadout === 'function') calculateBestMcardLoadout();
+    if (typeof mcardCondState !== 'undefined' && bestCombo.length > 0 && !window._syncingScMcard) {
+      window._syncingScMcard = true;
+      try {
+        mcardCondState.hcrit = Boolean(bestEval.isHyperActive);
+        if (typeof applyMcardCondToDom === 'function') applyMcardCondToDom();
+        if (typeof calculateBestMcardLoadout === 'function') calculateBestMcardLoadout();
+      } finally {
+        window._syncingScMcard = false;
+      }
     }
     if (typeof updateStageDiagEntryBadge === 'function') updateStageDiagEntryBadge();
   }

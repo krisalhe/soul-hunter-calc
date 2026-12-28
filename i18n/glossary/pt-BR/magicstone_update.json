@@ -179,6 +179,39 @@
     "마법석 미등록 (STEP 3에서 등록)": "Nenhuma Magic Stone cadastrada (registre no STEP 3)",
     "마법석 조건 설정 ➔": "Condições de Magic Stone ➔",
     "마법석 인벤토리 · 도감 스크린샷 자동 스캔": "Scan Automático de Prints (Inventário e Códice de Magic Stones)",
-    "8열 격자 + 292칸 시퀀스 정렬 + 외곽 밝기 자물쇠 판별": "Grade de 8 colunas + alinhamento de 292 slots + detecção de cadeado por brilho"
-  }
+    "8열 격자 + 292칸 시퀀스 정렬 + 외곽 밝기 자물쇠 판별": "Grade de 8 colunas + alinhamento de 292 slots + detecção de cadeado por brilho",
+    "마법석 도감(사전) 스캔 (8열 × 3줄 · 24칸 자동 판별)": "Scan do Códice de Magic Stone (8 col. × 3 linhas · 24 slots auto)",
+    "[심연 장비 ▸ 마법석 사전 ▸ ALL 탭]": "[Abyss Gear ▸ Magic Stone Dictionary ▸ ALL]",
+    "위쪽 줄이 잘리지 않게 상단에 딱 맞춰 8×3(24칸)": "Alinhe ao topo sem cortar a linha superior para mostrar 8×3 (24 slots)",
+    "이 온전히 보이도록 스크롤하며 촬영해 주세요. 자물쇠(미보유)는 자동 스킵되며": "por completo enquanto rola a tela. Cadeados (não possuídos) são ignorados automaticamente e",
+    "[보유 보석] 스크린샷 스캐너 상세 사용법 (BETA)": "[Gems Possuídas] Guia do Scanner de Print (BETA)",
+    "[마법석 도감] 스크린샷 스캐너 상세 사용법 (BETA)": "[Códice de Magic Stone] Guia do Scanner de Print (BETA)",
+    "위쪽 줄이 잘리지 않게 8열 × 3줄 (24칸)": "Sem cortar a linha superior, 8 col. × 3 linhas (24 slots)",
+    "이 온전히 보이도록 스크롤하며 촬영해 주세요.": "por completo enquanto rola a tela.",
+    "등급 선택": "Selecionar Raridade",
+    "영역이 함께 보이게 찍으면 292칸 도감 순서로 자동 정렬되며, 자물쇠(미보유)는 자동 스킵되고": "visível no print para ordenar automaticamente pelos 292 slots do códice; cadeados (não possuídos) são ignorados e",
+    "만 반영됩니다.": "apenas serão aplicados.",
+    "인식된 마법석이 없습니다. [심연 장비 ▸ 마법석 사전 ▸ ALL 탭] 화면인지 확인해 주세요.": "Nenhuma Magic Stone reconhecida. Verifique se a tela é [Abyss Gear ▸ Magic Stone Dictionary ▸ ALL].",
+    "효율 증가 · 신화↑ 시작 시 최대중첩 + 추가효율 (★룬공증·모피증 2종 제곱 증폭!)": "Eficiência+ · Mythic↑ inicia em acúmulo máx. + bônus (★Amplif. quadrática de Rune ATK Amp & All DMG!)",
+    "옵션 2종 제곱 적용": "Amplif. quadrática de 2 opções",
+    "심연의 기사 머리 미착용 시 미적용": "Inativo sem Abyss Knight Helmet equipado",
+    "현재 부위 해제": "Limpar slot atual",
+    "현재 부위": "Slot atual",
+    "전부 특급": "Tudo Epic",
+    "전부 전설": "Tudo Legendary",
+    "전부 신화": "Tudo Mythic",
+    "전부 고대(종결)": "Tudo Ancient (Endgame)",
+    "마법석 도감(사전) 스크린샷 자동 스캔": "Scan Automático de Print do Códice de Magic Stone",
+    "8열 격자 + 292칸 시퀀스 정렬 + 등급별 자물쇠 정밀 판별": "Grade 8 col. + ordenação 292 slots + detecção precisa de cadeados por raridade"
+  },
+  "patterns": [
+    {
+      "regex": "\\[([^\\]]+)\\] 부위에 등록된 마법석 (\\d+)종을 모두 해제하시겠습니까\\?",
+      "replace": "Remover todas as $2 Magic Stones registradas em [$1]?"
+    },
+    {
+      "regex": "마법석 도감\\(8열\\) 분석 중 \\((\\d+)/(\\d+)장\\)",
+      "replace": "Analisando Códice de Magic Stone (8 col.) ($1/$2)"
+    }
+  ]
 }

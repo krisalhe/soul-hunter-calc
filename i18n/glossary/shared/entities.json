@@ -27,7 +27,6 @@
     "원소창조": "Element Creation",
     "원소 창조": "Element Creation",
     "고대의 기억": "Ancient Memory",
-
     "집중모드": "Concentration",
     "불의 장막": "Fire Shield",
     "뇌전폭풍": "Thunder Tempest",
@@ -87,7 +86,6 @@
     "불 회오리": "Fire Whirlwind",
     "전류폭발": "Volt Explosion",
     "천둥의 심판": "Judgment of Thunder",
-
     "시라누이": "Shiranui",
     "아스타로테": "Astaroth",
     "나리타": "Narita",
@@ -136,7 +134,6 @@
     "크리스": "Chris",
     "카이": "Kai",
     "샤모스": "Shamos",
-
     "헤스티아": "Hestia",
     "레비나": "Lebina",
     "에레보스": "Erebos",
@@ -183,7 +180,6 @@
     "베인": "Vayne",
     "아그니아": "Agnia",
     "세이라": "Seyra",
-
     "고블린": "Goblin",
     "스켈레톤": "Skeleton",
     "화룡": "Fire Dragon",
@@ -208,7 +204,6 @@
     "루파르그": "Luparg",
     "티그론": "Tigron",
     "드라카르고": "Dracargo",
-
     "백화린": "Baekhwarin",
     "적운영": "Jeokunyeong",
     "녹티스": "Noctis",
@@ -232,7 +227,6 @@
     "세라": "Sera",
     "카밀": "Camilla",
     "연나": "Yeonna",
-
     "응축": "Condensation",
     "대가": "The Price",
     "기회": "Opportunity",
@@ -407,7 +401,6 @@
     "극련:장식": "Ultimate Refinement: Ornament",
     "토테미즘": "Totemism",
     "완벽 추구": "Pursuit of Perfection",
-
     "각성의 증명": "Proof of Awakening",
     "화염의 맹위": "Fury of Flame",
     "번개의 맹위": "Fury of Lightning",
@@ -442,7 +435,6 @@
     "노련": "Veteran",
     "치명": "Lethal",
     "진화": "Evolution",
-
     "펄스": "Pulse",
     "크림슨": "Crimson",
     "이그니스류": "Ignis-type",
@@ -491,6 +483,9 @@
     "영원 장식": "Eternal Accessory",
     "심연": "Abyss",
     "아크메이지": "Archmage",
-    "사신": "Reaper"
+    "사신": "Reaper",
+    "불멸의 일격": "Immortal Strike",
+    "그림리퍼": "Grim Reaper",
+    "소울이터": "Soul Eater"
   }
 }

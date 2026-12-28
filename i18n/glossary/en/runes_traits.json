@@ -84,7 +84,7 @@
     "2초마다 룬 공격력 +300% (최대 3,000%)": "Every 2s, Rune ATK +300% (max +3,000%)",
     "20초 경과 시 풀스택": "Max stacks after 20s",
     "이동속도 50% 감소, 텔레포트 봉인": "MOV SPD -50%, Teleport sealed",
-    "적용된 상태이상 3개일 때 추가 피해 +8,000% (적피증 곱연산)": "With 3 Status effects applied, Bonus DMG +8,000% (Multiplicative)",
+    "적용된 상태이상 3개일 때 추가 피해 +8,000% (적피증 곱연산)": "Bonus DMG +8,000% when 3 Status Effects are active (Enemy DMG Taken Mult)",
     "화상/감전/혼돈 상태이상 3종 유지 필수": "Requires maintaining all 3 Statuses (Burn / Shock / Chaos)",
     "룬 공격력 +1,000% ('상극 II' 함께 장착 시 고대룬 공격력 +30,000%)": "Rune ATK +1,000% (with 'Conflict II', Ancient Rune ATK +30,000%)",
     "룬 공격력 +1,000% ('상생 II' 함께 장착 시 고대룬 공격력 +30,000%)": "Rune ATK +1,000% (with 'Harmony II', Ancient Rune ATK +30,000%)",
@@ -938,10 +938,31 @@
     "적용된 상태이상 3종일 때 추가 피해 +8,000%": "Bonus DMG +8,000% when 3 Status Effects are active",
     "룬 일격/스킬/영웅 스킬 피해": "Rune Strike/Skill/Hero Skill DMG",
     "룬 공격력 총": "Total Rune ATK",
-    "적용된 상태이상 3개일 때 추가 피해 +8,000% (적피증 곱연산)": "Bonus DMG +8,000% when 3 Status Effects are active (Enemy DMG Taken Mult)",
     "적용된 상태이상 3개일 때 추가 피해 +8,000%": "Bonus DMG +8,000% when 3 Status Effects are active",
     "명계 모든 지역 정찰 시 모든 피해량 +5,500,000%": "All DMG +5,500,000% when all Underworld areas are scouted",
     "명계 전 지역 정찰 시 모든 피해 +5,500,000%": "All DMG +5,500,000% when all Underworld areas are scouted",
-    "명계 어딘가를 정찰 완료 시 모든 피해량 +100,000%": "All DMG +100,000% when any Underworld area is scouted"
-  }
+    "명계 어딘가를 정찰 완료 시 모든 피해량 +100,000%": "All DMG +100,000% when any Underworld area is scouted",
+    "룬공 증폭 16,000% × 모든 피해량 100,000% (전용 마법석 장착 시 2종 옵션 효율 제곱 증폭 ➔ 반지 종결!)": "Rune ATK Amp 16,000% × All DMG 100,000% (with Exclusive Magic Stone, both options' efficiency is squared ➔ BiS Ring!)",
+    "전투 10초 경과 (신화↑ 마법석 시 시작 풀스택)": "10s in combat (starts at full stacks with Mythic+ Magic Stone)",
+    "강타 필요 타수 3 고정 + 룬 강타 피해 +8,000,000% (80,001배)": "Strike Required Hits fixed at 3 + Rune Strike DMG +8,000,000% (80,001×)",
+    "대사신(강타) 전용": "Arch Reaper (Strike) Exclusive",
+    "룬 & 마법석 도우미": "Rune & Magic Stone Helper",
+    "공포 9 · 치명 9 · 진화 9": "Fear 9 · Lethal 9 · Evolution 9",
+    "3신화 27P 기본 가정": "Assumes 3 Mythics 27P",
+    "노련 9 · 공포 9 · 진화 9": "Veteran 9 · Fear 9 · Evolution 9",
+    "활성 시너지 없음": "No active synergy",
+    "내 몬스터 카드 자동 연동": "Auto-Sync My Monster Cards",
+    "부족 목록:": "Deficit List:",
+    "보유 보석 관리 ➔": "Manage Owned Gems ➔",
+    "하크확 ON": "Hyper Crit Rate ON",
+    "하크확 OFF": "Hyper Crit Rate OFF",
+    "몬스터 카드 시너지 연동": "Monster Card Synergy Sync",
+    "노련 9셋 + 공포 9셋 + 진화 9셋 (1,232배 · 치명6+노련3 792배보다 1.56배 우위!)": "Veteran 9-Set + Fear 9-Set + Evolution 9-Set (1,232× · 1.56× stronger than Lethal 6 + Veteran 3 at 792×!)"
+  },
+  "patterns": [
+    {
+      "regex": "보석 포인트 부족 코어 감지 \\((\\d+)개\\) — 고포인트 보석 파밍 필요",
+      "replace": "Detected Cores lacking Gem Points ($1) — Farm higher-point Gems"
+    }
+  ]
 }

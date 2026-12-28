@@ -544,6 +544,15 @@
     const bdEl = document.getElementById('mcard_mult_breakdown');
     if (bdEl) bdEl.innerHTML = `카드 3장 장착 배율 <strong style="color:#7dd3fc;">${bestEquip.equipMult.toLocaleString(undefined,{maximumFractionDigits:2})}배</strong> × 활성화 시너지 배율 <strong style="color:#fde047;">${bestSyn.synMult.toLocaleString(undefined,{maximumFractionDigits:2})}배</strong>`;
 
+    if (!window._syncingScMcard && typeof calculateBestConnectLoadout === 'function' && typeof ownedCoresMap !== 'undefined' && ownedCoresMap.size > 0) {
+      window._syncingScMcard = true;
+      try {
+        window._scMcardSynCache = {};
+        calculateBestConnectLoadout();
+      } finally {
+        window._syncingScMcard = false;
+      }
+    }
     if (typeof updateStageDiagEntryBadge === 'function') updateStageDiagEntryBadge();
   }
 
@@ -994,7 +1003,7 @@
   // 인게임 3탭(기본 · 스킬 · 영웅) 48개 전 노드 정식 명칭 & 실제 CP 비용(관문 1/5/10/20/30/50/70/90 · 노드 3/7/10/15/25/40/60/80) 정밀 반영
   function buildBasicTraitTreeDef() {
     const mk = (id, name, shortName, max, cost, icon, role, statName, perLv, unit = '%', extraNote = '') => ({
-      id, name, shortName, max, cost, icon, role, statName, perLv, unit, extraNote, cur: 0, isExtra: false
+      id, name, shortName, max, cost, icon, role, statName, perLv, unit, extraNote, cur: 0, isExtra: false, extraStage: 0
     });
     return {
       basic: [
@@ -1105,27 +1114,32 @@
     const trees = buildBasicTraitTreeDef();
 
     const allNodes = [...trees.basic.flat(), ...trees.skill.flat(), ...trees.hero.flat()];
+    const byId = Object.fromEntries(allNodes.map(n => [n.id, n]));
     const byRole = (r) => allNodes.filter(n => n.role === r);
-    const investNode = (node, extraMark = false, maxCap = null) => {
+    const investNode = (node, extraStage = 0, maxCap = null) => {
+      if (!node) return;
       const lim = maxCap !== null ? Math.min(node.max, maxCap) : node.max;
       while (node.cur < lim && remCP >= node.cost) {
         node.cur++;
         remCP -= node.cost;
-        if (extraMark) node.isExtra = true;
+        if (extraStage > 0) {
+          node.isExtra = true;
+          if (!node.extraStage) node.extraStage = extraStage;
+        }
       }
     };
 
     // 1. 상반부(1~5관문) 필수 관문 + 초반 공통 딜 노드 + 직업별 3단계
     const LOWER_GATES = new Set(['b_g6','b_g7','b_g8','s_g6','s_g7','s_g8','h_g6','h_g7','h_g8']);
-    byRole('core').filter(n => !LOWER_GATES.has(n.id)).forEach(n => investNode(n));
-    if (job === 'reaper') byRole('reaper_early').forEach(n => investNode(n));
-    else byRole('non_reaper_early').forEach(n => investNode(n));
+    byRole('core').filter(n => !LOWER_GATES.has(n.id)).forEach(n => investNode(n, 0));
+    if (job === 'reaper') byRole('reaper_early').forEach(n => investNode(n, 0));
+    else byRole('non_reaper_early').forEach(n => investNode(n, 0));
 
     // 2. 속성 피해량 (3차 Lv.30+면 3속성 전부, 미만이면 주속성만!)
     if (job3Lv30) {
-      ['elem_fire', 'elem_light', 'elem_dark'].forEach(r => byRole(r).forEach(n => investNode(n)));
+      ['elem_fire', 'elem_light', 'elem_dark'].forEach(r => byRole(r).forEach(n => investNode(n, 0)));
     } else {
-      byRole('elem_' + elem).forEach(n => investNode(n));
+      byRole('elem_' + elem).forEach(n => investNode(n, 0));
     }
 
     // 3. 하반부 관문(6·7·8) 순차 해금 — 반드시 전 단계 -1 또는 -2 중 하나를 20/20 MAX 찍어야 다음 관문 개방!
@@ -1140,37 +1154,35 @@
 
     tabOrder.forEach(tabKey => {
       const rows = trees[tabKey];
-      // [행9(5-1/5-2 MAX) ➔ 행10(g6)], [행11(6-1/6-2 MAX) ➔ 행12(g7)], [행13(7-1/7-2 MAX) ➔ 행14(g8)]
       [[9, 10], [11, 12], [13, 14]].forEach(([prevRowIdx, gateRowIdx]) => {
         const prevGate = rows[prevRowIdx - 1][0];
         if (prevGate.cur < 1) return;
         const pair = rows[prevRowIdx];
         const gate = rows[gateRowIdx][0];
         const bridge = activeLeftRoles.has(pair[0].role) ? pair[0] : pair[1];
-        investNode(bridge, false); // 반드시 20/20 MAX까지 투자
-        if (bridge.cur >= bridge.max && gate.cur < 1) investNode(gate, false, 1);
+        investNode(bridge, 0);
+        if (bridge.cur >= bridge.max && gate.cur < 1) investNode(gate, 0, 1);
       });
     });
 
     // 4. 8관문이 열린 주력 / 전환 탭의 8-1 (특성 피해 II · 40/40) 최우선 마스터!
     if (job === 'reaper') {
-      if (trees.basic[14][0].cur >= 1) investNode(trees.basic[15][0], false); // 기본 8-1 (특성 강타 II)
-      if (job3Lv10 && trees.skill[14][0].cur >= 1) investNode(trees.skill[15][0], false); // 스킬 8-1 (특성 스킬 II)
+      if (trees.basic[14][0].cur >= 1) investNode(trees.basic[15][0], 0);
+      if (job3Lv10 && trees.skill[14][0].cur >= 1) investNode(trees.skill[15][0], 0);
     } else if (job === 'mage') {
-      if (trees.skill[14][0].cur >= 1) investNode(trees.skill[15][0], false); // 스킬 8-1 (특성 스킬 II)
+      if (trees.skill[14][0].cur >= 1) investNode(trees.skill[15][0], 0);
     } else {
-      if (trees.hero[14][0].cur >= 1) investNode(trees.hero[15][0], false);   // 영웅 8-1 (특성 영스피 II)
+      if (trees.hero[14][0].cur >= 1) investNode(trees.hero[15][0], 0);
     }
 
-    // 5. 남는 CP: 기본·스킬·영웅 [모든 피해량(-2)]은 전부 합연산(단일 버킷)!
-    // 1CP당 상승%가 가장 높은 순: 8-2(10%/P) ➔ 7-2(8.33%/P) ➔ 6-2(6.25%/P) ➔ 5-2(5%/P) 순으로 투자!
+    // 5. 남는 CP 1순위: [모든 피해량(-2)] — 1CP당 효율 최고 순 (8-2 ➔ 7-2 ➔ 6-2 ➔ 5-2)
     const allDmgOrderTabs = job === 'reaper' ? ['hero', 'skill', 'basic'] : (job === 'mage' ? ['basic', 'hero', 'skill'] : ['basic', 'skill', 'hero']);
     const overflowCandidates = [];
     allDmgOrderTabs.forEach((tabKey, tIdx) => {
       const rows = trees[tabKey];
       [15, 13, 11, 9].forEach(rIdx => {
         if (rows[rIdx - 1][0].cur >= 1) {
-          const allNode = rows[rIdx][1]; // -2 (모든 피해량)
+          const allNode = rows[rIdx][1];
           if (allNode.cur < allNode.max) {
             overflowCandidates.push({ node: allNode, rate: allNode.perLv / allNode.cost, tabPri: tIdx });
           }
@@ -1178,14 +1190,70 @@
       });
     });
     overflowCandidates.sort((a, b) => (b.rate - a.rate) || (a.tabPri - b.tabPri));
-    overflowCandidates.forEach(item => investNode(item.node, true));
+    overflowCandidates.forEach(item => investNode(item.node, 1));
+
+    // 6~8. 모피증 12칸 100% 완료 후 남는 CP 순차 최적화 (이전 단계 완료 전 잔여 CP 유출 방지!)
+    const allDmgDone = allNodes.filter(n => n.role.endsWith('_all')).every(n => n.cur >= n.max);
+    const gateReq = {
+      b_10a:'b_g5', b_12a:'b_g6', b_14a:'b_g7', b_16a:'b_g8',
+      s_10a:'s_g5', s_12a:'s_g6', s_14a:'s_g7', s_16a:'s_g8',
+      h_10a:'h_g5', h_12a:'h_g6', h_14a:'h_g7', h_16a:'h_g8'
+    };
+    const investSeq = (ids, stage) => {
+      for (const id of ids) {
+        const g = gateReq[id];
+        if (g && (!byId[g] || byId[g].cur < 1)) continue;
+        const nd = byId[id];
+        if (!nd) continue;
+        investNode(nd, stage);
+        if (nd.cur < nd.max) return false;
+      }
+      return true;
+    };
+
+    let postPhase = allDmgDone ? 1 : 0; // 0: 모피증 진행중 | 1: 딜·유틸 | 2: 생존 | 3: 비주력 올마스터 | 4: 전체 올마스터(40,728)
+    if (allDmgDone) {
+      // 6단계(extraStage=2): 유효 딜·유틸 (최피증 ➔ 방무 CP효율순 ➔ 쿨감연동 게이지 ➔ 4-1 합연산 공증 업타임순 ➔ 크피)
+      const postDpsIds = job === 'reaper'
+        ? ['s_4a', 'b_6c', 'b_8a', 's_8a', 'h_8a', 'b_4b']
+        : (job === 'mage'
+          ? ['h_8c', 's_4a', 'b_6b', 'b_8a', 's_8a', 'h_8a', 'b_4b']
+          : ['h_8c', 's_4a', 'b_6b', 'b_8a', 'h_8a', 's_8a', 'b_4b']);
+      if (investSeq(postDpsIds, 2)) {
+        postPhase = 2;
+        // 7단계(extraStage=3): 생존 체력·회복 (체력% 효율순 ➔ %회복 ➔ 고정 체력/회복)
+        const survIds = ['h_2b', 'b_2b', 's_2b', 'h_4b', 's_8c', 'b_8c'];
+        if (investSeq(survIds, 3)) {
+          postPhase = 3;
+          // 8단계(extraStage=4): 잉여 CP 비주력/전환 미적용 노드 올마스터
+          const fillIds = job === 'reaper'
+            ? ['h_12a', 'h_10a', 'h_16a', 'h_14a']
+            : (job === 'mage'
+              ? ['h_16a', 'h_14a', 'b_12a', 'b_6a', 'b_10a', 'b_16a', 'b_14a']
+              : ['s_16a', 's_14a', 'b_12a', 'b_6a', 'b_10a', 'b_16a', 'b_14a']);
+          const fillOk = investSeq(fillIds, 4);
+          if (fillOk) {
+            // 3차 토글 OFF 등으로 미투자된 노드가 남아있으면 마무리 투자
+            for (const nd of allNodes) {
+              const g = gateReq[nd.id];
+              if (g && (!byId[g] || byId[g].cur < 1)) continue;
+              if (nd.cur < nd.max) {
+                investNode(nd, 4);
+                if (nd.cur < nd.max) break;
+              }
+            }
+          }
+          if (allNodes.every(n => n.cur >= n.max)) postPhase = 4;
+        }
+      }
+    }
 
     const overflowRole = job === 'reaper' ? 'basic_all' : (job === 'mage' ? 'skill_all' : 'hero_all');
     const tabCP = {};
     ['basic', 'skill', 'hero'].forEach(k => {
       tabCP[k] = trees[k].flat().reduce((acc, n) => acc + n.cur * n.cost, 0);
     });
-    return { lv, totalCP: lv, usedCP: lv - remCP, remCP, trees, tabCP, overflowRole };
+    return { lv, totalCP: lv, usedCP: lv - remCP, remCP, trees, tabCP, overflowRole, allDmgDone, postPhase };
   }
 
   function setBasicTraitLv(val) {
@@ -1236,8 +1304,15 @@
     const n = (window._latestBtraitNodesMap || {})[nodeId];
     const bar = document.getElementById('btrait_node_info_bar');
     if (!n || !bar) return;
-    bar.style.borderColor = n.isExtra ? '#38bdf8' : '#fde047';
-    bar.innerHTML = `<strong style="color:${n.isExtra?'#7dd3fc':'#fde047'};">${n.name} (${n.cur}/${n.max} · 레벨당 ${n.cost} CP)</strong>${n.isExtra ? ' <span class="mini-tag" style="background:#0284c7;color:#fff;">남는 CP 투자 구간</span>' : ''}<div style="color:#e2e8f0; margin-top:3px;">${formatBtraitNodeEffectText(n)}</div>`;
+    const stMeta = {
+      1: { bCol:'#38bdf8', tCol:'#7dd3fc', bg:'#0284c7', lbl:'남는 CP 1순위 · 모피증' },
+      2: { bCol:'#10b981', tCol:'#6ee7b7', bg:'#059669', lbl:'모피증 완료 후 1순위 · 딜/유틸' },
+      3: { bCol:'#a855f7', tCol:'#d8b4fe', bg:'#7e22ce', lbl:'모피증 완료 후 2순위 · 생존' },
+      4: { bCol:'#94a3b8', tCol:'#cbd5e1', bg:'#475569', lbl:'잉여 CP · 비주력 올마스터' }
+    }[n.extraStage || 0];
+    bar.style.borderColor = stMeta ? stMeta.bCol : '#fde047';
+    const tagHtml = stMeta ? ` <span class="mini-tag" style="background:${stMeta.bg};color:#fff;">${stMeta.lbl}</span>` : '';
+    bar.innerHTML = `<strong style="color:${stMeta ? stMeta.tCol : '#fde047'};">${n.name} (${n.cur}/${n.max} · 레벨당 ${n.cost} CP)</strong>${tagHtml}<div style="color:#e2e8f0; margin-top:3px;">${formatBtraitNodeEffectText(n)}</div>`;
   }
 
   function renderBasicTraitAll() {
@@ -1294,7 +1369,11 @@
       const bodyRows = sliceRows.map((rowNodes, idx) => {
         const conn = idx === 0 ? '' : (rowNodes.length > 1 ? '<div class="btrait-conn-bracket"></div>' : '<div class="btrait-conn-line"></div>');
         const nodesHtml = rowNodes.map(n => {
-          const stCls = n.cur > 0 ? (n.isExtra ? 'is-on is-extra' : 'is-on') : 'is-off';
+          const exCls = n.extraStage === 1 ? 'is-extra'
+            : (n.extraStage === 2 ? 'is-post-dps'
+            : (n.extraStage === 3 ? 'is-post-surv'
+            : (n.extraStage === 4 ? 'is-post-fill' : '')));
+          const stCls = n.cur > 0 ? (`is-on ${exCls}`).trim() : 'is-off';
           return `<div class="btrait-node-wrap th-${tab} ${stCls}" onclick="showBasicTraitNodeById('${n.id}')">
             ${n.cost >= 25 ? `<span class="btrait-cost-tag">${n.cost}P</span>` : ''}
             <div class="btrait-hex"><div class="btrait-hex-inner">${getBtraitNodeSvg(n.icon, tab)}</div></div>
@@ -1313,15 +1392,26 @@
     }
 
     const tipEl = document.getElementById('btrait_summary_tip');
-      if (tipEl) {
-        if (job === 'reaper') {
-          tipEl.innerHTML = `💡 <strong style="color:#fde047;">[사신] 핵심 규칙 &amp; CP 투자 우선순위 (20/20 개방 + 모피증 합연산 최대 효율):</strong><br>
-            • <strong>우선 순서:</strong> ① 3탭 하반부 관문(6·7·8) 순차 해금 (기본 <code>5-1~7-1</code> · 스킬 <code>5-1~7-1</code> · 영웅 <code>5-2~7-2</code> 각 <strong>20/20 MAX</strong>) ➔ ② <strong>기본 8-1(특성강타 II) · 스킬 8-1(특성스킬 II)</strong> 마스터 ➔ ③ 남는 CP(하늘색)는 전부 합연산인 <strong>모든 피해량</strong>에 1CP당 효율 최고 순인 <strong>8-2(10%/P) ➔ 7-2(8.33%/P) ➔ 6-2(6.25%/P) ➔ 5-2(5%/P)</strong> 순으로 투자! (잔여 <strong style="color:#6ee7b7;">${sim.remCP}P</strong>)`;
-        } else {
-          tipEl.innerHTML = `💡 <strong style="color:#fde047;">[${jobKr}] 핵심 규칙 &amp; 남는 CP 투자 가이드 (20/20 개방 + 모피증 합연산 최대 효율):</strong><br>
-            • <strong>우선 순서:</strong> 3탭 하반부 관문(6·7·8) 해금을 위해 각 줄 <code>-1</code> 또는 <code>-2</code>를 <strong>20/20 MAX</strong> 찍고 주력 <code>8-1</code>을 마스터한 뒤, 남는 CP(하늘색)는 전부 합연산인 <strong>모든 피해량</strong>에 1CP당 효율 최고 순인 <strong>8-2(10%/P) ➔ 7-2(8.33%/P) ➔ 6-2(6.25%/P) ➔ 5-2(5%/P)</strong> 순으로 투자합니다! (잔여 <strong style="color:#6ee7b7;">${sim.remCP}P</strong>)`;
-        }
-      }
+    if (tipEl) {
+      const postDpsTxt = job === 'reaper'
+        ? '스킬 2-1 적중방무(3.57/P) ➔ 일반 3-3 방무(1.50/P) ➔ 4-1 합연산 공증(평타➔스킬➔영웅) ➔ 일반 2-2 크피'
+        : (job === 'mage'
+          ? '영웅 4-3 영웅 최피증(5중첩) ➔ 스킬 2-1 적중방무 ➔ 일반 3-2 게이지(스킬4 쿨감) ➔ 4-1 합연산 공증(평타➔스킬➔영웅) ➔ 일반 2-2 크피'
+          : '영웅 4-3 영웅 최피증(5중첩) ➔ 스킬 2-1 적중방무 ➔ 일반 3-2 게이지(스킬4 쿨감) ➔ 4-1 합연산 공증(평타➔영웅➔스킬) ➔ 일반 2-2 크피');
+      const phaseBadge = sim.postPhase === 4
+        ? `<span class="mini-tag" style="background:#059669; color:#fff; margin-left:6px;">전체 78노드 올마스터 완료 (40,728 CP)</span>`
+        : (sim.allDmgDone
+          ? `<span class="mini-tag" style="background:#0d9488; color:#fff; margin-left:6px;">모피증 MAX 완료 ➔ 추가 효율 투자 중</span>`
+          : '');
+      const baseLine = job === 'reaper'
+        ? '① 3탭 하반부 관문(6·7·8) 해금 (기본 <code>5-1~7-1</code> · 스킬 <code>5-1~7-1</code> · 영웅 <code>5-2~7-2</code> 각 20/20) ➔ ② <strong>기본/스킬 8-1</strong> 마스터 ➔ ③ <span style="color:#7dd3fc; font-weight:800;">모피증(하늘)</span> <strong>8-2 ➔ 7-2 ➔ 6-2 ➔ 5-2</strong> 순 투자'
+        : '① 3탭 하반부 관문(6·7·8) 해금 및 주력 <code>8-1</code> 마스터 ➔ ② <span style="color:#7dd3fc; font-weight:800;">모피증(하늘)</span> <strong>8-2 ➔ 7-2 ➔ 6-2 ➔ 5-2</strong> 순 투자';
+
+      tipEl.innerHTML = `💡 <strong style="color:#fde047;">[${jobKr}] CP 자동 최적화 순서 (잔여 <strong style="color:#6ee7b7;">${sim.remCP.toLocaleString()}P</strong>)</strong>${phaseBadge}<br>
+        • <strong>핵심 ~ 모피증 MAX:</strong> ${baseLine}<br>
+        • <strong style="color:#6ee7b7;">모피증 완료 후 1순위(민트 · 딜/유틸):</strong> ${postDpsTxt}<br>
+        • <strong style="color:#d8b4fe;">2순위(보라 · 생존):</strong> 체력%(영웅 1-2 ➔ 일반 1-2) ➔ %체회(스킬 1-2 ➔ 영웅 2-2) ➔ 고정 체력/체회(스킬 4-3 ➔ 일반 4-3) ➔ <span style="color:#cbd5e1;">3순위(은색): 잉여 CP 비주력 올마스터</span>`;
+    }
   }
 
   // ==================== ☀️/🌙 다크 · 라이트 모드 (기기 자동 인식 + 수동 전환) ====================
@@ -1370,6 +1460,8 @@
   // ==================== 📂 스마트 서랍 자동 숨김/펼침 (되돌아가기 · 테마 · 자동저장) ====================
   let drawerIdleTimer = null;
   let lastDrawerScrollY = 0;
+  let themeDrawerAutoMuted = false;
+  try { themeDrawerAutoMuted = localStorage.getItem('shk_theme_drawer_muted_v1') === '1'; } catch (e) {}
 
   function setBackDrawerFolded(folded) {
     const el = document.getElementById('floating_back_btn');
@@ -1411,7 +1503,12 @@
     if (!el) return;
     const nextFold = !el.classList.contains('folded');
     setThemeDrawerFolded(nextFold);
-    if (!nextFold) scheduleDrawerAutoFold();
+    if (nextFold) {
+      themeDrawerAutoMuted = true;
+      try { localStorage.setItem('shk_theme_drawer_muted_v1', '1'); } catch (err) {}
+    } else {
+      scheduleDrawerAutoFold();
+    }
   }
 
   function scheduleDrawerAutoFold() {
@@ -1426,15 +1523,14 @@
   function initSmartFloatingDrawers() {
     lastDrawerScrollY = window.scrollY || 0;
 
-    // 1) 스크롤 감지: 위쪽 스크롤 ➔ 되돌아가기 & 테마만 쏙 튀어나옴 (자동저장은 안 튀어나옴!) / 아래쪽 스크롤 & 멈춤 ➔ 쏙 들어감
+    // 1) 스크롤 감지: 위쪽 스크롤 ➔ 되돌아가기 & (미음소거 시) 테마만 쏙 튀어나옴 / 아래쪽 스크롤 & 멈춤 ➔ 쏙 들어감
     window.addEventListener('scroll', () => {
       const curY = window.scrollY || 0;
       const dy = curY - lastDrawerScrollY;
       if (dy < -16) {
-        // 위로 스크롤: 되돌아가기(표시 중일 때) & 테마 서랍만 펼침 (자동저장 제외!)
         const backBtn = document.getElementById('floating_back_btn');
         if (backBtn && backBtn.style.display !== 'none') setBackDrawerFolded(false);
-        setThemeDrawerFolded(false);
+        if (!themeDrawerAutoMuted) setThemeDrawerFolded(false);
       } else if (dy > 16) {
         // 아래로 스크롤: 3개 서랍 모두 쏙 접힘
         setBackDrawerFolded(true);
@@ -1510,22 +1606,22 @@
     '불벼락': ['쿨 12.5초 · 화염', '5타 · 9돌 열상(불 받피 +1,000%)', ['쿨 -2.5초', '방무 +10%', '영구 열상(화상 적 +1,000%)', '피해 +300%'], ['열상 +1,000%', '화상 상태이상 부여', '열상 +9,000% (원소창조 881배)']],
     '어둠 방출': ['확률 5% · 어둠', '5타 · 혼돈 추가피해 +300%', ['발동확률 +30%', '방무 +10%', '상태추가피해 +1,000%', '피해 +300%'], ['피해 증폭 +100%', '피해 증폭 +200%', '피해 증폭 +700%']],
     '뇌전검무': ['쿨 10.5초 · 번개', '5타 · 9돌 과부하(번개 받피 +1,000%)', ['피해 +100%', '쿨 -4.2초', '영구 과부하(감전 적 +1,000%)', '피해 +700%'], ['과부하 +1,000%', '감전 상태이상 부여', '과부하 +9,000% (원소창조 881배)']],
-    '심판의 인장': ['쿨 15초 · 버프', '10초간 최종 피해량 +1,200%', ['지속 +5초', '버프 +100%', '버프 +200%', '버프 +300%'], ['버프 증폭 +50%', '버프 증폭 +150%', '버프 증폭 +500%']],
+    '심판의 인장': ['쿨 15초 · 버프', '10초간 최종 피해량 +2,200%', ['지속 +5초', '버프 +100%', '버프 +200%', '버프 +300%'], ['버프 증폭 +50%', '버프 증폭 +150%', '버프 증폭 +500%']],
     '암흑붕괴': ['쿨 12.8초 · 어둠', '3타 · 9돌 공포(어둠 받피 +1,000%)', ['방무 +10%', '쿨 -6초', '영구 공포(혼돈 적 +1,000%)', '피해 +300%'], ['공포 +1,000%', '혼돈 상태이상 부여', '공포 +9,000% (원소창조 881배)']],
     '환영나비': ['쿨 20초 · 버프', '상태이상 확률 +110% · 9돌 2상태이상', ['버프 +100%', '지속 +10초', '영구 취약(2상태↑ +1,000%)', '버프 +300%'], ['취약 +1,000%', '취약 +4,000%', '스킬각성합9↑ 취약 +18,000%']],
     '지옥불베기': ['확률 10% · 화염', '스킬 타격수 곱연산(×6.5) · 70% 화상(12초)', ['발동확률 +30%', '상태추가피해 +300%', '버프 +100%', '피해 +300%'], ['버프 +100%', '버프 증폭 +150%', '시너지100↑ 버프 증폭 +500%']],
     '썬더 익스큐션': ['확률 10% · 번개', '2차 번개 메인딜 (3타)', ['피해 +100%', '상태추가피해 +300%', '2차 전직 피해 +1,500%', '피해 +700%'], ['발동확률 +10%', '피해 증폭 +200%', '피해 증폭 +700%']],
     '암영참': ['확률 10% · 어둠', '2차 어둠 메인딜 (3타)', ['상태추가피해 +100%', '타수 +6', '2차 전직 피해 +1,500%', '피해 +700%'], ['발동확률 +10%', '피해 증폭 +200%', '피해 증폭 +700%']],
     '인페르노 크라운': ['확률 10% · 화염', '2차 화염 메인딜 (3타)', ['피해 +100%', '타수 +6', '2차 전직 피해 +1,500%', '피해 +700%'], ['발동확률 +10%', '피해 증폭 +200%', '피해 증폭 +700%']],
-    '레디언스': ['쿨 20초 · 버프', '표식 수호신 장착 시 최피 +1,600%', ['버프 +50%', '지속 +10초', '버프 +200%', '버프 +300%'], ['수호신3돌↑ 표식당 +100%', '6돌↑ 표식당 +250%', '9돌↑ 표식당 +1,000%']],
-    '보이드 펄스': ['쿨 20초 · 어둠', '모든 영웅 스킬 피해(곱) +440%', ['버프 +50%', '지속 +10초', '피해 +300%', '버프 +300%'], ['버프 증폭 +50%', '버프 증폭 +150%', '시너지100↑ 버프 증폭 +500%']],
-    '썬더 오빗': ['쿨 20초 · 번개', '모든 강타 피해(곱) +440%', ['버프 +50%', '지속 +10초', '피해 +300%', '버프 +300%'], ['버프 증폭 +50%', '버프 증폭 +150%', '시너지100↑ 버프 증폭 +500%']],
-    '엘리멘탈 차지': ['쿨 20초 · 버프', '3차 속성 버프 추가피해(곱) +500%', ['버프 +50%', '지속 +10초', '버프 +100%', '버프 +250%'], ['버프 증폭 +100%', '2차 전직 증폭 +300%', '3차 전직 증폭 +500% (300배)']],
+    '레디언스': ['쿨 20초 · 버프', '표식 수호신 장착 시 최피 +2,600%', ['버프 +50%', '지속 +10초', '버프 +200%', '버프 +300%'], ['수호신3돌↑ 표식당 +100%', '6돌↑ 표식당 +250%', '9돌↑ 표식당 +1,000%']],
+    '보이드 펄스': ['쿨 20초 · 어둠', '모든 영웅 스킬 피해(곱) +740%', ['버프 +50%', '지속 +10초', '피해 +300%', '버프 +300%'], ['버프 증폭 +50%', '버프 증폭 +150%', '시너지100↑ 버프 증폭 +500%']],
+    '썬더 오빗': ['쿨 20초 · 번개', '모든 강타 피해(곱) +740%', ['버프 +50%', '지속 +10초', '피해 +300%', '버프 +300%'], ['버프 증폭 +50%', '버프 증폭 +150%', '시너지100↑ 버프 증폭 +500%']],
+    '엘리멘탈 차지': ['쿨 20초 · 버프', '3차 속성 버프 추가피해(곱) +500%', ['버프 +50%', '지속 +10초', '버프 +100%', '버프 +250%'], ['버프 증폭 +100%', '2차 전직 증폭 +300%', '3차 전직 증폭 +500% (251배)']],
     '플레어 필라': ['확률 10% · 화염', '3차 화염 메인딜 (3타)', ['피해 +100%', '타수 +6', '3차 전직 피해 +3,000%', '피해 +700%'], ['발동확률 +10%', '피해 증폭 +200%', '3차 전직 증폭 +1,500%']],
     '볼트 스파이럴': ['확률 10% · 번개', '3차 번개 메인딜 (3타)', ['피해 +100%', '상태추가피해 +300%', '3차 전직 피해 +3,000%', '피해 +700%'], ['발동확률 +10%', '피해 증폭 +200%', '3차 전직 증폭 +1,500%']],
     '블랙 베일': ['확률 10% · 어둠', '3차 어둠 메인딜 (3타)', ['상태추가피해 +100%', '타수 +6', '3차 전직 피해 +3,000%', '피해 +700%'], ['발동확률 +10%', '피해 증폭 +200%', '3차 전직 증폭 +1,500%']],
     '오버드라이브': ['쿨 20초 · 버프', '10초간 패시브 효율 +500%', ['버프 +50%', '지속 +10초', '버프 +200%', '버프 +300%'], ['2차 전직 증폭 +100%', '3차 전직 증폭 +230%', '전직Lv.80 증폭 +500%']],
-    '크림슨 웨이브': ['쿨 20초 · 출혈', '기본공격 시 출혈(받피 +380%)', ['고대낫4 버프 +75%', '지속 +10초', '고대오브4 버프 +200%', '고대장식4 버프 +500%'], ['영원낫 증폭 +100%', '영원오브 증폭 +250%', '영원장식 증폭 +600%']],
+    '크림슨 웨이브': ['쿨 20초 · 출혈', '기본공격 시 출혈(받피 +460%)', ['고대낫4 버프 +75%', '지속 +10초', '고대오브4 버프 +200%', '고대장식4 버프 +500%'], ['영원낫 증폭 +100%', '영원오브 증폭 +250%', '영원장식 증폭 +600%']],
     '플레임 펄스': ['확률 10% · 보유효과', '3차 화염 보유효과 전용 (미장착 1각 필수)', ['피해 +100%', '발동확률 +50%', '상태추가피해 +1,200%', '피해 +700%'], ['(보유) 3차10%↑ 불피 +1,000% 곱', '(보유) 50%↑ 불피 +5,000% 곱', '(보유) 최대 시 불피 +24,000% 곱']],
     '썬더 펄스': ['확률 10% · 보유효과', '3차 번개 보유효과 전용 (미장착 1각 필수)', ['피해 +100%', '발동확률 +50%', '상태추가피해 +1,200%', '피해 +700%'], ['(보유) 3차10%↑ 번개피 +1,000% 곱', '(보유) 50%↑ 번개피 +5,000% 곱', '(보유) 최대 시 번개피 +24,000% 곱']],
     '다크 펄스': ['확률 10% · 보유효과', '3차 어둠 보유효과 전용 (미장착 1각 필수)', ['피해 +100%', '발동확률 +50%', '상태추가피해 +1,200%', '피해 +700%'], ['(보유) 3차10%↑ 어둠피 +1,000% 곱', '(보유) 50%↑ 어둠피 +5,000% 곱', '(보유) 최대 시 어둠피 +24,000% 곱']],
@@ -1560,13 +1656,13 @@
     '엘리제': ['쿨 17.5초 · 어둠', '혼돈 +300% · 9돌 어둠 받피 +700%', ['쿨 -3.5초', '타수 +6', '적 어둠 받피 +700%', '공+200% · 공/이속+50%'], ['어둠 받피 증폭 +50%', '어둠 받피 증폭 +150%', '증폭 +400% (시너지150↑ 추가 +800%)']],
     '라이카': ['쿨 14.2초 · 번개', '정전기장 (3타 · 감전 +300%)', ['쿨 -2.9초', '피해 +200%', '상태추가피해 +500%', '공+200% · 공/이속+50%'], ['피해 증폭 +100%', '피해 증폭 +200%', '피해 증폭 +700%']],
     '플레어': ['쿨 17.5초 · 화염', '화상 +300% · 9돌 불 받피 +700%', ['피해 +100%', '상태추가피해 +200%', '적 불 받피 +700%', '공+200% · 공/이속+50%'], ['불 받피 증폭 +50%', '불 받피 증폭 +150%', '증폭 +400% (시너지150↑ 추가 +800%)']],
-    '카엘': ['쿨 15.2초 · 어둠', '100% 혼돈(20초) · 동료 타격수 ×3.5 (닼로 필수)', ['쿨 -3.1초', '상태추가피해 +300%', '버프 +100%', '공+200% · 공/이속+50%'], ['버프 +100%', '버프 증폭 +150%', '시너지100↑ 버프 증폭 +500%']],
-    '셀렌': ['쿨 17.5초 · 번개', '100% 감전(20초) · 강타 타격수 ×4.25 (사신 필수)', ['상태추가피해 +100%', '쿨 -5.5초', '버프 +100%', '공+200% · 공/이속+50%'], ['버프 +100%', '버프 증폭 +150%', '시너지100↑ 단일강타+500% · 증폭+500%']],
+    '카엘': ['쿨 15.2초 · 어둠', '100% 혼돈(20초) · 동료 타격수 ×6.5 (닼로 필수)', ['쿨 -3.1초', '상태추가피해 +300%', '버프 +100%', '공+200% · 공/이속+50%'], ['버프 +100%', '버프 증폭 +150%', '시너지100↑ 버프 증폭 +500%']],
+    '셀렌': ['쿨 17.5초 · 번개', '100% 감전(20초) · 강타 타격수 ×6.5 (사신 필수)', ['상태추가피해 +100%', '쿨 -5.5초', '버프 +100%', '공+200% · 공/이속+50%'], ['버프 +100%', '버프 증폭 +150%', '시너지100↑ 단일강타+500% · 증폭+500%']],
     '루비': ['쿨 16초 · 화염', '100% 화상(20초) · 9돌 무방비(3상태 +1,000%)', ['상태추가피해 +100%', '쿨 -4초', '영구 무방비(3상태↑ +1,000%)', '공+200% · 공/이속+50%'], ['무방비 +1,000%', '격화룬 장착 시 무방비 +4,000%', '무방비 +10,000% (어둠사신 종결)']],
     '묵영': ['확률 10% · 어둠', '2차 어둠 메인딜 (5타)', ['피해 +100%', '상태추가피해 +300%', '2차 전직 피해 +1,500%', '공+200% · 공/이속+50%'], ['발동확률 +10%', '피해 증폭 +200%', '피해 증폭 +700%']],
     '레이나': ['확률 10% · 화염', '2차 화염 메인딜 (5타)', ['상태추가피해 +100%', '타수 +10', '2차 전직 피해 +1,500%', '공+200% · 공/이속+50%'], ['발동확률 +10%', '피해 증폭 +200%', '피해 증폭 +700%']],
     '일레나': ['확률 10% · 번개', '2차 번개 메인딜 (5타)', ['피해 +100%', '타수 +10', '2차 전직 피해 +1,500%', '공+200% · 공/이속+50%'], ['발동확률 +10%', '피해 증폭 +200%', '피해 증폭 +700%']],
-    '세리아': ['쿨 16.4초 · 어둠', '변신 수호신 장착 시 최피 +1,100%', ['버프 +50%', '지속 +10초', '버프 +300%', '공+200% · 공/이속+50%'], ['수호신3돌↑ 모피 증폭 +100%', '6돌↑ 모피 증폭 +250%', '9돌↑ 모피 증폭 +1,500% (19.5배)']],
+    '세리아': ['쿨 16.4초 · 어둠', '변신 수호신 장착 시 최피 +2,600%', ['버프 +50%', '지속 +10초', '버프 +300%', '공+200% · 공/이속+50%'], ['수호신3돌↑ 모피 증폭 +100%', '6돌↑ 모피 증폭 +250%', '9돌↑ 모피 증폭 +1,500% (19.5배)']],
     '카엔': ['쿨 20초 · 화염', '10초간 모든 스킬 피해(곱) +740% (앜메 필수)', ['버프 +50%', '지속 +10초', '버프 +300%', '공+200% · 공/이속+50%'], ['버프 증폭 +50%', '버프 증폭 +150%', '시너지100↑ 버프 증폭 +500%']],
     '엘리시아': ['쿨 20초 · 번개', '10초간 패시브 효율 증가 (영원 과성장 1번 고정)', ['버프 +50%', '지속 +10초', '버프 +150%', '공+200% · 공/이속+50%'], ['버프 증폭 +50%', '2차 전직 증폭 +100%', '3차 전직 증폭 +230%']],
     '칼리아': ['확률 10% · 화염', '3차 화염 메인딜 (5타)', ['상태추가피해 +100%', '타수 +10', '3차 전직 피해 +3,000%', '공+200% · 공/이속+50%'], ['발동확률 +10%', '피해 증폭 +200%', '3차 전직 증폭 +1,500%']],
@@ -1843,10 +1939,10 @@
       return 1 + (basePct * incMult * ampMult) / 100;
     }
 
-    // 4. 지옥불베기 (아크메이지 전용 — 타직업은 타수곱 미적용)
+    // 4. 지옥불베기 (아크메이지 전용 — 타직업은 타수곱 미적용) -> 1각 17.5배 / 3각 147.25배
     if (cleanName === '지옥불베기') {
       if (job !== 'mage') return 1.05;
-      const baseAddPct = 100 + 2.5 * lv;
+      const baseAddPct = 200 + 2.5 * lv;
       const incMult = 1 + (b >= 9 ? 1.0 : 0) + (a >= 1 ? 1.0 : 0);
       const ampMult = 1 + (a >= 2 ? 1.5 : 0) + (a >= 3 && synPts >= 100 ? 5.0 : 0);
       return 1 + (baseAddPct * incMult * ampMult) / 100;
@@ -1911,7 +2007,10 @@
       const basePct = 300 + 2.5 * lv;
       const incMult = 1 + (b >= 3 && pBrk >= 3 ? 0.5 : 0) + (b >= 6 && pBrk >= 6 ? 1.0 : 0) + (b >= 9 && pBrk >= 9 ? 2.0 : 0) + (b >= 10 ? 3.0 : 0);
       const ampMult = 1 + (a >= 1 && pAwk >= 1 ? 1.0 : 0) + (a >= 2 && pAwk >= 2 ? 3.0 : 0) + (a >= 3 && pAwk >= 3 ? 6.0 : 0);
-      return 1 + (basePct * incMult * ampMult) / 100;
+      const baseExMult = 1 + (basePct * incMult * ampMult) / 100;
+      // 화염 아크메이지 Lv.80~84: 불벼락(극)도 45렙 작열의 낙인(×51)을 받을 수 있으므로 그림자 포효(×51)와 공정 비교!
+      const fireMage80ExBonus = (cleanName === '불벼락(극)' && job === 'mage' && elem === 'fire' && is4th && lv4 >= 80 && lv4 < 85 && pAwk >= 1 && a >= 1) ? 51 : 1;
+      return baseExMult * fireMage80ExBonus;
     }
     if (cleanName === '원소돌파') return a === 3 ? (synPts >= 200 ? 51 : 21) : (a === 2 ? 21 : (a === 1 ? 6 : 2.5));
     return 1 + b * 0.1 + a * 0.4;
@@ -1934,20 +2033,20 @@
       return 1 + (basePct * incMult * ampMult) / 100;
     }
 
-    // 2. 셀렌 (사신 전용 — 타직업 강타 버프 미적용!) -> 1각 14.5배 / 3각 748.5배
+    // 2. 셀렌 (사신 전용 — 타직업 강타 버프 미적용!) -> 1각 17.5배 / 3각 883.5배
     if (cleanName === '셀렌') {
       if (job !== 'reaper') return 1.05;
-      const baseAddPct = 100 + 2.5 * lv;
+      const baseAddPct = 200 + 2.5 * lv;
       const incMult = 1 + (b >= 9 ? 1.0 : 0) + (a >= 1 ? 1.0 : 0);
       const ampMult = 1 + (a >= 2 ? 1.5 : 0) + (a >= 3 && synPts >= 100 ? 5.0 : 0);
       const singleMult = (a >= 3 && synPts >= 100) ? 6.0 : 1.0;
       return (1 + (baseAddPct * incMult * ampMult) / 100) * singleMult;
     }
 
-    // 3. 카엘 (다크로드 전용) -> 1각 14.5배 / 3각 124.75배
+    // 3. 카엘 (다크로드 전용) -> 1각 17.5배 / 3각 147.25배
     if (cleanName === '카엘') {
       if (job !== 'lord') return 1.05;
-      const baseAddPct = 100 + 2.5 * lv;
+      const baseAddPct = 200 + 2.5 * lv;
       const incMult = 1 + (b >= 9 ? 1.0 : 0) + (a >= 1 ? 1.0 : 0);
       const ampMult = 1 + (a >= 2 ? 1.5 : 0) + (a >= 3 && synPts >= 100 ? 5.0 : 0);
       return 1 + (baseAddPct * incMult * ampMult) / 100;
@@ -2140,8 +2239,13 @@
         const m = a === 3 ? 85 : (a === 2 ? 30 : (a === 1 ? 14 : 6 + b * 0.4));
         return { score: m * 2.0, role: '1번 슬롯 (고대 과성장)', pinFirst: true, multTxt: `약 ${m.toFixed(0)}배` };
       }
-      const m = a === 3 ? 67.2 : (a === 2 ? 19.8 : (a === 1 ? 8.35 : 4.5));
-      return { score: isOvergrowthGrad ? m * 0.55 : m, role: isOvergrowthGrad ? '과성장 졸업' : '패시브 버퍼', multTxt: `노과성장 ${m.toFixed(1)}배` };
+      const diluted = Boolean(overSk && overSk.owned);
+      const m = diluted ? (1.1 + a * 0.05) : (a === 3 ? 67.2 : (a === 2 ? 19.8 : (a === 1 ? 8.35 : 4.5)));
+      return {
+        score: diluted ? m : (isOvergrowthGrad ? m * 0.55 : m),
+        role: diluted ? '과성장 졸업 (합연산 제외)' : (isOvergrowthGrad ? '과성장 졸업' : '패시브 버퍼'),
+        multTxt: diluted ? `합연산 희석 (약 ${m.toFixed(2)}배)` : `노과성장 ${m.toFixed(1)}배`
+      };
     }
 
     const m = calcExactHeroBuffMult(n, b, a, ctx, activeStatusSet);
@@ -2260,6 +2364,7 @@
         }
         return baseM;
       }
+      if (overSk && overSk.owned) return 1.1 + a * 0.05;
       return a === 3 ? 67.2 : (a === 2 ? 19.8 : (a === 1 ? 8.35 : 4.5));
     }
     return Math.max(1, calcExactHeroBuffMult(n, b, a, ctx, activeStatusSet));
@@ -2357,7 +2462,10 @@
     const collectStatuses = (skills, heroes) => {
       const map = { burn: [], shock: [], chaos: [] };
       if (ctx.hasCurse) { map.burn.push('저주 룬'); map.shock.push('저주 룬'); map.chaos.push('저주 룬'); }
-      if (hasLv85AllStatus) { map.burn.push('찰나의 집중 II'); map.shock.push('찰나의 집중 II'); map.chaos.push('찰나의 집중 II'); }
+      if (hasLv85AllStatus) {
+        const lv85Name = (ctx.job === 'reaper') ? '불멸의 일격' : '찰나의 집중 II';
+        map.burn.push(lv85Name); map.shock.push(lv85Name); map.chaos.push(lv85Name);
+      }
       skills.filter(Boolean).forEach(s => getDeckUnitStatuses('skill', s.cleanName, s.awk).forEach(st => map[st].push(s.cleanName)));
       heroes.filter(Boolean).forEach(h => getDeckUnitStatuses('hero', h.cleanName, h.awk).forEach(st => map[st].push(h.cleanName)));
       const set = new Set();
@@ -2365,10 +2473,61 @@
       return { map, set };
     };
 
+    const calcDeckRealLog10 = (skArr, hrArr, stSet) => {
+      let sLog = 0, hLog = 0;
+      skArr.forEach(s => { if (s) sLog += Math.log10(Math.max(1, getDeckUnitRealMult(s, true, ctx, stSet, ownedHeroes, ownedSkills, bestMageMainUid, hrArr))); });
+      hrArr.forEach(h => { if (h) hLog += Math.log10(Math.max(1, getDeckUnitRealMult(h, false, ctx, stSet, ownedHeroes, ownedSkills, bestMageMainUid, hrArr))); });
+      return sLog + hLog;
+    };
+
     let res = pickWithStatus(initSt);
     let stInfo = collectStatuses(res.skills, res.heroes);
     res = pickWithStatus(stInfo.set);
     stInfo = collectStatuses(res.skills, res.heroes);
+
+    // 실제 최종 상태이상(stInfo.set)으로 스킬·영웅 평가치 즉시 동기화 (1상태인데 나비 61배로 뜨는 버그 차단)
+    res.skills = res.skills.map(s => s ? { ...s, eval: scoreSingleDeckSkill(s, ctx, stInfo.set, bestMageMainUid) } : s);
+    res.heroes = res.heroes.map(h => h ? { ...h, eval: scoreSingleDeckHero(h, ctx, stInfo.set, ownedHeroes, ownedSkills, bestLordMainUid) } : h);
+
+    // 상태이상이 1종뿐이고 환영나비(9돌+) 보유 시: 미보유 상태이상 부여 스킬(예: 그림자 포효 2각+) 교체 실배율 비교
+    const bfOwned = ownedSkills.find(s => s.cleanName === '환영나비' && s.brk >= 9);
+    if (bfOwned && stInfo.set.size < 2) {
+      let bestRealLog = calcDeckRealLog10(res.skills, res.heroes, stInfo.set);
+      const curSkUids = new Set(res.skills.filter(Boolean).map(s => s.uid));
+      const missingStatusSkills = ownedSkills.filter(s =>
+        !curSkUids.has(s.uid) &&
+        getDeckUnitStatuses('skill', s.cleanName, s.awk).some(st => !stInfo.set.has(st))
+      );
+      const protectedCore = new Set(['오버드라이브', '지옥불베기', '썬더 오빗', '보이드 펄스']);
+
+      for (const stSk of missingStatusSkills) {
+        for (let i = 0; i < res.skills.length; i++) {
+          const oldSk = res.skills[i];
+          if (!oldSk || oldSk.eval?.pinFirst || protectedCore.has(oldSk.cleanName) || oldSk.cleanName === '환영나비') continue;
+          const candSk = [...res.skills];
+          candSk[i] = stSk;
+          if (!candSk.some(x => x && x.uid === bfOwned.uid)) {
+            let weakIdx = -1, weakVal = Infinity;
+            candSk.forEach((x, xi) => {
+              if (!x || x.uid === stSk.uid || x.eval?.pinFirst || protectedCore.has(x.cleanName)) return;
+              const v = getDeckUnitRealMult(x, true, ctx, stInfo.set, ownedHeroes, ownedSkills, bestMageMainUid, res.heroes);
+              if (v < weakVal) { weakVal = v; weakIdx = xi; }
+            });
+            if (weakIdx !== -1) candSk[weakIdx] = bfOwned;
+          }
+          const candSt = collectStatuses(candSk, res.heroes);
+          if (candSt.set.size >= 2) {
+            const candLog = calcDeckRealLog10(candSk, res.heroes, candSt.set);
+            if (candLog > bestRealLog + 0.001) {
+              bestRealLog = candLog;
+              res.skills = candSk.map(s => s ? { ...s, eval: scoreSingleDeckSkill(s, ctx, candSt.set, bestMageMainUid) } : s);
+              res.heroes = res.heroes.map(h => h ? { ...h, eval: scoreSingleDeckHero(h, ctx, candSt.set, ownedHeroes, ownedSkills, bestLordMainUid) } : h);
+              stInfo = candSt;
+            }
+          }
+        }
+      }
+    }
 
     const hasButterfly = res.skills.some(s => s && s.cleanName === '환영나비' && s.brk >= 9);
     if (hasButterfly && stInfo.set.size < 2 && res.heroes.length >= 2) {
@@ -2416,6 +2575,81 @@
       totalLog10: skillLog10 + heroLog10,
       ownedCnt: { skill: ownedSkills.length, hero: ownedHeroes.length },
       passiveOwned: { pulseName, pulseSpec: getUnionSpecByName('skill', pulseName), hyunSpec: getUnionSpecByName('hero', '현묵'), hyunyaSpec: getUnionSpecByName('hero', '현야') }
+    };
+  }
+
+  function evaluateCustomDeckLoadout(skillUids, heroUids, rawCtx) {
+    const ctx = { ...(rawCtx || getDeckResolvedContext()), isIdealMode: false };
+    const fullSkCat = getUnionCatalog('skill').map(u => ({ ...u, cleanName: ssGetCleanUnitName(u.name) }));
+    const fullHrCat = getUnionCatalog('hero').map(u => ({ ...u, cleanName: ssGetCleanUnitName(u.name) }));
+    const skById = new Map(fullSkCat.map(u => [u.uid, u]));
+    const hrById = new Map(fullHrCat.map(u => [u.uid, u]));
+
+    const resolveUnit = (uid, type, byId) => {
+      if (!uid) return null;
+      const base = byId.get(uid);
+      if (!base) return null;
+      const sp = (unionUserSpecs[type] || {})[uid];
+      const owned = Boolean(sp && (sp.owned || Number(sp.awk) > 0 || (sp.brk !== undefined && sp.brk !== '' && Number(sp.brk) >= 0)));
+      const awk = owned ? Math.min(3, Math.max(0, parseInt(sp.awk, 10) || 0)) : 0;
+      const brk = owned ? (awk > 0 ? 10 : Math.min(10, Math.max(0, parseInt(sp.brk, 10) || 0))) : 0;
+      return { ...base, owned, brk, awk, lv: owned ? calcAutoUnionLevel(brk, awk) : 20 };
+    };
+
+    const skills = Array.from({ length: ctx.slots.skill }, (_, i) => resolveUnit((skillUids || [])[i], 'skill', skById));
+    const heroes = Array.from({ length: ctx.slots.hero },  (_, i) => resolveUnit((heroUids || [])[i],  'hero',  hrById));
+    const filledSk = skills.filter(Boolean);
+    const filledHr = heroes.filter(Boolean);
+    if (!filledSk.length && !filledHr.length) {
+      return { hasInput: false, filledSkillCnt: 0, filledHeroCnt: 0, skills, heroes, stInfo: { map: { burn:[], shock:[], chaos:[] }, set: new Set() }, skillLog10: 0, heroLog10: 0, totalLog10: 0 };
+    }
+
+    const hasLv85AllStatus = (ctx.is4th && ctx.lv4 >= 85);
+    const stMap = { burn: [], shock: [], chaos: [] };
+    if (ctx.hasCurse) { stMap.burn.push('저주 룬'); stMap.shock.push('저주 룬'); stMap.chaos.push('저주 룬'); }
+    if (hasLv85AllStatus) {
+      const lv85Name = (ctx.job === 'reaper') ? '불멸의 일격' : '찰나의 집중 II';
+      stMap.burn.push(lv85Name); stMap.shock.push(lv85Name); stMap.chaos.push(lv85Name);
+    }
+    filledSk.forEach(s => getDeckUnitStatuses('skill', s.cleanName, s.awk).forEach(st => stMap[st].push(s.cleanName)));
+    filledHr.forEach(h => getDeckUnitStatuses('hero', h.cleanName, h.awk).forEach(st => stMap[st].push(h.cleanName)));
+    const stSet = new Set();
+    ['burn', 'shock', 'chaos'].forEach(k => { if (stMap[k].length) stSet.add(k); });
+
+    let bestMageMainUid = null;
+    if (ctx.job === 'mage') {
+      let bestP = 0;
+      filledSk.forEach(s => { const p = calcMageMainSkillPower(s, ctx).power; if (p > bestP) { bestP = p; bestMageMainUid = s.uid; } });
+    }
+    let bestLordMainUid = null;
+    if (ctx.job === 'lord') {
+      let bestP = 0;
+      filledHr.forEach(h => { const p = calcLordMainHeroPower(h, ctx).power; if (p > bestP) { bestP = p; bestLordMainUid = h.uid; } });
+    }
+
+    const mageMains = new Set(['블레이즈 이럽션','플라즈마 이럽션','어비스 이럽션','플레어 필라','볼트 스파이럴','블랙 베일','인페르노 크라운','썬더 익스큐션','암영참']);
+    const lordMains = new Set(['화련','청운','자월','칼리아','카이렌','모르반','레이나','일레나','묵영']);
+    const isElisiaFirst = (heroes[0]?.cleanName === '엘리시아');
+    const ctxForEval = isElisiaFirst ? ctx : { ...ctx, overgrowth: 'off' };
+
+    let skillLog10 = 0, heroLog10 = 0;
+    filledSk.forEach(s => {
+      if (ctx.job === 'mage' && mageMains.has(s.cleanName) && s.uid !== bestMageMainUid) return; // 중복 메인딜 버프 취급 방지
+      skillLog10 += Math.log10(Math.max(1, getDeckUnitRealMult(s, true, ctxForEval, stSet, filledHr, filledSk, bestMageMainUid, filledHr)));
+    });
+    filledHr.forEach(h => {
+      if (ctx.job === 'lord' && lordMains.has(h.cleanName) && h.uid !== bestLordMainUid) return; // 중복 메인딜 버프 취급 방지
+      heroLog10 += Math.log10(Math.max(1, getDeckUnitRealMult(h, false, ctxForEval, stSet, filledHr, filledSk, bestLordMainUid, filledHr)));
+    });
+
+    return {
+      hasInput: true,
+      filledSkillCnt: filledSk.length,
+      filledHeroCnt: filledHr.length,
+      skills, heroes,
+      stInfo: { map: stMap, set: stSet },
+      skillLog10, heroLog10,
+      totalLog10: skillLog10 + heroLog10
     };
   }
 
@@ -2546,14 +2780,14 @@
       },
       '3rd': {
         title: '3차 전직 — 3차 완성 & 4차 주력기 사전 육성 목표',
-        now: [{ t:'skill', n:'오버드라이브', req:'3각 필수', note:'부동의 1순위' }, { t:'skill', n:'엘리멘탈 차지', req:'3각(300배)', note:'3차 풀효율' }, { t:'skill', n:'크림슨 웨이브', req:'1각↑ 고정', note:'고대/영원 무기 연동' }, ...(job==='mage'?[{ t:'skill', n:m3Sk, req:'1각 주차', note:'4차 신스킬에 3각' }]:[]), ...(job==='lord'?[{ t:'hero', n:l3Hr, req:'1각 주차', note:'4차 신영웅에 3각' }]:[]), { t:'hero', n:'나리타', req:'3각 필수', note:'501배 고정' }, { t:'hero', n:jobHr, req:'3각 목표', note:'직업 핵심 버퍼' }],
-        prep: [...(job==='mage'?[{ t:'skill', n:m4Sk, req:'4차 3각 목표', note:'4차 종결 주력딜' }]:[]), ...(job==='lord'?[{ t:'hero', n:l4Hr, req:'4차 3각 목표', note:'4차 종결 주력딜' }]:[]), { t:'hero', n:'솔라리스', req:'9돌~3각', note:'시너지 600점 416배' }, { t:'hero', n:newHr, req:'3각(시너지600+)', note:job==='lord'?'4차 한계초월 난사':'신영웅 416배' }, ...(job==='reaper'?[{ t:'hero', n:rpEnd5, req:'1~3각 목표', note:elem==='dark'?'어둠사신 루비 고정':'화염·번개사신 케인 고정' }]:[])]
+        now: [{ t:'skill', n:'오버드라이브', req:'3각 필수', note:'부동의 1순위' }, { t:'skill', n:'엘리멘탈 차지', req:'3각(251배)', note:'3차 풀효율' }, { t:'skill', n:'크림슨 웨이브', req:'1각↑ 고정', note:'고대/영원 무기 연동' }, ...(job==='mage'?[{ t:'skill', n:m3Sk, req:'1각 주차', note:'4차 신스킬에 3각' }]:[]), ...(job==='lord'?[{ t:'hero', n:l3Hr, req:'1각 주차', note:'4차 신영웅에 3각' }]:[]), { t:'hero', n:'나리타', req:'3각 필수', note:'501배 고정' }, { t:'hero', n:jobHr, req:'3각 목표', note:'직업 핵심 버퍼' }],
+        prep: [...(job==='mage'?[{ t:'skill', n:m4Sk, req:'4차 3각 목표', note:'4차 종결 주력딜' }]:[]), ...(job==='lord'?[{ t:'hero', n:l4Hr, req:'4차 3각 목표', note:'4차 종결 주력딜' }]:[]), { t:'hero', n:'솔라리스', req:'9돌~3각', note:'시너지 600점 391배' }, { t:'hero', n:newHr, req:'3각(시너지600+)', note:job==='lord'?'4차 한계초월 난사':'신영웅 391배' }, ...(job==='reaper'?[{ t:'hero', n:rpEnd5, req:'1~3각 목표', note:elem==='dark'?'어둠사신 루비 고정':'화염·번개사신 케인 고정' }]:[])]
       }
     };
     plans['3rd35'] = { ...plans['3rd'], title: '3차 전직 (Lv.35+ 확장) — 4차 직전 핵심 완성 목표' };
     plans['4th'] = {
       title: '4차 전직 — 최종 종결 완성 목표 (4차 주력기 · Lv.75~80 낙인 · 원소창조)',
-      now: [...(job==='mage'?[{ t:'skill', n:m4Sk, req:'10돌·3각 최우선', note:'4차 1번 메인딜' }]:[]), ...(job==='lord'?[{ t:'hero', n:l4Hr, req:'10돌·3각 최우선', note:'4차 주기전환 II' }]:[]), { t:'skill', n:'오버드라이브', req:'3각 필수', note:'한계초월/졸업 코어' }, { t:'skill', n:debSk, req:'3각(원소창조 881배)', note:'Lv.75 상위 낙인' }, { t:'hero', n:'솔라리스', req:'3각(시너지600+)', note:'416배 종결' }, { t:'hero', n:newHr, req:'3각(시너지600+)', note:job==='lord'?'한계초월 쿨0 난사':'416배 종결' }, ...(job==='reaper'?[{ t:'hero', n:rpEnd5, req:'3각 목표', note:elem==='dark'?'어둠사신 루비 고정':'화염·번개사신 케인(101배) 고정' }]:[]), ...(job==='mage'&&elem==='fire'?[{ t:'skill', n:'그림자 포효', req:'3각 필수', note:'불앜메 Lv.80 혼돈낙인' }]:[])],
+      now: [...(job==='mage'?[{ t:'skill', n:m4Sk, req:'10돌·3각 최우선', note:'4차 1번 메인딜' }]:[]), ...(job==='lord'?[{ t:'hero', n:l4Hr, req:'10돌·3각 최우선', note:'4차 주기전환 II' }]:[]), { t:'skill', n:'오버드라이브', req:'3각 필수', note:'한계초월/졸업 코어' }, { t:'skill', n:debSk, req:'3각(원소창조 881배)', note:'Lv.75 상위 낙인' }, { t:'hero', n:'솔라리스', req:'3각(시너지600+)', note:'391배 종결' }, { t:'hero', n:newHr, req:'3각(시너지600+)', note:job==='lord'?'한계초월 쿨0 난사':'391배 종결' }, ...(job==='reaper'?[{ t:'hero', n:rpEnd5, req:'3각 목표', note:elem==='dark'?'어둠사신 루비 고정':'화염·번개사신 케인(101배) 고정' }]:[]), ...(job==='mage'&&elem==='fire'?[{ t:'skill', n:'그림자 포효', req:'3각 필수', note:'불앜메 Lv.80 혼돈낙인' }]:[])],
       prep: [{ t:'skill', n:pulseSk, req:'1각 필수(3각 최후)', note:'보유효과 마무리' }, { t:'hero', n:'현묵', req:'1각 필수(3각 최후)', note:'보유효과 마무리' }, { t:'skill', n:'크림슨 웨이브', req:'3각 마무리', note:'영원 무기 출혈 증폭' }]
     };
 
@@ -3136,10 +3370,10 @@
   function quickActionGuardianBookUnit(id, mode) {
     const sp = getGuardianSpec(id);
     if (mode === 'done100') {
-      sp.curBrk = 10; sp.ownedCnt = 0; sp.curLv = Math.max(100, sp.curLv); sp.curPot = 100;
-      sp.tarBrk = 10; sp.tarLv = Math.max(100, sp.curLv); sp.tarPot = 100;
+      sp.curBrk = 10; sp.ownedCnt = 0; sp.curLv = Math.max(120, sp.curLv); sp.curPot = 100;
+      sp.tarBrk = 10; sp.tarLv = Math.max(120, sp.curLv); sp.tarPot = 100;
     } else if (mode === 'tar100') {
-      sp.tarBrk = 10; sp.tarLv = Math.max(100, sp.curLv); sp.tarPot = 100;
+      sp.tarBrk = 10; sp.tarLv = Math.max(120, sp.curLv); sp.tarPot = 100;
     } else if (mode === 'match') {
       sp.tarBrk = sp.curBrk; sp.tarLv = sp.curLv; sp.tarPot = sp.curPot;
     }
@@ -3152,7 +3386,7 @@
     GUARDIAN_BOOK_DB.forEach(g => {
       const sp = getGuardianSpec(g.id);
       if (mode === '100') {
-        sp.tarBrk = 10; sp.tarLv = Math.max(100, sp.curLv); sp.tarPot = 100;
+        sp.tarBrk = 10; sp.tarLv = Math.max(120, sp.curLv); sp.tarPot = 100;
       } else if (mode === 'brk3') {
         sp.tarBrk = Math.max(sp.curBrk, 3); sp.tarLv = Math.max(sp.curLv, 50); sp.tarPot = sp.curPot;
       } else if (mode === 'brk6') {
@@ -3289,7 +3523,7 @@
           const prog = calcGuardianBookProgress(sp);
           const isDone = prog.pct >= 100;
           const hasTar = (sp.tarBrk > sp.curBrk || sp.tarLv > sp.curLv || sp.tarPot > sp.curPot);
-          const c100 = calcGuardianUpgradeCosts(sp.curBrk, sp.ownedCnt, sp.curLv, sp.curPot, 10, Math.max(100, sp.curLv), 100);
+          const c100 = calcGuardianUpgradeCosts(sp.curBrk, sp.ownedCnt, sp.curLv, sp.curPot, 10, Math.max(120, sp.curLv), 100);
           const remTxt = isDone
             ? `<strong style="color:#4ade80;">도감 100% 완료!</strong>`
             : `100%까지: <strong style="color:#fde047;">${c100.buyUnits}마리</strong> · 증표 <strong style="color:#67e8f9;">${formatKoreanNumber(c100.totalTokens)}</strong>${c100.scrolls > 0 ? `<br>강화서 ${formatKoreanNumber(c100.scrolls)}` : ''}`;

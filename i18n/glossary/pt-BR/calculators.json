@@ -440,6 +440,19 @@
     "보유 강화석:": "Enhancement Stones Possuídas:",
     "보유 증표:": "Tokens Possuídos:",
     "추가 필요 증표": "Tokens Adicionais Necessários",
-    "증표 기준)": "Tokens por vez)"
-  }
+    "증표 기준)": "Tokens por vez)",
+    "예상치": "Estimativa",
+    "레벨 구간": "Faixa de Nível",
+    "필요 극한의 정수": "Essence of Limit Necessária",
+    "Lv.1부터 누적 합계": "Total Acumulado desde Lv.1",
+    "| 현재 보유:": "| Possuído:",
+    "현재 보유:": "Possuído:",
+    "초과 예상치 주의": "Acima do Confirmado (Estimativa)"
+  },
+  "patterns": [
+    {
+      "regex": "\\[Lv\\.(\\d+) 초과 예상치 주의\\]",
+      "replace": "[Aviso de Estimativa Lv.$1+]"
+    }
+  ]
 }

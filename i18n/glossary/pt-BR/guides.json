@@ -1266,7 +1266,126 @@
     "3각 251배 버프": "Buff Awk 3 251×",
     "시너지 후 ➔": "Após Synergy ➔",
     "Lv.0 ~ Lv.85 · 슈프림 · 그림리퍼 · 소울이터 전원 오픈!": "Lv.0 ~ Lv.85 · Supreme · Grim Reaper · Soul Eater Todos Liberados!",
-    "전원 오픈!": "Todos Liberados!"
+    "전원 오픈!": "Todos Liberados!",
+    "1각 17.5배 · 3각 147.3배": "Awk 1: 17,5× · Awk 3: 147,3×",
+    "1각 17.5배 · 3각 883.5배": "Awk 1: 17,5× · Awk 3: 883,5×",
+    "3각 883.5배": "Awk 3: 883,5×",
+    "Lv.180 타격수 +6.5 × 증가(×3) × 증폭(×7.5) × 단일강타(+500% = ×6) = 883.5배!": "Lv.180 Hits +6,5 × Aum. (×3) × Amp. (×7,5) × Strike Único (+500% = ×6) = 883,5×!",
+    "3각 147.3배": "Awk 3: 147,3×",
+    "Lv.180 동료 타격수 +6.5 × 증가(×3) × 증폭(×7.5) = 147.3배 (100% 혼돈 부여)": "Lv.180 Hits de Aliado +6,5 × Aum. (×3) × Amp. (×7,5) = 147,3× (100% Chaos)",
+    "스킬 타격수 증가": "Aumento de Hits de Skill",
+    "스킬 타격수 증가 버프 + 화상 부여": "Buff de Hits de Skill + Burn",
+    "스킬 타격수 증가 버프 (찰나의 집중/낙인 링크)": "Buff de Hits de Skill (Link Fleeting Focus / Brand)",
+    "[불멸의 일격]": "[Immortal Strike]",
+    "★Lv.85 불멸일격 재채택!": "★Lv.85 Re-adotar c/ Immortal Strike!",
+    "4차 Lv.85 [불멸의 일격]으로 3상태 자동 충족! (Lv.85 전 화염·번개는 케인 사용)": "Tier 4 Lv.85 [Immortal Strike] ativa os 3 estados automaticamente! (Antes do Lv.85, Fire/Lightning usam Kayne)",
+    "★Lv.85 전 화염·번개 종결": "★BiS Fire/Lightning Pré-Lv.85",
+    "화상 부여(나비 241배 유지) + 모속피 증폭 101배! (4차 Lv.85 불멸의 일격 달성 시 루비 복귀)": "Aplica Burn (mantém Borboleta 241×) + Amp. All Elem DMG 101×! (Volta para Ruby no Tier 4 Lv.85 Immortal Strike)",
+    "5슬롯 · 완전 종결 (Lv.85 불멸의 일격 기준)": "5 Slots · Endgame Absoluto (c/ Lv.85 Immortal Strike)",
+    "5슬롯 (그림리퍼 4차 · Lv.85 이전)": "5 Slots (Grim Reaper Tier 4 · Pré-Lv.85)",
+    "3각 883.5배 + 감전": "Awk 3: 883,5× + Shock",
+    "그림리퍼(사신) 완전 종결 (Lv.85 불멸의 일격 기준):": "Endgame Absoluto de Grim Reaper (c/ Lv.85 Immortal Strike):",
+    "4차 Lv.85 [불멸의 일격]이 강타에 맞은 적에게 화상·감전·혼돈 3상태이상을 자동 부여하므로, 화염·번개 사신도 다시": "Tier 4 Lv.85 [Immortal Strike] aplica Burn/Shock/Chaos automaticamente ao acertar Strike, então Reapers de Fire/Lightning também voltam para",
+    "[루비 (3각 121배 · 격화 시 161배)]": "[Ruby (Awk 3: 121× · Aggravate: 161×)]",
+    "그림리퍼 (4차 Lv.85 이전):": "Grim Reaper (Pré-Tier 4 Lv.85):",
+    "[케인 (3각 101배)]": "[Kayne (Awk 3: 101×)]",
+    "4차 Lv.85 [불멸의 일격] 달성 시 다시 [루비]로 복귀": "Volte para [Ruby] ao atingir Tier 4 Lv.85 [Immortal Strike]",
+    "불멸의 일격": "Immortal Strike",
+    "강타가 불멸 등급 강타로 변경 (기본 공격 150회마다 자동 발동, 피해량 5,000,000,000%, 타격 수 4) · 강타에 맞은 적에게 화상·감전·혼돈 부여 (※ 영원한 일격과 동시 착용 불가!)": "Transforma Strike em grau Immortal (ativa a cada 150 ataques básicos, 5.000.000.000% DMG, 4 hits) · Aplica Burn, Shock e Chaos ao acertar Strike (※ Não pode equipar junto com Eternal Strike!)",
+    "표식 확률 [5-5-3] 고정 복귀": "Chance de Marca voltou para [5-5-3] fixo",
+    "★75렙 상위 낙인 1개 (번개 3명 핵심 링크 점유 ➔ 솔라리스/카엘 배치)": "★1× Brand Superior Lv.75 (ocupa 3 links centrais de Lightning ➔ colocar Solaris/Kael)",
+    "★Lv.85 찰나의 집중 II (지속 +50% ➔ 백운귀 버프 유지 보완!)": "★Lv.85 Fleeting Focus II (Duração +50% ➔ cobre o uptime do buff de Baekungwi!)",
+    "★기존 찰나의 집중 I (지속 -50% ➔ 나리타 고정!)": "★Fleeting Focus I Clássico (Duração -50% ➔ fixo em Narita!)",
+    "Lv.85 최종 종결 (5슬롯): 쿨타임 대비 버프 유지시간이 가장 짧은 [백운귀]에 지속시간 +50%인 [찰나의 집중 II (+20만% · 전 맵 3상태)]를 주고, 지속시간 -50%인 [찰나의 집중 I (+15,000%)]은 [나리타]에 배치하는 것이 정석입니다!": "Endgame Final Lv.85 (5 Slots): Dê [Fleeting Focus II (+200k% · 3 Estados no Mapa)] (+50% duração) para [Baekungwi] (menor uptime de buff vs CD), e coloque [Fleeting Focus I (+15.000%)] (-50% duração) em [Narita]!",
+    "★50억% 4타 불멸 강타 + 3상태!": "★5B% Immortal Strike 4-Hit + 3 Estados!",
+    "강타 버프 +50,000% (어빌 옵공!)": "Buff de Strike +50.000% (Ability Option ATK!)",
+    "연쇄강타×초강타 (+50만%)": "Chain Strike × Super Strike (+500k%)",
+    "Lv.85 최종 종결 (5슬롯 · 실전 검증): [영원한 일격]과 [불멸의 일격]은 동시 착용 불가! [영원한 일격]을 [불멸의 일격(50억% 4타 · 화상·감전·혼돈 부여)]으로 업그레이드하고, [75렙 상위 낙인 · 연쇄 강타 · 기세 증폭 II · 사신의 수확] 5종을 완성합니다! (3상태 자동 충족 ➔ 영웅 루비 재채택 가능!)": "Endgame Final Lv.85 (5 Slots · Validado): [Eternal Strike] e [Immortal Strike] não equipam juntos! Evolua [Eternal Strike] para [Immortal Strike (5B% 4 hits · Burn/Shock/Chaos)], e feche os 5 slots com [Brand Superior Lv.75 · Chain Strike · Momentum Amp II · Reaper's Harvest]! (3 estados auto ➔ permite re-adotar Ruby!)",
+    "임계점 대체 +5,000%": "Substitui Critical Point +5.000%",
+    "Lv.50~54 (3슬롯): [일정한 주기(+10,000%)]는 확률형 주스킬에 달면 쿨타임 100초 페널티를 무시합니다! 3번 슬롯에는 주속성 낙인(+5,000%)을 장착합니다.": "Lv.50–54 (3 Slots): [Steady Cycle (+10.000%)] ignora a penalidade de 100s de CD quando ligado a uma skill principal de proc! Equipe a Brand do elemento principal (+5.000%) no Slot 3.",
+    "상태이상 + 모스피 +5,000%": "Estado + All Skill DMG +5.000%",
+    "+ 45렙 낙인을 추가합니다.": "+ Brand Lv.45.",
+    "★주기 전환 (쿨 1초 · +300,000% 고정! · 3차 속성만 화염)": "★Cycle Shift (CD 1s · +300.000% Fixo! · Só Elemento Tier 3 em Fire)",
+    "모스피 +5,000% 곱연산": "All Skill DMG +5.000% Mult.",
+    "Lv.65~69 (4슬롯): 3차 전직 속성만 [화염]으로 설정(Lv.30 속성 변환은 주속성 유지)하면 지옥불베기로 스택이 즉시 차므로, 메인딜은 조건 없이 [주기 전환 (쿨 1초)] 고정입니다!": "Lv.65–69 (4 Slots): Configure apenas o Buff Elemental do Tier 3 para [Fire] (mantenha Conversão Elemental Lv.30 no seu elemento principal) para encher stacks na hora com Hellfire Slash — DPS principal é [Cycle Shift (CD 1s)] fixo!",
+    "Lv.70~74 (핵심 구간!): 메인딜 [주기 전환 (쿨 1초)] 고정 · 오버드라이브를 [한계 초월]로 넘긴 뒤 종언의 정수를 모아 Lv.80으로 점프하세요!": "Lv.70–74 (Faixa Chave!): Mantenha [Cycle Shift (CD 1s)] · Passe Overdrive para [Transcend Limit], depois junte Essence of End para pular direto ao Lv.80!",
+    "모스피 +2만% + 추가 +8만%": "All Skill DMG +20k% + Extra +80k%",
+    "75렙 상위 낙인 (1개만 사용!)": "Brand Superior Lv.75 (Use só 1!)",
+    "★불벼락(극) 보유 ➔ 포효 대체 + 45렙 작열의 낙인(곱연산)!": "★Possui Fire Bolt (EX) ➔ Substitui Roar + Lv.45 Brand of Scorch (Mult.)!",
+    "극 미보유 시 45렙 혼돈의 낙인(곱연산)!": "Sem EX, use Lv.45 Brand of Chaos (Mult.)!",
+    "Lv.80~84 (불속성 · 불벼락(극) 보유): 그림자 포효를 빼고 [불벼락(극) + 45렙 작열의 낙인]을 장착합니다! (75렙 상위 낙인 2개는 합연산이므로 45렙 하위 낙인을 함께 써서 곱연산으로 챙김)": "Lv.80–84 (Fire · Possui Fire Bolt (EX)): Tire Shadow Roar e equipe [Fire Bolt (EX) + Lv.45 Brand of Scorch]! (Duas Brands Lv.75 são aditivas, então combine com uma Brand Lv.45 para escalar multiplicativamente)",
+    "Lv.80~84 (불속성 · 극 미보유): [운명 전환 II vs 주기 전환 II]를 비석 비교 후 채택하세요! 추후 [불벼락(극)] 확보 시 포효를 불벼락(극)으로 교체합니다.": "Lv.80–84 (Fire · Sem EX): Compare [Fate Shift II vs Cycle Shift II] no boneco! Troque Roar por Fire Bolt (EX) quando obtiver.",
+    "주속성 75렙 상위 낙인 (1개만!)": "Brand Superior Lv.75 do Elemento Principal (só 1!)",
+    "45렙 하위 낙인 (+5,000% 독립 곱연산!)": "Brand Inferior Lv.45 (+5.000% Mult. Independente!)",
+    "Lv.80~84: 75렙 상위 낙인 1개 + 45렙 하위 낙인(작열의 낙인) 1개로 곱연산을 챙기며, [운명 전환 II vs 주기 전환 II]는 비석에서 더 센 쪽을 채택하세요!": "Lv.80–84: Use 1× Brand Superior Lv.75 + 1× Brand Inferior Lv.45 (Brand of Scorch) para multiplicador independente, e escolha entre [Fate Shift II vs Cycle Shift II] o mais forte no boneco!",
+    "[슈프림 4차 육성 로드맵]": "[Roadmap de Progressão Tier 4 Supreme]",
+    "Lv.65 [주기 전환 (쿨 1초 고정)]": "Lv.65 [Cycle Shift (CD 1s Fixo)]",
+    "Lv.70 [한계 초월]": "Lv.70 [Transcend Limit]",
+    "Lv.80 [운명 전환 II vs 주기 전환 II]": "Lv.80 [Fate Shift II vs Cycle Shift II]",
+    "Lv.85 [찰나의 집중 II]": "Lv.85 [Fleeting Focus II]",
+    "· Lv.65부터 화염 전환": "· Trocar para Fire a partir do Lv.65",
+    "3차 속성 UI 확인 ➔": "Ver UI de Elemento Tier 3 ➔",
+    "3차 [속성 버프]만 [화염]": "Apenas [Buff Elemental] do Tier 3 para [Fire]",
+    "으로 설정해야 지옥불베기(화염)로 스택이 빠르게 찹니다!": "para encher stacks rápido com Hellfire Slash (Fire)!",
+    "하는 것이 더 강합니다! (Lv.85": "é mais forte! (No Lv.85",
+    "으로 영원한 일격 업그레이드 시 3상태 자동 충족 ➔ 루비 재채택!)": "evoluir Eternal Strike ativa 3 estados auto ➔ re-adotar Ruby!)",
+    "불멸 등급 강타": "Immortal Strike",
+    "영원 등급 강타": "Eternal Strike",
+    "강타 26단계": "Strike Estágio 26",
+    "불멸 등급 강타 (5,000,000,000% · 4타)": "Immortal Strike (5.000.000.000% · 4 Hits)",
+    "영원 등급 강타 (240,000,000% · 4타)": "Eternal Strike (240.000.000% · 4 Hits)",
+    "강타 26단계 (고대 대낫 3)": "Strike Estágio 26 (Ancient Scythe 3)",
+    "우세": "em vantagem",
+    "ON · 각성의 증명": "ON · Proof of Awakening",
+    "OFF · 한계돌파/고양II": "OFF · Breaking Through Limits / Elation II",
+    "Lv.5~34 추천 분기 기준": "Base da Rota Recomendada Lv.5–34",
+    "스킬 인벤토리 자동 연동 · 보유 시 포효/불벼락류 대체": "Sincronizado c/ Inventário de Skills · Substitui Roar/Fire Bolt se possuir",
+    "보유 ON": "Possuído ON",
+    "[링크 스킬 배치 안내]": "[Guia de Alocação de Link Skills]",
+    "아크메이지는": "Para Archmage,",
+    "2번 오버드라이브": "Slot 2 Overdrive",
+    "를 제외한 나머지 슬롯은 어차피 링크 버프 효과만 받는 용도이므로, 낙인 속성 조건만 맞으면 어떤 장착 스킬에 연결해도 무방합니다.": "os demais slots servem apenas para receber o efeito do link buff, então podem ser ligados a qualquer skill equipada que cumpra o elemento da Brand.",
+    "[75렙 낙인 + 45렙 낙인을 같이 쓰는 이유]": "[Por que usar Brand Lv.75 + Brand Lv.45 juntas]",
+    "75렙 상위 낙인(열상·과부하·공포의 낙인)을 2개 장착하면 기본 모스피(+20,000%)가": "Equipar duas Brands Superiores Lv.75 (Laceration / Overload / Fear) faz o All Skill DMG base (+20.000%)",
+    "으로 들어가 효율이 떨어지므로, 75렙 상위 낙인은 1개만 쓰고": "somar aditivamente com menor eficiência; por isso use apenas 1× Brand Lv.75 e",
+    "45렙 하위 낙인(+5,000%)을 함께 껴서 독립 곱연산": "combine com uma Brand Inferior Lv.45 (+5.000%) para um multiplicador independente",
+    "으로 챙기는 것이 훨씬 강합니다!": "— ficando muito mais forte!",
+    "속성 버프 추천 (인게임 3차 상단 UI)": "Buff Elemental Recomendado (UI Superior Tier 3)",
+    "4차 Lv 변경 ➔": "Mudar Nv Tier 4 ➔",
+    "★추천": "★Rec",
+    "(내 주속성)": "(Meu Elem. Principal)",
+    "지옥불베기(화염)": "Hellfire Slash (Fire)",
+    "로 스택을 채우기 위해": "para acumular stacks,",
+    "3차 속성 버프만 [화염]": "mude apenas o Buff Elemental Tier 3 para [Fire]",
+    "으로 변경하세요! (※ 아래 Lv.30 변환 · Lv.60은": "! (※ Mantenha Conversão Lv.30 e Lv.60 abaixo no",
+    "을 그대로 유지하세요! (추후": "! (Depois, ao atingir",
+    "4차 Lv.65": "Tier 4 Lv.65",
+    "달성 시 자동으로": ", mudará automaticamente para",
+    "[화염]": "[Fire]",
+    "• 아크메이지 3차 특화 요약:": "• Resumo da Especialização Tier 3 de Archmage:",
+    "특화 트리는 전 속성": "Para todos os elementos, a árvore é fixa em",
+    "[1-3-3-(주속성)-3-1]": "[1-3-3-(Elem. Principal)-3-1]",
+    "1번 고정": "Fixo #1",
+    "입니다. (4차 Lv.65부터는 위쪽": ". (A partir do Tier 4 Lv.65, mude apenas a UI superior de",
+    "속성 버프 UI만 [화염]": "Buff Elemental para [Fire]",
+    "으로 전환 · 4차 메인딜": " · DPS Principal Tier 4:",
+    "[주기 전환 (1초)]": "[Cycle Shift (1s)]",
+    "속성 버프 최대 중첩 +30": "Max Stacks de Buff Elemental +30",
+    "★앜메 국룰 1번 (1-3-3-주속성-3-1)": "★Padrão Archmage #1 (1-3-3-ElemPrincipal-3-1)",
+    "아크메이지 3차 속성 실전 팁": "Dica Prática de Elemento Tier 3 (Archmage)",
+    "4차 Lv.65 미만:": "Abaixo do Tier 4 Lv.65:",
+    "3차 속성 버프는": "Mantenha o Buff Elemental Tier 3 no",
+    "본인 주속성 그대로 유지": "seu Elemento Principal",
+    "합니다.": ".",
+    "4차 Lv.65 이상 ([주기 전환] 장착):": "Tier 4 Lv.65+ (com [Cycle Shift]):",
+    "주력기 쿨타임이 1초로 고정되어 스택이 늦어지므로, 번개·어둠 아크메이지도": "Como o CD da skill principal fica fixo em 1s e os stacks sobem mais devagar, Archmages de Lightning/Dark também devem",
+    "상단 3차 [속성 버프]만 [화염]": "mudar apenas o [Buff Elemental] superior Tier 3 para [Fire]",
+    "으로 변경하세요!": "!",
+    "주의:": "Atenção:",
+    "위 표의": "Na tabela acima,",
+    "Lv.30 [속성 변환]": "Lv.30 [Conversão Elemental]",
+    "Lv.60 [속성 피해 +10,000%]": "Lv.60 [Elemental DMG +10.000%]",
+    "는 화염으로 바꾸지 말고": "NÃO devem ser trocados para Fire;"
   },
   "patterns": [
     {
@@ -1284,6 +1403,162 @@
     {
       "regex": "\\(보유 (\\d+)개\\)",
       "replace": "(Possuídos: $1)"
+    },
+    {
+      "regex": "★반드시 (.+?) 3각 후 진행!",
+      "replace": "★Faça Awk 3 em $1 antes!"
+    },
+    {
+      "regex": "선행 스킬\\((.+?)\\)의 돌파·각성이 있어야 1~3각 효과가 발동합니다! 반드시 \\[(.+?) 3각 ➔ (.+?) 3각\\] 순서로 올리세요\\. \\(완성 시 619\\.8배로 환영나비 대체 · 원소창조 10돌 시 (.+?)\\(881배\\)\\+(.+?)\\(619\\.8배\\) 동시 기용 종결!\\)",
+      "replace": "A skill pré-requisito ($1) precisa de BT/Awakening para ativar Awk 1–3! Evolua na ordem [$2 Awk 3 ➔ $3 Awk 3]. (Com 619,8× substitui Phantom Butterfly · Com Element Creation BT 10, usar $4 (881×) + $5 (619,8×) juntos é BiS!)"
+    },
+    {
+      "regex": "\\(3각 619\\.8배\\)가 환영나비\\(241배\\)를 완전히 대체합니다! \\(단, (.+?) 2~3각 전까지는 환영나비 사용 · 4차 Lv\\.85",
+      "replace": "(Awk 3: 619,8×) substitui totalmente Phantom Butterfly (241×)! (Use Phantom Butterfly até $1 Awk 2–3 · No Tier 4 Lv.85"
+    },
+    {
+      "regex": "시너지 후 ➔ (.+)",
+      "replace": "após Synergy ➔ $1"
+    },
+    {
+      "regex": "4차 Lv\\.(\\d+) ➔ Lv\\.(\\d+) 변경으로 3차 특화가 \\[(.+?)\\]으로 변경되었습니다!",
+      "replace": "Mudança Tier 4 Lv.$1 ➔ Lv.$2 alterou a Esp. Tier 3 para [$3]!"
+    },
+    {
+      "regex": "3차 특화 \\[(.+?)\\]",
+      "replace": "Esp. Tier 3 [$1]"
+    },
+    {
+      "regex": "4차 Lv\\.(\\d+) ➔ Lv\\.(\\d+) 변경으로 2차 특성이 \\[(.+?)\\]으로 변경되었습니다!",
+      "replace": "Mudança Tier 4 Lv.$1 ➔ Lv.$2 alterou o Trait Tier 2 para [$3]!"
+    },
+    {
+      "regex": "2차 특성 \\[(.+?)\\]",
+      "replace": "Trait Tier 2 [$1]"
+    },
+    {
+      "regex": "4차 Lv\\.(\\d+) 달성! \\[주기 전환\\] 장착으로 3차 속성 버프를 \\[(.+?) ➔ 화염\\]으로 변경하세요! \\(※ Lv\\.30·Lv\\.60은 (.+?) 유지\\)",
+      "replace": "Atingiu Tier 4 Lv.$1! Com [Cycle Shift], mude o Buff Elemental Tier 3 [$2 ➔ Fire]! (※ Mantenha Lv.30 e Lv.60 em $3)"
+    },
+    {
+      "regex": "🔥 아크메이지 4차 Lv\\.65 도달! 3차 속성 버프를 \\[(.+?) ➔ 화염\\]으로 변경하세요! \\(3차 탭 확인\\)",
+      "replace": "🔥 Archmage Tier 4 Lv.65! Mude o Buff Elemental Tier 3 [$1 ➔ Fire]! (Veja a aba Tier 3)"
+    },
+    {
+      "regex": "4차 Lv\\.(\\d+) \\(65 미만\\): 3차 속성 버프를 본인 주속성 \\[(.+?)\\]으로 유지하세요!",
+      "replace": "Tier 4 Lv.$1 (<65): Mantenha o Buff Elemental Tier 3 no seu elemento principal [$2]!"
+    },
+    {
+      "regex": "ℹ️ 아크메이지 4차 Lv\\.65 미만: 3차 속성 버프를 본인 주속성 \\[(.+?)\\]으로 유지하세요\\.",
+      "replace": "ℹ️ Archmage Tier 4 <Lv.65: Mantenha o Buff Elemental Tier 3 no seu elemento principal [$1]."
+    },
+    {
+      "regex": "(.+?) 장착 · \\+5,000% 곱",
+      "replace": "Equipar $1 · +5.000% Mult."
+    },
+    {
+      "regex": "★(.+?) 보유 ➔ 극에 낙인 장착!",
+      "replace": "★Possui $1 ➔ Equipe a Brand na EX!"
+    },
+    {
+      "regex": "Lv\\.60~64 \\(4슬롯\\): 60렙 \\[연쇄 시전\\]은 미채용하고, 4번째 슬롯에 (.+?) \\+ 45렙 낙인을 추가합니다\\.",
+      "replace": "Lv.60–64 (4 Slots): Pule Lv.60 [Chain Cast] e adicione $1 + Brand Lv.45 no Slot 4."
+    },
+    {
+      "regex": "★(.+?) · 75렙 상위 낙인!",
+      "replace": "★$1 · Brand Superior Lv.75!"
+    },
+    {
+      "regex": "Lv\\.75~79 \\(4슬롯\\): 메인딜 \\[주기 전환 \\(쿨 1초\\)\\] 고정 · 4번 슬롯에 75렙 상위 낙인 \\[(.+?)\\] 투입! \\((.+?)\\)",
+      "replace": "Lv.75–79 (4 Slots): Mantenha [Cycle Shift (CD 1s)] · Coloque Brand Superior Lv.75 [$1] no Slot 4! ($2)"
+    },
+    {
+      "regex": "(.+?) 보유 중이므로 극에 장착",
+      "replace": "Possui $1, equipe na EX"
+    },
+    {
+      "regex": "(.+?)에 장착",
+      "replace": "Equipar em $1"
+    },
+    {
+      "regex": "★(.+?) · 75렙 상위 낙인 \\(1개만!\\)",
+      "replace": "★$1 · Brand Superior Lv.75 (só 1!)"
+    },
+    {
+      "regex": "★기존 찰나의 집중 \\(\\+15,000%\\) · 신스킬 (.+?) 최종 고정!",
+      "replace": "★Fleeting Focus Clássico (+15.000%) · Nova Skill $1 Fixa no Endgame!"
+    },
+    {
+      "regex": "★찰나의 집중 \\(\\+15,000%\\) · (.+?) 확보 전까지 환영나비\\(241배\\) 채택!",
+      "replace": "★Fleeting Focus (+15.000%) · Use Phantom Butterfly (241×) até obter $1!"
+    },
+    {
+      "regex": "(.+?) 보유 중이므로 5슬롯에 최종 고정됩니다\\.",
+      "replace": "Possui $1, Slot 5 fica fixo no endgame."
+    },
+    {
+      "regex": "(.+?) 확보 전까지는 환영나비를 사용하세요\\.",
+      "replace": "Use Phantom Butterfly até obter $1."
+    },
+    {
+      "regex": "3차 속성 버프: 본인 주속성\\((.+?)\\) 유지( · Lv\\.65부터 화염 전환)?",
+      "replace": "Buff Elemental Tier 3: Manter Elem. Principal ($1)$2"
+    },
+    {
+      "regex": "★ Lv\\.(\\d+) 메인딜 \\[주기 전환 \\(쿨 1초 · \\+300,000%\\)\\] 고정 · 추천 3차 속성 버프: \\[화염\\]",
+      "replace": "★ Lv.$1 DPS Principal [Cycle Shift (CD 1s · +300.000%)] Fixo · Buff Elemental Tier 3 Rec.: [Fire]"
+    },
+    {
+      "regex": "\\(※ 3차 Lv\\.30 속성 변환 · Lv\\.60은 본인 주속성 \\[(.+?)\\] 그대로 유지\\)",
+      "replace": "(※ Mantenha Conversão Elemental Lv.30 e Lv.60 do Tier 3 no seu Elem. Principal [$1])"
+    },
+    {
+      "regex": "주력 스킬 \\((.+?)\\) 3각성↑",
+      "replace": "Skill Principal ($1) Awk 3+"
+    },
+    {
+      "regex": "신스킬 \\[(.+?)\\] 보유 여부",
+      "replace": "Possui Nova Skill [$1]"
+    },
+    {
+      "regex": "자동\\((보유|미보유)\\)",
+      "replace": "Auto ($1)"
+    },
+    {
+      "regex": "1번 메인딜\\((.+?)\\)",
+      "replace": "Slot 1 DPS Principal ($1)"
+    },
+    {
+      "regex": "그림리퍼 강타 소울 링크 추천 \\(Lv\\.(\\d+) · (.+?)\\)",
+      "replace": "Soul Link Rec. Grim Reaper Strike (Lv.$1 · $2)"
+    },
+    {
+      "regex": "소울이터 영웅 소울 링크 추천 \\(Lv\\.(\\d+) · 주력 영웅: (.+?)\\)",
+      "replace": "Soul Link Rec. Soul Eater Hero (Lv.$1 · Hero Principal: $2)"
+    },
+    {
+      "regex": "소울 링크 추천 배치 \\(Lv\\.(\\d+) · 주력기: (.+?)\\)",
+      "replace": "Soul Link Rec. (Lv.$1 · Skill Principal: $2)"
+    },
+    {
+      "regex": "4차 Lv\\.(\\d+) \\(65\\+ 화염 전환!\\)",
+      "replace": "Tier 4 Lv.$1 (65+ Mudar p/ Fire!)"
+    },
+    {
+      "regex": "4차 Lv\\.(\\d+) \\(65 미만 · 주속성 유지\\)",
+      "replace": "Tier 4 Lv.$1 (<65 · Manter Elem. Principal)"
+    },
+    {
+      "regex": "내 주속성 \\((.+?)\\) 유지",
+      "replace": "Manter Meu Elem. Principal ($1)"
+    },
+    {
+      "regex": "본인 주속성 \\[(.+?)\\]",
+      "replace": "seu próprio Elem. Principal [$1]"
+    },
+    {
+      "regex": "🔥 3차 전직 \\((.+?)\\) 레벨별 특화 트리 추천표 \\(Lv\\.0~60\\)",
+      "replace": "🔥 Tabela de Árvore Tier 3 ($1) por Nível (Lv.0–60)"
     }
   ]
 }

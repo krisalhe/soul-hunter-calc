@@ -997,6 +997,16 @@
     "보유 보석 고정밀 분석 중": "Analisando Gems Possuídas",
     "[보석]탭 기준 2×4 격자 락온 + 3-Pass 다수결 OCR": "Aba [Gems] grade 2×4 + OCR por maioria em 3 passadas",
     "4차 전직·드래곤 Lv.100·혼합 열쇠 안내": "Tier 4 · Dragon Lv.100 · Guia de Chaves Mistas",
-    "인벤토리 직업/속성/보유도감 자동 연동": "Sincronizado com Classe/Elemento/Códice do Inventário"
+    "인벤토리 직업/속성/보유도감 자동 연동": "Sincronizado com Classe/Elemento/Códice do Inventário",
+    "Lv.1 ~ Lv.123 실측 · Lv.124~170 추정치": "Lv.1 ~ Lv.123 medido · Lv.124~170 estimado",
+    "📍 현재 2차 전직 레벨 (1~169)": "📍 Nível Atual Tier 2 (1~169)",
+    "🎯 목표 2차 전직 레벨 (2~170)": "🎯 Nível Alvo Tier 2 (2~170)",
+    "📊 [2차 전직] 레벨별 필요 극한의 정수 전체 기준표 펼치기 (Lv.1~123 실측 · Lv.124~170 예상치)": "📊 [Tier 2] Expandir Tabela Completa de Essence of Limit por Nível (Lv.1~123 medido · Lv.124~170 est.)",
+    "1. 룬 · 마법석": "1. Rune · Magic Stone",
+    "2. 소울 (6칸)": "2. Soul Connect (6 Slots)",
+    "3. 특성 (1~4차)": "3. Traits (Tier 1–4)",
+    "4. 몬스터 카드": "4. Monster Card",
+    "5. 스킬 · 영웅": "5. Skill · Hero",
+    "6. 유니온": "6. Union"
   }
 }

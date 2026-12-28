@@ -440,6 +440,19 @@
     "보유 강화석:": "Owned Enhancement Stones:",
     "보유 증표:": "Owned Tokens:",
     "추가 필요 증표": "Additional Tokens Needed",
-    "증표 기준)": "Tokens per run)"
-  }
+    "증표 기준)": "Tokens per run)",
+    "예상치": "Estimate",
+    "레벨 구간": "Level Range",
+    "필요 극한의 정수": "Required Essence of Limit",
+    "Lv.1부터 누적 합계": "Cumulative Total from Lv.1",
+    "| 현재 보유:": "| Currently Owned:",
+    "현재 보유:": "Currently Owned:",
+    "초과 예상치 주의": "Exceeds Confirmed Cap (Estimate)"
+  },
+  "patterns": [
+    {
+      "regex": "\\[Lv\\.(\\d+) 초과 예상치 주의\\]",
+      "replace": "[Lv.$1+ Estimate Warning]"
+    }
+  ]
 }

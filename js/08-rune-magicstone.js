@@ -39,7 +39,7 @@ const MAGIC_STONE_DB = [
   // 2. 반지 (7)
   { id:'ms_rg_common',        part:'ring',   kind:'common', name:'반지(공용)',  desc:'반지 마법석 공격력 증가(곱연산)' },
   { id:'ms_rg_witch',         part:'ring',   kind:'ded', runeId:'imm_rg_witch',   name:'마녀의 반지', vals:{ unique:450, legend:1770, mythic:9650, ancient:300000 }, unlockSoloAt:'mythic', desc:'효율 증가 · 신화↑ 방무 고정 페널티 삭제' },
-  { id:'ms_rg_daegi',         part:'ring',   kind:'ded', runeId:'imm_rg_daegi',   name:'대기만성', alwaysCond:true, base:{ unique:405, legend:1540, mythic:3080, ancient:97500 }, add:{ unique:0, legend:0, mythic:7185, ancient:227500 }, desc:'효율 증가 · 신화↑ 시작 시 최대중첩 + 추가효율' },
+ { id:'ms_rg_daegi',         part:'ring',   kind:'ded', runeId:'imm_rg_daegi',   name:'대기만성', alwaysCond:true, base:{ unique:405, legend:1540, mythic:3080, ancient:97500 }, add:{ unique:0, legend:0, mythic:7185, ancient:227500 }, desc:'효율 증가 · 신화↑ 시작 시 최대중첩 + 추가효율 (★룬공증·모피증 2종 제곱 증폭!)' },
   { id:'ms_rg_geukyeom',      part:'ring',   kind:'ded', runeId:'imm_rg_geukyeom', name:'극염', vals:{ unique:330, legend:1310, mythic:6580, ancient:200000 }, aurelAt:'mythic', desc:'효율 증가 · 신화↑ 시작 시 3차버프 100%' },
   { id:'ms_rg_geuknoe',       part:'ring',   kind:'ded', runeId:'imm_rg_geuknoe',  name:'극뇌', vals:{ unique:330, legend:1310, mythic:6580, ancient:200000 }, aurelAt:'mythic', desc:'효율 증가 · 신화↑ 시작 시 3차버프 100%' },
   { id:'ms_rg_geukam',        part:'ring',   kind:'ded', runeId:'imm_rg_geukam',   name:'극암', vals:{ unique:330, legend:1310, mythic:6580, ancient:200000 }, aurelAt:'mythic', desc:'효율 증가 · 신화↑ 시작 시 3차버프 100%' },
@@ -192,6 +192,7 @@ function getMagicStoneEffInfo(ms, tier, msCtx) {
   if (removePenalty) extraTags.push(ms.id === 'ms_ar_gimyeon' ? '기절 0.1초' : '페널티 삭제');
   if (aurel100) extraTags.push('시작 3차100%');
   if (ms.reaperBonus && currentRuneJob === 'reaper') extraTags.push(`강타×${reaperByeondeokMult}배`);
+  if (ms.id === 'ms_rg_daegi') extraTags.push('옵션 2종 제곱 적용');
 
   return {
     mult, effPct: totalPct, basePct, addPct, valid: true, condOk, isCommon: false,
@@ -230,7 +231,10 @@ function getBestSingleMsForRune(rune, msCtx, requireUnlockSolo = false) {
   let best = null, bestMult = 1;
   for (const c of cands) {
     if (requireUnlockSolo && !c.info.unlockSolo) continue;
-    if (c.info.mult > bestMult) { bestMult = c.info.mult; best = c; }
+    const effMult = (rune && rune.id === 'imm_rg_daegi' && !c.info.isCommon)
+      ? (((1 + 160 * c.info.mult) * (1 + 1000 * c.info.mult)) / 161161)
+      : c.info.mult;
+    if (effMult > bestMult) { bestMult = effMult; best = c; }
   }
   return best;
 }
@@ -454,18 +458,33 @@ function findBestRingAndNeckWithMS(ownedRings, ownedNecks, activeEmblemTier, msC
       let nMult = 1;
       if (n && (!n.elem || n.elem === currentRuneElem) && (!n.jobType || n.jobType === currentRuneJob)) {
         if (n.pairWithRing) nMult = (r && r.id === n.pairWithRing) ? n.pairMult : 1;
-        else if (n.id === 'imm_nk_geomap') {
-          const embSyn = (activeEmblemTier === 'immortal') ? 1.05 : 1.0;
-          nMult = Math.max(1, getEffectiveRuneValue(n, new Set()) * 4.5 * embSyn);
-        } else nMult = Math.max(1, getEffectiveRuneValue(n, new Set()));
+        else nMult = Math.max(1, getEffectiveRuneValue(n, new Set()));
       }
 
       const rFinal = rMult * (rMs ? rMs.info.mult : 1);
       const nFinal = nMult * (nMs ? nMs.info.mult : 1);
-      const sameRuneAmp = Boolean(r && n && RUNE_AMP_IDS.has(r.id) && RUNE_AMP_IDS.has(n.id));
-      const pairScore = sameRuneAmp
-        ? ((rMult * (rMs && !rMs.info.isCommon ? rMs.info.mult : 1) + nMult * (nMs && !nMs.info.isCommon ? nMs.info.mult : 1) - 1) * (rMs && rMs.info.isCommon ? rMs.info.mult : 1) * (nMs && nMs.info.isCommon ? nMs.info.mult : 1))
-        : (rFinal * nFinal);
+      let pairScore;
+      if (r && r.id === 'imm_rg_daegi') {
+        // 대기만성: 룬공증(16,000%×b) × 모든피해량(100,000%×b) -> 전용 마법석 효율 제곱 증폭!
+        const rDedB = (rMs && !rMs.info.isCommon) ? rMs.info.mult : 1;
+        const rComB = (rMs && rMs.info.isCommon) ? rMs.info.mult : 1;
+        const nDedB = (nMs && !nMs.info.isCommon) ? nMs.info.mult : 1;
+        const nComB = (nMs && nMs.info.isCommon) ? nMs.info.mult : 1;
+        const daegiAmpPct = 16000 * rDedB;
+        const daegiAllMult = 1 + (100000 * rDedB) / 100;
+        if (n && RUNE_AMP_IDS.has(n.id)) {
+          // 목걸이가 룬공증 계열이면 룬공증 항만 합연산, 모든피해량 항은 독립 곱연산
+          const neckAmpPct = Math.max(0, nMult - 1) * 100 * nDedB;
+          pairScore = (1 + (daegiAmpPct + neckAmpPct) / 100) * daegiAllMult * rComB * nComB;
+        } else {
+          pairScore = ((1 + daegiAmpPct / 100) * daegiAllMult * rComB) * nFinal;
+        }
+      } else {
+        const sameRuneAmp = Boolean(r && n && RUNE_AMP_IDS.has(r.id) && RUNE_AMP_IDS.has(n.id));
+        pairScore = sameRuneAmp
+          ? ((rMult * (rMs && !rMs.info.isCommon ? rMs.info.mult : 1) + nMult * (nMs && !nMs.info.isCommon ? nMs.info.mult : 1) - 1) * (rMs && rMs.info.isCommon ? rMs.info.mult : 1) * (nMs && nMs.info.isCommon ? nMs.info.mult : 1))
+          : (rFinal * nFinal);
+      }
 
       if (pairScore > bestScore) {
         bestScore = pairScore;
@@ -503,12 +522,21 @@ function findBestEmblemAndAbyssWithMS(ownedEmblems, ownedAbyss, activeWeaponSlot
       let aMult = 1;
       if (a) {
         if (a.pairWithEmblem && e && e.id === a.pairWithEmblem) aMult = a.pairMult;
+        else if (a.id === 'imm_ab_night') {
+          const nightPermSolo = Boolean(aMs && aMs.info.unlockSolo);
+          aMult = (!nightPermSolo && isUsingTotem) ? 1 : (a.mult || 500001);
+        }
         else if (a.id === 'imm_ab_jeoju2') aMult = hasBleed ? a.mult : a.noBleedMult;
         else if (a.id === 'imm_ab_simyeondolpa') aMult = ancientAbyssCnt > 0 ? (1 + ancientAbyssCnt * 300000) : 1;
         else aMult = Math.max(1, getEffectiveRuneValue(a, new Set()));
       }
 
-      const sc = (eMult * (eMs ? eMs.info.mult : 1)) * (aMult * (aMs ? aMs.info.mult : 1));
+      const applySlotMs = (baseM, pick) => {
+        if (!pick) return baseM;
+        if (pick.info.isCommon) return baseM * pick.info.mult;
+        return baseM > 1 ? (1 + (baseM - 1) * pick.info.mult) : 1;
+      };
+      const sc = applySlotMs(eMult, eMs) * applySlotMs(aMult, aMs);
       if (sc > bestScore) {
         bestScore = sc;
         bestEmblem = e ? { ...e } : null;
@@ -529,6 +557,7 @@ function evaluateWeaponComboWithMS(combo, allowDup, msCtx) {
     for (const w of valid) { if (names.has(w.name)) return { mult: -1, msPicks: [null, null, null] }; names.add(w.name); }
   }
   const slots = [combo[0] || null, combo[1] || null, combo[2] || null];
+
   const slotCands = slots.map(w => [null, ...getCandidateMagicStonesForRune(w, msCtx)]);
 
   let bestScore = -1, bestPicks = [null, null, null];
@@ -677,15 +706,25 @@ function renderMsLinkRightBoxHtml(msPick) {
 }
 
 window.calculateBestRuneLoadout = function () {
+  
   ensureRuneMagicStoneUI();
   updateMsSummaryCardUI();
 
   if (!isMsActiveNow()) {
-    if (_origCalculateBestRuneLoadout) _origCalculateBestRuneLoadout();
+    window._cachedRuneSpecCtx = null;
+    window._cachedRuneSpecCtx = getUserRuneSpecContext();
+    try {
+      if (_origCalculateBestRuneLoadout) _origCalculateBestRuneLoadout();
+    } finally {
+      window._cachedRuneSpecCtx = null;
+    }
     return;
   }
 
   syncRuneCondUI();
+  window._cachedRuneSpecCtx = null;
+  window._cachedRuneSpecCtx = getUserRuneSpecContext();
+  try {
   const msCtx = getResolvedMsCondContext();
   const ownedList = RUNE_DB.filter(r => ownedRunes.has(r.id));
   const ownedArmor   = ownedList.filter(r => r.part === 'armor');
@@ -826,6 +865,7 @@ window.calculateBestRuneLoadout = function () {
             <div class="rune-ms-box-body">
               ${nameEl ? nameEl.outerHTML : `<div class="rune-slot-name">${rObj.name}</div>`}
               ${statEl ? statEl.outerHTML : ''}
+              ${rObj.id === 'imm_ar_yuhaeng' ? `<div style="font-size:9px; color:#fda4af; font-weight:800; line-height:1.25;">심연의 기사 머리 미착용 시 미적용</div>` : ''}
             </div>
           </div>
           <div class="rune-ms-link-mid" aria-hidden="true">
@@ -921,8 +961,25 @@ window.calculateBestRuneLoadout = function () {
     msEnabled = _prevMsEnabled;
   }
 
+  const packMsPick = p => p ? { id: p.ms.id, tier: p.tier } : null;
+  const msSlotsOut = {
+    armor_top: packMsPick(finalArmor.msSlots[0]),
+    armor_mid: packMsPick(finalArmor.msSlots[1]),
+    armor_bot: packMsPick(finalArmor.msSlots[2]),
+    abyss:     packMsPick(finalEmbAb.abyssMs),
+    ring:      packMsPick(finalAcc.ringMs),
+    neck:      packMsPick(finalAcc.neckMs),
+    emblem:    packMsPick(finalEmbAb.emblemMs),
+    weap_1:    packMsPick(finalWeap.msSlots[0]),
+    weap_2:    packMsPick(finalWeap.msSlots[1]),
+    weap_3:    packMsPick(finalWeap.msSlots[2])
+  };
+
   window._latestBestRuneEval = {
     log10: diagRuneOnlyLog10,
+    combinedLog10: combinedLog10,
+    hasMs: isMsActiveNow() && Object.values(msSlotsOut).some(Boolean),
+    msSlots: msSlotsOut,
     slots: {
       armor_top: finalArmor.slots[0]?.id || null,
       armor_mid: finalArmor.slots[1]?.id || null,
@@ -937,6 +994,9 @@ window.calculateBestRuneLoadout = function () {
     }
   };
   if (typeof updateStageDiagEntryBadge === 'function') updateStageDiagEntryBadge();
+  } finally {
+    window._cachedRuneSpecCtx = null;
+  }
 }
 
 // ==================== 마법석 인벤토리 & 조건 설정 모달 UI ====================
@@ -969,7 +1029,10 @@ function ensureRuneMagicStoneUI() {
             <button type="button" class="seg-pill-btn" onclick="applyMsBatchPreset('mythic')">전부 신화</button>
             <button type="button" class="seg-pill-btn" onclick="applyMsBatchPreset('ancient')" style="border-color:#06b6d4; color:#67e8f9;">전부 고대(종결)</button>
           </div>
-          <button type="button" onclick="clearAllOwnedMagicStones()" style="background:#450a0a; border:1px solid #ef4444; color:#fca5a5; font-size:11.5px; font-weight:800; padding:5px 10px; border-radius:7px; cursor:pointer;">전체 비우기</button>
+          <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
+            <button type="button" onclick="clearCurrentPartOwnedMagicStones()" style="background:#1e293b; border:1px solid #f59e0b; color:#fde047; font-size:11.5px; font-weight:800; padding:5px 10px; border-radius:7px; cursor:pointer;">현재 부위 해제</button>
+            <button type="button" onclick="clearAllOwnedMagicStones()" style="background:#450a0a; border:1px solid #ef4444; color:#fca5a5; font-size:11.5px; font-weight:800; padding:5px 10px; border-radius:7px; cursor:pointer;">전체 비우기</button>
+          </div>
         </div>
 
         <div class="ms-part-tabs" id="ms_modal_tabs_bar"></div>
@@ -1052,11 +1115,21 @@ function switchMsModalTab(tab) {
   renderMsModalContent(false);
 }
 
+let _msCalcDebounceTimer = null;
+
+function scheduleMsLoadoutRecalc(delayMs = 120) {
+  if (_msCalcDebounceTimer) clearTimeout(_msCalcDebounceTimer);
+  _msCalcDebounceTimer = setTimeout(() => {
+    _msCalcDebounceTimer = null;
+    calculateBestRuneLoadout();
+  }, delayMs);
+}
+
 function setOwnedMagicStoneTier(msId, tier) {
   if (!tier || msOwnedMap[msId] === tier) delete msOwnedMap[msId];
   else msOwnedMap[msId] = tier;
   renderMsModalContent(true);
-  calculateBestRuneLoadout();
+  scheduleMsLoadoutRecalc(120);
   triggerAutoSave();
 }
 
@@ -1352,6 +1425,18 @@ function clearAllOwnedMagicStones() {
   triggerAutoSave();
 }
 
+function clearCurrentPartOwnedMagicStones() {
+  const partLabels = { armor:'방어구', ring:'반지', neck:'목걸이', emblem:'엠블렘', abyss:'심연장식', weapon:'무기' };
+  const targetIds = MAGIC_STONE_DB.filter(m => m.part === msModalTab && msOwnedMap[m.id]).map(m => m.id);
+  if (!targetIds.length) return;
+  const pName = partLabels[msModalTab] || '현재 부위';
+  if (!confirm(`[${pName}] 부위에 등록된 마법석 ${targetIds.length}종을 모두 해제하시겠습니까?`)) return;
+  targetIds.forEach(id => { delete msOwnedMap[id]; });
+  renderMsModalContent();
+  calculateBestRuneLoadout();
+  triggerAutoSave();
+}
+
 function renderMsModalContent(preserveScroll = true) {
   if (msModalTab === 'cond') msModalTab = 'armor';
   const prevWinY = window.scrollY;
@@ -1403,62 +1488,66 @@ function renderMsModalContent(preserveScroll = true) {
   if (tabsEl) tabsEl.innerHTML = tabsHtml;
   if (bodyEl) bodyEl.innerHTML = innerBodyHtml;
 
-  // 2) STEP 3 인라인 마법석 패널 동시 갱신
+  // 2) STEP 3 인라인 마법석 패널 갱신 (최초 1회만 뼈대 생성, 이후엔 탭/카드만 초고속 부분 교체!)
   const step3MsPanel = document.getElementById('rune_step3_panel_ms');
   if (step3MsPanel) {
-    step3MsPanel.innerHTML = `
-      <div class="part-panel-box">
-        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
-          <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
-            <div id="ms_enable_ios_sw" class="deck-top-sw is-blue ${msEnabled ? 'is-on' : ''}" onclick="toggleMsEnabled()">
-              <span>마법석 반영</span>
-              <div class="ios-sw-track"><div class="ios-sw-thumb"></div></div>
+    let inlineTabsEl = document.getElementById('ms_inline_tabs_bar');
+    let inlineBodyEl = document.getElementById('ms_inline_editor_body');
+    if (!inlineTabsEl || !inlineBodyEl) {
+      step3MsPanel.innerHTML = `
+        <div class="part-panel-box">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+            <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
+              <div id="ms_enable_ios_sw" class="deck-top-sw is-blue ${msEnabled ? 'is-on' : ''}" onclick="toggleMsEnabled()">
+                <span>마법석 반영</span>
+                <div class="ios-sw-track"><div class="ios-sw-thumb"></div></div>
+              </div>
+              <button type="button" class="seg-pill-btn" onclick="openRuneCondModal('ms')" style="border-color:#a855f7; color:#e9d5ff;">마법석 조건 설정 ➔</button>
+              <button type="button" class="seg-pill-btn" onclick="applyMsBatchPreset('unique')">전부 특급</button>
+              <button type="button" class="seg-pill-btn" onclick="applyMsBatchPreset('legend')">전부 전설</button>
+              <button type="button" class="seg-pill-btn" onclick="applyMsBatchPreset('mythic')">전부 신화</button>
+              <button type="button" class="seg-pill-btn" onclick="applyMsBatchPreset('ancient')" style="border-color:#06b6d4; color:#67e8f9;">전부 고대(종결)</button>
             </div>
-            <button type="button" class="seg-pill-btn" onclick="openRuneCondModal('ms')" style="border-color:#a855f7; color:#e9d5ff;">마법석 조건 설정 ➔</button>
-            <button type="button" class="seg-pill-btn" onclick="applyMsBatchPreset('unique')">전부 특급</button>
-            <button type="button" class="seg-pill-btn" onclick="applyMsBatchPreset('legend')">전부 전설</button>
-            <button type="button" class="seg-pill-btn" onclick="applyMsBatchPreset('mythic')">전부 신화</button>
-            <button type="button" class="seg-pill-btn" onclick="applyMsBatchPreset('ancient')" style="border-color:#06b6d4; color:#67e8f9;">전부 고대(종결)</button>
+            <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
+            <button type="button" onclick="clearCurrentPartOwnedMagicStones()" style="background:#1e293b; border:1px solid #f59e0b; color:#fde047; font-size:11.5px; font-weight:800; padding:5px 10px; border-radius:7px; cursor:pointer;">현재 부위 해제</button>
+            <button type="button" onclick="clearAllOwnedMagicStones()" style="background:#450a0a; border:1px solid #ef4444; color:#fca5a5; font-size:11.5px; font-weight:800; padding:5px 10px; border-radius:7px; cursor:pointer;">전체 비우기</button>
           </div>
-          <button type="button" onclick="clearAllOwnedMagicStones()" style="background:#450a0a; border:1px solid #ef4444; color:#fca5a5; font-size:11.5px; font-weight:800; padding:5px 10px; border-radius:7px; cursor:pointer;">전체 비우기</button>
-        </div>
-        <div class="ms-part-tabs">${tabsHtml}</div>
-        <div class="acc-scroll-box" style="max-height:420px;">${innerBodyHtml}</div>
-      </div>
-      <div class="step-section-divider">
-        <span class="step-num-badge" style="border-color:#a855f7; color:#e9d5ff; background:#3b0764;">STEP 3.1</span>
-        <span class="step-section-title">마법석 인벤토리 · 도감 스크린샷 자동 스캔</span>
-        <span class="ss-beta-pill">BETA</span>
-      </div>
-      <div class="ss-inline-box" id="ss_inline_box_ms"
-           ondragover="event.preventDefault(); this.classList.add('is-dragover');"
-           ondragleave="this.classList.remove('is-dragover');"
-           ondrop="event.preventDefault(); this.classList.remove('is-dragover'); runInlineScreenshotScan('magicstone', event.dataTransfer.files, 'ss_inline_status_ms');">
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; background:#090e1a; padding:4px; border-radius:9px; border:1px solid #334155; margin-bottom:9px;">
-          <button type="button" class="seg-pill-btn ${(!window.SS_SCANNER || SS_SCANNER.opts.msScanSource !== 'inventory') ? 'active' : ''}" onclick="setMsScanSource('dict')" style="padding:6px 5px; font-size:11.5px;">마법석 도감 스캔 (8×3 · 24칸)</button>
-          <button type="button" class="seg-pill-btn ${(window.SS_SCANNER && SS_SCANNER.opts.msScanSource === 'inventory') ? 'active' : ''}" onclick="setMsScanSource('inventory')" style="padding:6px 5px; font-size:11.5px;">인벤토리 스캔 (4×2 · 8칸)</button>
-        </div>
-        <div class="ss-inline-top">
-          <div style="flex:1; min-width:210px;">
-            <strong style="font-size:13px; color:#ffffff;">${(!window.SS_SCANNER || SS_SCANNER.opts.msScanSource !== 'inventory') ? '[심연 장비 ▸ 마법석 사전 ▸ ALL 탭] 스샷을 올리면 24칸(8×3)을 자동 판별합니다' : '[심연 장비 ▸ 마법석 ▸ ALL 탭] 스샷을 올리면 8칸(4×2)을 자동 판별합니다'}</strong>
-            <div style="font-size:11px; color:#94a3b8; margin-top:2px;">${(!window.SS_SCANNER || SS_SCANNER.opts.msScanSource !== 'inventory') ? '룬 사전과 동일하게 8열×3줄 화면을 여러 장 올리면 자물쇠(미보유)는 자동 스킵되고 최고 등급만 반영됩니다.' : '우측 4열×2줄 보유 리스트를 위에서 아래로 스크롤하며 여러 장을 한 번에 올리세요.'}</div>
           </div>
-          <div style="display:flex; gap:6px; align-items:center;">
-            <input type="file" id="ss_inline_file_ms" accept="image/*" multiple style="display:none;" onchange="runInlineScreenshotScan('magicstone', this.files, 'ss_inline_status_ms'); this.value='';">
-            <button type="button" class="ss-open-mini-btn" onclick="document.getElementById('ss_inline_file_ms').click()" style="padding:7px 12px;">마법석 스샷 업로드</button>
-          </div>
+          <div class="ms-part-tabs" id="ms_inline_tabs_bar"></div>
+          <div class="acc-scroll-box" id="ms_inline_editor_body" style="max-height:420px;"></div>
         </div>
-        <div class="ss-inline-status" id="ss_inline_status_ms"></div>
-      </div>`;
-    if (typeof injectInlineScannerExamples === 'function') injectInlineScannerExamples();
-    if (preserveScroll) {
-      const nextInlineBox = step3MsPanel.querySelector('.acc-scroll-box');
-      if (nextInlineBox) nextInlineBox.scrollTop = prevInlineScroll;
+        <div class="step-section-divider">
+          <span class="step-num-badge" style="border-color:#a855f7; color:#e9d5ff; background:#3b0764;">STEP 3.1</span>
+          <span class="step-section-title">마법석 도감(사전) 스크린샷 자동 스캔</span>
+          <span class="ss-beta-pill">BETA</span>
+        </div>
+        <div class="ss-inline-box" id="ss_inline_box_ms"
+          ondragover="event.preventDefault(); this.classList.add('is-dragover');"
+          ondragleave="this.classList.remove('is-dragover');"
+          ondrop="event.preventDefault(); this.classList.remove('is-dragover'); runInlineScreenshotScan('magicstone', event.dataTransfer.files, 'ss_inline_status_ms');">
+          <div class="ss-inline-top">
+            <div style="flex:1; min-width:210px;">
+              <strong style="font-size:13px; color:#ffffff;">[심연 장비 ▸ 마법석 사전 ▸ ALL 탭] 스샷을 올리면 24칸(8×3)을 자동 판별합니다</strong>
+              <div style="font-size:11px; color:#94a3b8; margin-top:2px;">룬 사전과 동일하게 8열×3줄 화면을 여러 장 올리면 자물쇠(미보유)는 자동 스킵되고 최고 등급만 반영됩니다.</div>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <input type="file" id="ss_inline_file_ms" accept="image/*" multiple style="display:none;" onchange="runInlineScreenshotScan('magicstone', this.files, 'ss_inline_status_ms'); this.value='';">
+              <button type="button" class="ss-open-mini-btn" onclick="document.getElementById('ss_inline_file_ms').click()" style="padding:7px 12px;">마법석 스샷 업로드</button>
+            </div>
+          </div>
+          <div class="ss-inline-status" id="ss_inline_status_ms"></div>
+        </div>`;
+      inlineTabsEl = document.getElementById('ms_inline_tabs_bar');
+      inlineBodyEl = document.getElementById('ms_inline_editor_body');
+      if (typeof injectInlineScannerExamples === 'function') injectInlineScannerExamples();
     }
-  }
-  if (preserveScroll) {
-    if (bodyEl) bodyEl.scrollTop = prevModalScroll;
-    if (Math.abs(window.scrollY - prevWinY) > 2) window.scrollTo(0, prevWinY);
+    inlineTabsEl.innerHTML = tabsHtml;
+    inlineBodyEl.innerHTML = innerBodyHtml;
+    if (preserveScroll) inlineBodyEl.scrollTop = prevInlineScroll;
+      if (preserveScroll) {
+      if (bodyEl) bodyEl.scrollTop = prevModalScroll;
+      if (Math.abs(window.scrollY - prevWinY) > 2) window.scrollTo(0, prevWinY);
+    }
   }
 }
 
@@ -1473,10 +1562,10 @@ function ssClassifyMsGrade(border, botGlow) {
   const v = Math.max(border.v, botGlow.v);
   const grRatio = g / Math.max(1, r);
 
-  if (h >= 165 && h <= 204 && b >= 115 && g >= 110) return 'ancient';  // 고대 (시안)
-  if (h >= 205 && h <= 255 && b > r + 30)           return 'advanced'; // 상급 (파랑)
-  if (h >= 260 && h <= 332 && (r + b) > 2 * g + 28) return 'unique';   // 특급 (보라)
-  if (h >= 86  && h <= 164 && g > r + 22)           return 'middle';   // 중급 (초록)
+  if (h >= 165 && h <= 204 && b >= 115 && g >= 110) return 'ancient'; // 고대 (시안)
+  if (h >= 205 && h <= 255 && b > r + 18) return 'advanced';          // 상급 (파랑)
+  if (h >= 260 && h <= 332 && (r + b) > 2 * g + 28) return 'unique';  // 특급 (보라)
+  if (h >= 86 && h <= 164 && g > r + 14) return 'middle';             // 중급 (초록)
   // 전설(노랑) vs 신화(주황·빨강) — g/r 비율과 avgH로 35° 경계 오판 완벽 차단!
   if (h >= 40 && h <= 74 && v >= 0.45 && r >= 125 && grRatio >= 0.70) return 'legend';
   if ((h <= 39 || h >= 333) && v >= 0.42 && r >= 130 && (r - b) >= 40 && grRatio < 0.72) return 'mythic';
@@ -1834,8 +1923,8 @@ function ssExtractMsNameOcrCanvas(imgObj, cell, cardW) {
   return out;
 }
 
-// 마법석 도감(사전) 자물쇠 정밀 판별: 중앙 자물쇠 영역을 제외한 외곽 90분위 밝기(outerP90) + 중앙 자물쇠 대비 측정
-function ssIsMsDictCellLocked(imgObj, cell) {
+// 마법석 도감(사전) 자물쇠 정밀 판별 (하·중·상 저휘도 프레임 오판 방지 + 특급 이상 기존 정밀도 유지)
+function ssIsMsDictCellLocked(imgObj, cell, tier = '') {
   const { data, w, h } = imgObj;
   const x1 = Math.max(0, Math.round(cell.x + cell.w * 0.05));
   const x2 = Math.min(w - 1, Math.round(cell.x + cell.w * 0.95));
@@ -1846,17 +1935,19 @@ function ssIsMsDictCellLocked(imgObj, cell) {
 
   const outerLums = [];
   const centerLums = [];
-  let lockGoldWhite = 0, centerTot = 0;
+  let lockGoldWhite = 0, lockLowSat = 0, centerTot = 0;
 
   for (let y = y1; y <= y2; y += 2) {
     for (let x = x1; x <= x2; x += 2) {
       const i = (y * w + x) * 4;
       const r = data[i], g = data[i + 1], b = data[i + 2];
       const mx = Math.max(r, g, b);
+      const mn = Math.min(r, g, b);
       if (x >= lx1 && x <= lx2 && y >= ly1 && y <= ly2) {
         centerLums.push(mx);
         centerTot++;
         if (mx >= 165 && r >= 145 && g >= 130) lockGoldWhite++;
+        if (mx >= 145 && (mx - mn) <= 70) lockLowSat++;
       } else {
         outerLums.push(mx);
       }
@@ -1868,8 +1959,15 @@ function ssIsMsDictCellLocked(imgObj, cell) {
   const outerP90 = outerLums[Math.min(outerLums.length - 1, Math.floor(outerLums.length * 0.90))];
   const centerP95 = centerLums.length ? centerLums[Math.min(centerLums.length - 1, Math.floor(centerLums.length * 0.95))] : 0;
   const lockRatio = lockGoldWhite / Math.max(1, centerTot);
+  const lowSatRatio = lockLowSat / Math.max(1, centerTot);
 
-  // 잠긴 카드는 어두운 막으로 외곽 최대 밝기(outerP90)가 급감하고, 중앙에 밝은 금/흰색 자물쇠가 도드라짐
+  // 하급(갈색)·중급(초록)·상급(파랑)은 원래 외곽 광채가 어두우므로 전용 임계값 + 저채도 자물쇠 대비로 판별
+  if (tier === 'normal' || tier === 'middle' || tier === 'advanced') {
+    const darkCut = (tier === 'normal') ? 76 : 84;
+    return (outerP90 < darkCut) || (outerP90 < 112 && lockRatio >= 0.055 && (centerP95 - outerP90) >= 28);
+  }
+
+  // 특급·전설·신화·고대는 기존 검증된 판별식 그대로 유지
   return (outerP90 < 138) || (outerP90 < 164 && lockRatio >= 0.045 && (centerP95 - outerP90) >= 24);
 }
 
@@ -1887,11 +1985,10 @@ function ssBuildMsDictFullSeq() {
 }
 
 async function scanMagicStoneImages(imgObjs) {
-  const isDictMode = (typeof SS_SCANNER !== 'undefined' && SS_SCANNER.opts.msScanSource === 'dict');
   const korWorker = await ssGetOcrWorker('kor');
   const foundMap = new Map();
   const debugCanvases = [];
-  const dictSeq = isDictMode ? ssBuildMsDictFullSeq() : null;
+  const dictSeq = ssBuildMsDictFullSeq();
 
   // 로마자 II / Ⅱ / 11 / ㅣㅣ 정규화
   const cleanTxt = s => (s || '')
@@ -1921,174 +2018,126 @@ async function scanMagicStoneImages(imgObjs) {
   for (let fi = 0; fi < imgObjs.length; fi++) {
     setScannerProgress(
       16 + (fi / imgObjs.length) * 78,
-      `마법석 ${isDictMode ? '도감(8열)' : '인벤토리(4×2)'} 분석 중 (${fi + 1}/${imgObjs.length}장)`,
-      isDictMode ? '8열 격자 + 292칸 시퀀스 정렬 + 외곽 밝기 자물쇠 판별' : '모달 락온 + 4열×2줄(8칸) + 이름 OCR + 7등급 판별'
+      `마법석 도감(8열) 분석 중 (${fi + 1}/${imgObjs.length}장)`,
+      '8열 격자 + 292칸 시퀀스 정렬 + 등급별 자물쇠 정밀 판별'
     );
     const imgObj = imgObjs[fi];
+    const tb = ssTrimLetterbox(imgObj);
+    const isFullLandscape = (tb.w / Math.max(1, tb.h)) >= 1.20;
+    const rb = isFullLandscape
+      ? ssDetectRuneListBounds(imgObj, tb)
+      : { roiX1: 0.01, roiX2: 0.99, roiY1: 0.01, roiY2: 0.99 };
+    const grid = ssDetectPeriodicGrid(imgObj, {
+      roiX1: rb.roiX1, roiX2: rb.roiX2, roiY1: rb.roiY1, roiY2: rb.roiY2,
+      nCols: 8, cardFillRatio: 0.86, bgDistSq: 520, rowThresh: 0.14, cellFillMin: 0.14,
+      minH_ratio: 0.78, maxH_ratio: 1.55, squareCard: true, squareAspect: 1.0, estRowH_ratio: 1.24
+    });
+    const cells = grid.cells;
+    if (!cells.length) continue;
 
-    if (isDictMode) {
-      const tb = ssTrimLetterbox(imgObj);
-      const isFullLandscape = (tb.w / Math.max(1, tb.h)) >= 1.20;
-      const rb = isFullLandscape
-        ? ssDetectRuneListBounds(imgObj, tb)
-        : { roiX1: 0.01, roiX2: 0.99, roiY1: 0.01, roiY2: 0.99 };
-      const grid = ssDetectPeriodicGrid(imgObj, {
-        roiX1: rb.roiX1, roiX2: rb.roiX2, roiY1: rb.roiY1, roiY2: rb.roiY2,
-        nCols: 8, cardFillRatio: 0.86, bgDistSq: 520, rowThresh: 0.14, cellFillMin: 0.14,
-        minH_ratio: 0.78, maxH_ratio: 1.55, squareCard: true, squareAspect: 1.0, estRowH_ratio: 1.24
-      });
-      const cells = grid.cells;
-      const cardW = grid.cardW || (cells[0]?.w || 64);
-      if (!cells.length) continue;
+    const obs = cells.map(cell => {
+      const border = ssSampleBorderStats(imgObj.data, imgObj.w, cell);
+      const botGlow = ssSampleRegionStats(imgObj.data, imgObj.w, cell.x + cell.w * 0.14, cell.y + cell.h * 0.72, cell.x + cell.w * 0.86, cell.y + cell.h * 0.94, 2);
+      const center = ssSampleRegionStats(imgObj.data, imgObj.w, cell.x + cell.w * 0.22, cell.y + cell.h * 0.18, cell.x + cell.w * 0.78, cell.y + cell.h * 0.72, 2);
+      const tier = ssClassifyMsGrade(border, botGlow);
+      const partHint = ssClassifyMsPartHint(center);
+      const locked = ssIsMsDictCellLocked(imgObj, cell, tier);
+      return { cell, gPos: cell.rIdx * 8 + cell.cIdx, tier, partHint, locked };
+    });
 
-      const obs = cells.map(cell => {
-        const border  = ssSampleBorderStats(imgObj.data, imgObj.w, cell);
-        const botGlow = ssSampleRegionStats(imgObj.data, imgObj.w, cell.x + cell.w * 0.14, cell.y + cell.h * 0.72, cell.x + cell.w * 0.86, cell.y + cell.h * 0.94, 2);
-        const center  = ssSampleRegionStats(imgObj.data, imgObj.w, cell.x + cell.w * 0.22, cell.y + cell.h * 0.18, cell.x + cell.w * 0.78, cell.y + cell.h * 0.72, 2);
-        const tier    = ssClassifyMsGrade(border, botGlow);
-        const partHint = ssClassifyMsPartHint(center);
-        const locked  = ssIsMsDictCellLocked(imgObj, cell);
-        return { cell, gPos: cell.rIdx * 8 + cell.cIdx, tier, partHint, locked };
-      });
+    // 해금된 카드 중 최대 6개를 앵커로 샘플 OCR -> 292칸 시퀀스 락온
+    const unlockedObs = obs.filter(o => !o.locked);
+    const anchorPool = unlockedObs.length ? unlockedObs : obs;
+    const anchorIndices = [];
+    const sampleN = Math.min(6, anchorPool.length);
+    for (let k = 0; k < sampleN; k++) {
+      const idx = Math.round((k / Math.max(1, sampleN - 1)) * (anchorPool.length - 1));
+      if (!anchorIndices.includes(idx)) anchorIndices.push(idx);
+    }
 
-      // 해금된 카드 중 최대 6개를 앵커로 샘플 OCR -> 292칸 시퀀스 락온 (속도 4배↑ · 정확도 극대화)
-      const unlockedObs = obs.filter(o => !o.locked);
-      const anchorPool = unlockedObs.length ? unlockedObs : obs;
-      const anchorIndices = [];
-      const sampleN = Math.min(6, anchorPool.length);
-      for (let k = 0; k < sampleN; k++) {
-        const idx = Math.round((k / Math.max(1, sampleN - 1)) * (anchorPool.length - 1));
-        if (!anchorIndices.includes(idx)) anchorIndices.push(idx);
+    const anchorMatches = [];
+    for (const ai of anchorIndices) {
+      const o = anchorPool[ai];
+      try {
+        const nameCv = ssCropTextForOcr(imgObj, o.cell.x - 4, o.cell.y + o.cell.h + 1, o.cell.w + 8, Math.round(o.cell.h * 0.32), 3, 145);
+        const r1 = await korWorker.recognize(nameCv);
+        const m = matchMsByName(r1?.data?.text || '', o.partHint);
+        if (m) {
+          dictSeq.forEach((ref, sIdx) => {
+            if (ref.ms.id === m.ms.id && ref.tier === o.tier) {
+              anchorMatches.push({ gPos: o.gPos, seqIdx: sIdx, score: m.score });
+            }
+          });
+        }
+      } catch (e) {}
+    }
+
+    let bestOff = 0, bestScore = -1e9, bestMatchRate = 0;
+    for (let off = 0; off < dictSeq.length; off++) {
+      let sc = (off % 8 === 0) ? 0.35 : 0;
+      let hits = 0, validCnt = 0;
+      for (const o of obs) {
+        const sIdx = off + o.gPos;
+        if (sIdx >= dictSeq.length) { sc -= 4.0; continue; }
+        validCnt++;
+        const ref = dictSeq[sIdx];
+        const tOk = (ref.tier === o.tier);
+        const pOk = (ref.ms.part === o.partHint);
+        sc += tOk ? 3.5 : -2.6;
+        sc += pOk ? 2.2 : -0.7;
+        if (tOk || pOk) hits += (tOk ? 0.65 : 0) + (pOk ? 0.35 : 0);
       }
+      anchorMatches.forEach(a => { if (a.seqIdx - a.gPos === off) sc += 10.0 * a.score; });
+      if (validCnt > 0 && sc > bestScore) {
+        bestScore = sc;
+        bestOff = off;
+        bestMatchRate = hits / validCnt;
+      }
+    }
 
-      const anchorMatches = [];
-      for (const ai of anchorIndices) {
-        const o = anchorPool[ai];
+    const dbgBoxes = [];
+    if (bestMatchRate >= 0.55) {
+      // ALL 탭 시퀀스 매칭 성공 -> 확정된 ref.tier 기준으로 자물쇠 정밀 재판별
+      for (const o of obs) {
+        const ref = dictSeq[bestOff + o.gPos];
+        if (!ref) continue;
+        const isLocked = ssIsMsDictCellLocked(imgObj, o.cell, ref.tier);
+        if (isLocked) {
+          dbgBoxes.push({ ...o.cell, color: '#64748b', label: '🔒' });
+          continue;
+        }
+        const prev = foundMap.get(ref.ms.id);
+        const cropUrl = ssCropThumbDataUrl(imgObj.canvas, o.cell, 64, 64);
+        if (!prev || MS_TIER_RANK[ref.tier] > MS_TIER_RANK[prev.tier]) {
+          foundMap.set(ref.ms.id, { ms: ref.ms, tier: ref.tier, conf: 0.96, cropUrl });
+        }
+        dbgBoxes.push({ ...o.cell, color: '#34d399', label: `${MS_TIER_META[ref.tier].kr} ${ref.ms.name.slice(0, 3)}` });
+      }
+    } else {
+      // 부위 필터 탭 등 ALL 탭이 아닌 경우 개별 OCR 폴백
+      for (const o of obs) {
+        if (o.locked) {
+          dbgBoxes.push({ ...o.cell, color: '#64748b', label: '🔒' });
+          continue;
+        }
+        let matched = null;
         try {
           const nameCv = ssCropTextForOcr(imgObj, o.cell.x - 4, o.cell.y + o.cell.h + 1, o.cell.w + 8, Math.round(o.cell.h * 0.32), 3, 145);
           const r1 = await korWorker.recognize(nameCv);
-          const m = matchMsByName(r1?.data?.text || '', o.partHint);
-          if (m) {
-            dictSeq.forEach((ref, sIdx) => {
-              if (ref.ms.id === m.ms.id && ref.tier === o.tier) {
-                anchorMatches.push({ gPos: o.gPos, seqIdx: sIdx, score: m.score });
-              }
-            });
-          }
+          matched = matchMsByName(r1?.data?.text || '', o.partHint);
         } catch (e) {}
-      }
-
-      let bestOff = 0, bestScore = -1e9, bestMatchRate = 0;
-      for (let off = 0; off < dictSeq.length; off++) {
-        let sc = (off % 8 === 0) ? 0.35 : 0;
-        let hits = 0, validCnt = 0;
-        for (const o of obs) {
-          const sIdx = off + o.gPos;
-          if (sIdx >= dictSeq.length) { sc -= 4.0; continue; }
-          validCnt++;
-          const ref = dictSeq[sIdx];
-          const tOk = (ref.tier === o.tier);
-          const pOk = (ref.ms.part === o.partHint);
-          sc += tOk ? 3.5 : -2.6;
-          sc += pOk ? 2.2 : -0.7;
-          if (tOk || pOk) hits += (tOk ? 0.65 : 0) + (pOk ? 0.35 : 0);
-        }
-        anchorMatches.forEach(a => { if (a.seqIdx - a.gPos === off) sc += 10.0 * a.score; });
-        if (validCnt > 0 && sc > bestScore) {
-          bestScore = sc;
-          bestOff = off;
-          bestMatchRate = hits / validCnt;
-        }
-      }
-
-      const dbgBoxes = [];
-      if (bestMatchRate >= 0.55) {
-        // ALL 탭 시퀀스 매칭 성공 -> 전 행(1~4줄) 100% 정렬 반영
-        for (const o of obs) {
-          const ref = dictSeq[bestOff + o.gPos];
-          if (!ref) continue;
-          if (o.locked) {
-            dbgBoxes.push({ ...o.cell, color: '#64748b', label: '🔒' });
-            continue;
-          }
-          const prev = foundMap.get(ref.ms.id);
+        if (matched) {
+          const ms = matched.ms;
+          const fixedTier = (ms.kind === 'ded' && MS_TIER_RANK[o.tier] < MS_TIER_RANK.unique) ? 'unique' : o.tier;
+          const prev = foundMap.get(ms.id);
           const cropUrl = ssCropThumbDataUrl(imgObj.canvas, o.cell, 64, 64);
-          if (!prev || MS_TIER_RANK[ref.tier] > MS_TIER_RANK[prev.tier]) {
-            foundMap.set(ref.ms.id, { ms: ref.ms, tier: ref.tier, conf: 0.96, cropUrl });
+          if (!prev || MS_TIER_RANK[fixedTier] > MS_TIER_RANK[prev.tier]) {
+            foundMap.set(ms.id, { ms, tier: fixedTier, conf: matched.score, cropUrl });
           }
-          dbgBoxes.push({ ...o.cell, color: '#34d399', label: `${MS_TIER_META[ref.tier].kr} ${ref.ms.name.slice(0, 3)}` });
+          dbgBoxes.push({ ...o.cell, color: '#34d399', label: `${MS_TIER_META[fixedTier].kr} ${ms.name.slice(0, 3)}` });
+        } else {
+          dbgBoxes.push({ ...o.cell, color: '#f59e0b', label: '?' });
         }
-      } else {
-        // 부위 필터 탭 등 ALL 탭이 아닌 경우 개별 OCR 폴백
-        for (const o of obs) {
-          if (o.locked) {
-            dbgBoxes.push({ ...o.cell, color: '#64748b', label: '🔒' });
-            continue;
-          }
-          let matched = null;
-          try {
-            const nameCv = ssCropTextForOcr(imgObj, o.cell.x - 4, o.cell.y + o.cell.h + 1, o.cell.w + 8, Math.round(o.cell.h * 0.32), 3, 145);
-            const r1 = await korWorker.recognize(nameCv);
-            matched = matchMsByName(r1?.data?.text || '', o.partHint);
-          } catch (e) {}
-          if (matched) {
-            const ms = matched.ms;
-            const fixedTier = (ms.kind === 'ded' && MS_TIER_RANK[o.tier] < MS_TIER_RANK.unique) ? 'unique' : o.tier;
-            const prev = foundMap.get(ms.id);
-            const cropUrl = ssCropThumbDataUrl(imgObj.canvas, o.cell, 64, 64);
-            if (!prev || MS_TIER_RANK[fixedTier] > MS_TIER_RANK[prev.tier]) {
-              foundMap.set(ms.id, { ms, tier: fixedTier, conf: matched.score, cropUrl });
-            }
-            dbgBoxes.push({ ...o.cell, color: '#34d399', label: `${MS_TIER_META[fixedTier].kr} ${ms.name.slice(0, 3)}` });
-          } else {
-            dbgBoxes.push({ ...o.cell, color: '#f59e0b', label: '?' });
-          }
-        }
-      }
-      debugCanvases.push(ssMakeDebugCanvas(imgObj, dbgBoxes));
-      continue;
-    }
-
-    // [인벤토리 4×2 모드]
-    const det = ssDetectMs4x2Cards(imgObj);
-    const cells = det.cells;
-    const cardW = det.cardW;
-    if (!cells.length) continue;
-
-    const dbgBoxes = [];
-    for (const cell of cells) {
-      const border  = ssSampleBorderStats(imgObj.data, imgObj.w, cell);
-      const botGlow = ssSampleRegionStats(imgObj.data, imgObj.w, cell.x + cell.w * 0.14, cell.y + cell.h * 0.72, cell.x + cell.w * 0.86, cell.y + cell.h * 0.94, 2);
-      const center  = ssSampleRegionStats(imgObj.data, imgObj.w, cell.x + cell.w * 0.26, cell.y + cell.h * 0.22, cell.x + cell.w * 0.74, cell.y + cell.h * 0.72, 2);
-      const tier = ssClassifyMsGrade(border, botGlow);
-      const partHint = ssClassifyMsPartHint(center);
-
-      let matched = null;
-      try {
-        const ocrCv1 = ssExtractMsNameOcrCanvas(imgObj, cell, cardW);
-        if (ocrCv1) {
-          const r1 = await korWorker.recognize(ocrCv1);
-          matched = matchMsByName(r1?.data?.text || '', partHint);
-        }
-        if (!matched) {
-          const padX = Math.max(8, Math.round(cardW * 0.08));
-          const ocrCv2 = ssCropTextForOcr(imgObj, cell.x - padX, cell.y + cell.h + 2, cardW + padX * 2, Math.round(cardW * 0.30), 3, 145);
-          const r2 = await korWorker.recognize(ocrCv2);
-          matched = matchMsByName(r2?.data?.text || '', partHint);
-        }
-      } catch (e) {}
-
-      if (matched) {
-        const ms = matched.ms;
-        const fixedTier = (ms.kind === 'ded' && MS_TIER_RANK[tier] < MS_TIER_RANK.unique) ? 'unique' : tier;
-        const prev = foundMap.get(ms.id);
-        const cropUrl = ssCropThumbDataUrl(imgObj.canvas, cell, 64, 64);
-        if (!prev || MS_TIER_RANK[fixedTier] > MS_TIER_RANK[prev.tier]) {
-          foundMap.set(ms.id, { ms, tier: fixedTier, conf: matched.score, cropUrl });
-        }
-        dbgBoxes.push({ ...cell, color: '#34d399', label: `${MS_TIER_META[fixedTier].kr} ${ms.name.slice(0, 3)}` });
-      } else {
-        dbgBoxes.push({ ...cell, color: '#f59e0b', label: '?' });
       }
     }
     debugCanvases.push(ssMakeDebugCanvas(imgObj, dbgBoxes));
@@ -2125,4 +2174,191 @@ function unpackMagicStonesFromCode(packed) {
     owned: map,
     cond: { ...createDefaultMsCondState(), ...((packed && packed.c) || {}) }
   };
+}
+
+// 진단실 전용: 사용자가 직접 선택한 10칸 룬 + 마법석 고정 조합을 룬 도우미와 100% 동일 공식으로 평가
+function evaluateFixedRunesAndMs(runesMap, runeMsMap) {
+  const byId = id => id ? (RUNE_DB.find(r => r.id === id) || null) : null;
+  const armorSlots = [byId(runesMap.armor_top), byId(runesMap.armor_mid), byId(runesMap.armor_bot)];
+  const r = byId(runesMap.ring), n = byId(runesMap.neck), e = byId(runesMap.emblem), a = byId(runesMap.abyss);
+  const weapSlots = [byId(runesMap.weap_1), byId(runesMap.weap_2), byId(runesMap.weap_3)];
+  const filledCnt = [...armorSlots, r, n, e, a, ...weapSlots].filter(Boolean).length;
+  if (filledCnt === 0) return { hasInput: false, hasMsInput: false, log10: 0, filledCnt: 0 };
+
+  const msCtx = getResolvedMsCondContext();
+  const resolveMs = (slotKey, runeObj) => {
+  if (!msEnabled) return null;
+  const raw = (runeMsMap || {})[slotKey];
+  if (!raw || !raw.id || !raw.tier || !runeObj || runeObj.tier !== 'immortal') return null;
+    const ms = MS_BY_ID.get(raw.id);
+    if (!ms || ms.part !== runeObj.part) return null;
+    if (ms.kind === 'ded' && ms.runeId !== runeObj.id) return null;
+    const info = getMagicStoneEffInfo(ms, raw.tier, msCtx);
+    return (info && info.valid) ? { ms, tier: raw.tier, info } : null;
+  };
+
+  const pArmor = [resolveMs('armor_top', armorSlots[0]), resolveMs('armor_mid', armorSlots[1]), resolveMs('armor_bot', armorSlots[2])];
+  const rMs = resolveMs('ring', r), nMs = resolveMs('neck', n), eMs = resolveMs('emblem', e), aMs = resolveMs('abyss', a);
+  const pWeap = [resolveMs('weap_1', weapSlots[0]), resolveMs('weap_2', weapSlots[1]), resolveMs('weap_3', weapSlots[2])];
+  const hasMsInput = [...pArmor, rMs, nMs, eMs, aMs, ...pWeap].some(Boolean);
+
+  // 1) 방어구 3칸 (+ 마법석 중복 방지)
+  const other7AllEternal = [r, n, e, a, ...weapSlots].every(x => x && x.tier === 'eternal');
+  const embTargetTier = getEmblemAmpTargetTier(e);
+  const neckJobPct = getNeckJobDmgPct(n);
+  const validArmor = armorSlots.filter(Boolean);
+  const arIds = new Set(validArmor.map(x => x.id));
+  const ctx = getUserRuneSpecContext();
+
+  let armorMult = 1;
+  if (validArmor.length > 0) {
+    const usedArMs = new Set();
+    const cleanPAr = pArmor.map(p => { if (!p || usedArMs.has(p.ms.id)) return null; usedArMs.add(p.ms.id); return p; });
+    if (arIds.has('imm_ar_star') && arIds.has('imm_ar_moon') && arIds.has('imm_ar_sun')) {
+      let msF = 1;
+      cleanPAr.forEach(p => { if (p && p.info.mult > 1) msF *= p.info.mult; });
+      armorMult = Math.max(1, evaluateArmorCombo(armorSlots, other7AllEternal, embTargetTier, neckJobPct) * msF);
+    } else {
+      const atkByTier = { ancient: 0, eternal: 0, immortal: 0 };
+      let ancSpecialAtk = 0, jobSum = 0, dmgDealSum = 0, allDmgProd = 1, commonMsProd = 1;
+      const kerCnt = validArmor.filter(x => x.id === 'ete_ar_kerberos').length;
+      if (kerCnt === 3) {
+        armorMult = (embTargetTier === 'eternal') ? 105001 : 1000000001;
+      } else {
+        if (kerCnt === 1) atkByTier.eternal += 15000;
+        else if (kerCnt === 2) atkByTier.eternal += 10000000;
+        for (let i = 0; i < 3; i++) {
+          const ar = armorSlots[i];
+          if (!ar || ar.id === 'ete_ar_kerberos') continue;
+          const p = cleanPAr[i];
+          const isDed = Boolean(p && !p.info.isCommon && p.ms.runeId === ar.id);
+          const effM = isDed ? p.info.mult : 1;
+          if (p && p.info.isCommon) commonMsProd *= p.info.mult;
+          const effIds = (isDed && p.info.unlockSolo && ar.reqRune) ? new Set([...arIds, ar.reqRune]) : arIds;
+          const effVal = (ar.id === 'imm_ar_gimyeon' && isDed && p.info.removePenalty) ? ar.val : getEffectiveRuneValue(ar, effIds);
+          if (effVal <= 0) continue;
+          const sv = effVal * effM;
+          if (ar.cat === 'atk') {
+            atkByTier[ar.tier] += sv;
+            if (ar.pair && arIds.has(ar.pair)) {
+              if (ar.id === 'ete_ar_gongmyeong' || ar.id === 'ete_ar_gongjin') { if (other7AllEternal && ar.pairBonus) atkByTier.eternal += ar.pairBonus; }
+              else if (ar.id === 'anc_ar_sangsaeng2' || ar.id === 'anc_ar_sanggeuk2') { if (ar.pairBonus) ancSpecialAtk += ar.pairBonus; }
+              else if (ar.pairBonus) atkByTier[ar.tier] += ar.pairBonus;
+            }
+          } else if (ar.cat === 'job') jobSum += sv;
+          else if (ar.cat === 'dmg_deal') {
+            let dv = sv;
+            if (ar.id.includes('gyeokhwa') && !ownedRunes.has('ete_ab_jeoju') && !ownedRunes.has('imm_ab_jeoju2') && ctx.dragonStatus === 'none') dv = 0;
+            dmgDealSum += dv;
+          } else if (ar.cat === 'all_dmg') allDmgProd *= (1 + sv / 100);
+        }
+        const hasAncAmp = (!embTargetTier || embTargetTier === 'ancient');
+        const effAtk = embTargetTier === 'immortal'
+          ? (atkByTier.immortal + atkByTier.eternal * 0.0005 + atkByTier.ancient * 0.00005)
+          : (embTargetTier === 'eternal' ? (atkByTier.immortal + atkByTier.eternal + atkByTier.ancient * 0.01) : (atkByTier.immortal + atkByTier.eternal + atkByTier.ancient));
+        const ancSpM = ancSpecialAtk > 0 ? (hasAncAmp ? ((1 + ancSpecialAtk / 100) * 10) : (embTargetTier === 'eternal' ? (1 + ancSpecialAtk / 1000) : 1)) : 1;
+        const eteBonus = (arIds.has('ete_ar_myeongwang') && atkByTier.immortal > 0) ? 1.5 : ((arIds.has('ete_ar_myeongwang') && arIds.has('imm_ar_myeonghwang')) ? 5.6 : 1);
+        const effJobM = neckJobPct > 0 ? ((1 + (neckJobPct + jobSum) / 100) / (1 + neckJobPct / 100)) : (1 + jobSum / 100);
+        const costumeTB = arIds.has('imm_ar_yuhaeng') ? 0.9999 : 1.0;
+        armorMult = Math.max(1, (1 + effAtk / 100) * ancSpM * effJobM * (1 + dmgDealSum / 100) * allDmgProd * eteBonus * commonMsProd * costumeTB);
+      }
+    }
+  }
+
+  // 2) 반지 + 목걸이
+  const elisiaAwk = parseInt(document.getElementById('rune_elisia_awk')?.value ?? '-1', 10);
+  const overdriveAwk = parseInt(document.getElementById('rune_overdrive_awk')?.value ?? '-1', 10);
+  const isGrad = (document.getElementById('rune_cond_solaris9')?.value === '1') && (overdriveAwk >= 3 || overdriveAwk > elisiaAwk);
+  const RUNE_AMP_IDS = new Set([
+    'anc_rg_myeongjung','anc_rg_powi','anc_rg_junbi','anc_rg_somo',
+    'ete_rg_somo','ete_rg_seongjwa','ete_rg_jeolje',
+    'imm_rg_seongjwa','imm_rg_jeolje','imm_rg_mulyok',
+    'anc_nk_apdo','anc_nk_geoin','anc_nk_soin',
+    'ete_nk_apdo','ete_nk_geoin','ete_nk_soin','ete_nk_wolgwang','ete_nk_pokju','ete_nk_jiwon','ete_nk_wanryeok',
+    'imm_nk_geoin','imm_nk_soin','imm_nk_wolgwang','imm_nk_wanryeok','imm_nk_tamyok'
+  ]);
+  const rPairBroken = Boolean(r && r.pairReq && (!n || n.id !== r.pairReq) && !(r.id === 'imm_rg_witch' && rMs?.info?.unlockSolo));
+  const nPairBroken = Boolean(n && n.pairReq && (!r || r.id !== n.pairReq) && !(n.id === 'imm_nk_witch' && nMs?.info?.unlockSolo));
+
+  let accMult = 1;
+  if (!rPairBroken && !nPairBroken) {
+    let rMult = 1, nMult = 1;
+    if (r && (!r.elem || r.elem === currentRuneElem) && (!r.jobType || r.jobType === currentRuneJob)) {
+      if (r.id === 'ete_rg_gwaseong') rMult = (elisiaAwk < 0 || isGrad) ? 1 : (6600690 * (1 + elisiaAwk * 0.2));
+      else if (r.id === 'anc_rg_gwaseong') rMult = (elisiaAwk < 0 || isGrad) ? 1 : r.mult;
+      else rMult = Math.max(1, getEffectiveRuneValue(r, new Set()));
+    }
+    if (n && (!n.elem || n.elem === currentRuneElem) && (!n.jobType || n.jobType === currentRuneJob)) {
+      nMult = n.pairWithRing ? ((r && r.id === n.pairWithRing) ? n.pairMult : 1) : Math.max(1, getEffectiveRuneValue(n, new Set()));
+    }
+    const rFinal = rMult * (rMs ? rMs.info.mult : 1);
+    const nFinal = nMult * (nMs ? nMs.info.mult : 1);
+    if (r && r.id === 'imm_rg_daegi') {
+      const rDedB = (rMs && !rMs.info.isCommon) ? rMs.info.mult : 1;
+      const rComB = (rMs && rMs.info.isCommon) ? rMs.info.mult : 1;
+      const nDedB = (nMs && !nMs.info.isCommon) ? nMs.info.mult : 1;
+      const nComB = (nMs && nMs.info.isCommon) ? nMs.info.mult : 1;
+      const dAmp = 16000 * rDedB, dAll = 1 + (100000 * rDedB) / 100;
+      accMult = (n && RUNE_AMP_IDS.has(n.id))
+        ? ((1 + (dAmp + Math.max(0, nMult - 1) * 100 * nDedB) / 100) * dAll * rComB * nComB)
+        : (((1 + dAmp / 100) * dAll * rComB) * nFinal);
+    } else if (r && n && RUNE_AMP_IDS.has(r.id) && RUNE_AMP_IDS.has(n.id)) {
+      accMult = (rMult * (rMs && !rMs.info.isCommon ? rMs.info.mult : 1) + nMult * (nMs && !nMs.info.isCommon ? nMs.info.mult : 1) - 1)
+        * (rMs && rMs.info.isCommon ? rMs.info.mult : 1) * (nMs && nMs.info.isCommon ? nMs.info.mult : 1);
+    } else {
+      accMult = rFinal * nFinal;
+    }
+  }
+  accMult = Math.max(1, Math.round(accMult));
+
+  // 3) 엠블렘 + 심연장식
+  const hasBleed = (document.getElementById('rune_cond_bleed')?.value === '1');
+  const ancCnt = parseInt(document.getElementById('rune_ancient_abyss_cnt')?.value ?? '0', 10);
+  const isUsingTotem = weapSlots.some(w => w && w.id === 'imm_wp_totem');
+  let eMult = 1, aMult = 1;
+  if (e && (!e.jobType || e.jobType === currentRuneJob)) {
+    if (e.pairWithAbyss && a && a.id === e.pairWithAbyss) eMult = e.pairMult;
+    else if (e.id === 'imm_em_day') eMult = (!eMs?.info?.unlockSolo && isUsingTotem) ? 1 : (e.soloMult || 2500001);
+    else eMult = Math.max(1, getEffectiveRuneValue(e, new Set()));
+  }
+  if (a) {
+    if (a.pairWithEmblem && e && e.id === a.pairWithEmblem) aMult = a.pairMult;
+    else if (a.id === 'imm_ab_night') aMult = (!aMs?.info?.unlockSolo && isUsingTotem) ? 1 : (a.mult || 500001);
+    else if (a.id === 'imm_ab_jeoju2') aMult = hasBleed ? a.mult : a.noBleedMult;
+    else if (a.id === 'imm_ab_simyeondolpa') aMult = ancCnt > 0 ? (1 + ancCnt * 300000) : 1;
+    else aMult = Math.max(1, getEffectiveRuneValue(a, new Set()));
+  }
+  const applyEmbAbMs = (baseM, pick) => {
+    if (!pick) return baseM;
+    if (pick.info.isCommon) return baseM * pick.info.mult;
+    return baseM > 1 ? (1 + (baseM - 1) * pick.info.mult) : 1;
+  };
+  const embAbMult = Math.max(1, Math.round(applyEmbAbMs(eMult, eMs) * applyEmbAbMs(aMult, aMs)));
+
+  // 4) 무기 3칸 (+ 마법석 중복 방지)
+  const usedWpMs = new Set();
+  const cleanPWp = pWeap.map(p => { if (!p || usedWpMs.has(p.ms.id)) return null; usedWpMs.add(p.ms.id); return p; });
+  let wAtkSum = 0, wDmgProd = 1, wComProd = 1;
+  for (let i = 0; i < 3; i++) {
+    const w = weapSlots[i];
+    if (!w) continue;
+    const p = cleanPWp[i];
+    const isDed = Boolean(p && !p.info.isCommon && p.ms.runeId === w.id);
+    const effM = isDed ? p.info.mult : 1;
+    if (p && p.info.isCommon) wComProd *= p.info.mult;
+    const eff = (w.id === 'imm_wp_sunpung' && isDed && p.info.removePenalty) ? w.val : getEffectiveRuneValue(w, new Set());
+    if (eff <= 0) continue;
+    if (w.wCat === 'dmg') wDmgProd *= (1 + (eff * effM) / 100);
+    else {
+      wAtkSum += eff * effM;
+      if (currentRuneJob === 'reaper') {
+        if (w.id === 'imm_wp_byeondeok') wDmgProd *= (isDed ? (p.info.reaperByeondeokMult || 2.5) : 2.5);
+        else if (w.reaperExtra) wDmgProd *= w.reaperExtra;
+      }
+    }
+  }
+  const weapMult = Math.max(1, (1 + wAtkSum / 100) * wDmgProd * wComProd);
+
+  const log10 = Math.log10(armorMult) + Math.log10(accMult) + Math.log10(embAbMult) + Math.log10(weapMult);
+  return { hasInput: true, hasMsInput, log10, filledCnt, armorMult, accMult, embAbMult, weapMult };
 }

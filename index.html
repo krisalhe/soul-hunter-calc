@@ -76,7 +76,18 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Soul Hunter Calc">
 
-  <link rel="stylesheet" href="css/main.css?v=15.0.0">
+  <script>
+    (function () {
+      var v = "";
+      try { v = localStorage.getItem("shk_app_version") || ""; } catch (e) {}
+      if (!v) {
+        try { v = new URLSearchParams(location.search).get("v") || ""; } catch (e) {}
+      }
+      v = String(v || Date.now()).replace(/[^0-9A-Za-z._-]/g, "");
+      window.__SHK_ASSET_VER = v;
+      document.write('<link rel="stylesheet" href="css/main.css?v=' + v + '">');
+    })();
+  </script>
 </head>
 
 
@@ -188,71 +199,74 @@
             <h1 style="margin:0; font-size:26px; text-shadow:0 2px 12px rgba(14, 165, 233, 0.45), 0 2px 6px rgba(0,0,0,0.6);">❄️ 소헌키 종합 시뮬레이터 &amp; 공략 툴</h1>
           </div>
           <div class="author-tag">
-            기획 및 제작: <strong>29서버 겨울눈사람</strong> | 네이버 라운지 배포 버전 <strong>v.15.0.0</strong>
+            기획 및 제작: <strong>29서버 겨울눈사람</strong> | 네이버 라운지 배포 버전 <strong class="shk-app-version">v.16.1.0</strong>
           </div>
 
-          <!-- 카카오페이 후원 팝오버 위젯 -->
-          <div id="header_donation_widget" class="header-donation-wrap" onclick="event.stopPropagation()">
-            <button type="button" class="header-donation-btn" onclick="donWrapToggleMobile(event)">
-              <svg width="24" height="24" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 0 6px rgba(244,114,182,0.8)); flex-shrink:0;">
-                <defs>
-                  <linearGradient id="donCupGrad" x1="6" y1="18" x2="30" y2="36" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#f472b6"/><stop offset="0.5" stop-color="#a855f7"/><stop offset="1" stop-color="#38bdf8"/>
-                  </linearGradient>
-                  <linearGradient id="donHeartGrad" x1="12" y1="3" x2="26" y2="18" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#fde047"/><stop offset="0.5" stop-color="#fb7185"/><stop offset="1" stop-color="#e11d48"/>
-                  </linearGradient>
-                </defs>
-                <circle cx="8" cy="9" r="1.5" fill="#fde047"/><circle cx="31" cy="7" r="1.8" fill="#7dd3fc"/>
-                <path d="M19 17.5C19 17.5 11.5 12.8 11.5 8.2C11.5 5.8 13.4 4 15.7 4C17.2 4 18.4 4.8 19 6C19.6 4.8 20.8 4 22.3 4C24.6 4 26.5 5.8 26.5 8.2C26.5 12.8 19 17.5 19 17.5Z" fill="url(#donHeartGrad)" stroke="#ffffff" stroke-width="1.2"/>
-                <path d="M28 21H31.5C33.4 21 35 22.6 35 24.5C35 26.4 33.4 28 31.5 28H28" stroke="#7dd3fc" stroke-width="2.4" stroke-linecap="round"/>
-                <path d="M8 19.5C8 18.7 8.7 18 9.5 18H26.5C27.3 18 28 18.7 28 19.5V26.5C28 31.2 24.2 35 19.5 35H16.5C11.8 35 8 31.2 8 26.5V19.5Z" fill="url(#donCupGrad)" stroke="#e0f2fe" stroke-width="1.5"/>
-                <path d="M18 22V30M14 26H22M15.2 23.2L20.8 28.8M20.8 23.2L15.2 28.8" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>
-              </svg>
-              <span>겨울눈사람에게 따뜻한 응원 보내기</span>
-            </button>
-            <div class="header-donation-popover" onclick="event.stopPropagation()">
-              <div style="font-size:13.5px; font-weight:900; color:#fde047; margin-bottom:7px; display:flex; align-items:center; justify-content:center; gap:5px;">
-                <span>⛄</span><span>겨울눈사람의 1인 개발 응원하기</span>
-              </div>
-              <div style="font-size:11.5px; color:#e2e8f0; line-height:1.55; margin-bottom:10px; word-break:keep-all; background:rgba(15,23,42,0.55); padding:9px 11px; border-radius:10px; border:1px solid rgba(125,211,252,0.2);">
-                소헌키 시뮬레이터는 유저분들께 조금이나마 도움이 되고자 <strong>1인 개발</strong>로 하나씩 정성껏 가꾸어 나가고 있습니다.<br><br>
-                언제 오셔도 눈 피로 없이 쾌적하게 쓰실 수 있도록, <strong style="color:#7dd3fc;">화면을 가리거나 조작을 방해하는 전면·팝업 광고 없이 깔끔한 환경</strong>을 유지하고 있어요.<br><br>
-                툴이 마음에 드셨다면 가벼운 마음으로 건네주시는 따뜻한 커피 한 잔이 다음 업데이트를 준비하는 데 정말 큰 힘과 위로가 됩니다. 늘 찾아주셔서 진심으로 고맙습니다! ❄️
-              </div>
-              <a href="https://qr.kakaopay.com/FDr52LD99" target="_blank" rel="noopener noreferrer"
-                 class="donation-kakaopay-btn" onclick="handleDonationBtnClick(event)">
-                <div style="display:flex; align-items:center; gap:8px;">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;">
-                    <rect width="24" height="24" rx="6" fill="#191919"/>
-                    <path d="M12 5.5C7.85 5.5 4.5 8.12 4.5 11.35C4.5 13.43 5.88 15.25 7.97 16.29L7.12 19.38C7.05 19.64 7.35 19.85 7.58 19.69L11.23 17.15C11.48 17.18 11.74 17.2 12 17.2C16.15 17.2 19.5 14.58 19.5 11.35C19.5 8.12 16.15 5.5 12 5.5Z" fill="#FEE500"/>
-                    <text x="12" y="13.2" text-anchor="middle" fill="#191919" font-size="6.2" font-weight="900" font-family="sans-serif">pay</text>
-                  </svg>
-                  <div style="text-align:left; line-height:1.2;">
-                    <div style="font-size:13.5px; font-weight:900; color:#191919;">카카오페이로 따뜻한 커피 한 잔</div>
-                    <div style="font-size:10px; font-weight:700; color:#4b5563;">모바일 터치 시 송금 창으로 연결됩니다</div>
-                  </div>
-                </div>
-                <span style="font-size:15px; font-weight:900; color:#191919;">➔</span>
-              </a>
-              <button type="button" class="donation-toss-btn" onclick="openTossQrModal(event)">
-                <div style="display:flex; align-items:center; gap:8px;">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;">
-                    <rect width="24" height="24" rx="6" fill="#ffffff"/>
-                    <path d="M16.8 9.2C16.2 7.2 14.3 5.8 12.1 5.8C9.3 5.8 7 8 7 10.8C7 12.3 7.7 13.7 8.8 14.6C8.6 15.8 8 16.9 7.2 17.6C8.8 17.5 10.4 16.8 11.4 15.8C11.6 15.8 11.9 15.8 12.1 15.8C14.9 15.8 17.2 13.6 17.2 10.8C17.2 10.2 17.1 9.7 16.8 9.2Z" fill="#0064FF"/>
-                  </svg>
-                  <div style="text-align:left; line-height:1.2;">
-                    <div style="font-size:13.5px; font-weight:900; color:#ffffff;">토스(Toss)로 따뜻한 커피 한 잔</div>
-                    <div style="font-size:10px; font-weight:700; color:#dbeafe;">PC·모바일 클릭 시 토스 QR코드 표시</div>
-                  </div>
-                </div>
-                <span style="font-size:15px; font-weight:900; color:#ffffff;">➔</span>
+          <div class="header-action-row">
+            <!-- 카카오페이 후원 팝오버 위젯 -->
+            <div id="header_donation_widget" class="header-donation-wrap" onclick="event.stopPropagation()">
+              <button type="button" class="header-donation-btn" onclick="donWrapToggleMobile(event)">
+                <svg width="24" height="24" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 0 6px rgba(244,114,182,0.8)); flex-shrink:0;">
+                  <defs>
+                    <linearGradient id="donCupGrad" x1="6" y1="18" x2="30" y2="36" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#f472b6"/><stop offset="0.5" stop-color="#a855f7"/><stop offset="1" stop-color="#38bdf8"/>
+                    </linearGradient>
+                    <linearGradient id="donHeartGrad" x1="12" y1="3" x2="26" y2="18" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#fde047"/><stop offset="0.5" stop-color="#fb7185"/><stop offset="1" stop-color="#e11d48"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="8" cy="9" r="1.5" fill="#fde047"/><circle cx="31" cy="7" r="1.8" fill="#7dd3fc"/>
+                  <path d="M19 17.5C19 17.5 11.5 12.8 11.5 8.2C11.5 5.8 13.4 4 15.7 4C17.2 4 18.4 4.8 19 6C19.6 4.8 20.8 4 22.3 4C24.6 4 26.5 5.8 26.5 8.2C26.5 12.8 19 17.5 19 17.5Z" fill="url(#donHeartGrad)" stroke="#ffffff" stroke-width="1.2"/>
+                  <path d="M28 21H31.5C33.4 21 35 22.6 35 24.5C35 26.4 33.4 28 31.5 28H28" stroke="#7dd3fc" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M8 19.5C8 18.7 8.7 18 9.5 18H26.5C27.3 18 28 18.7 28 19.5V26.5C28 31.2 24.2 35 19.5 35H16.5C11.8 35 8 31.2 8 26.5V19.5Z" fill="url(#donCupGrad)" stroke="#e0f2fe" stroke-width="1.5"/>
+                  <path d="M18 22V30M14 26H22M15.2 23.2L20.8 28.8M20.8 23.2L15.2 28.8" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>
+                </svg>
+                <span>겨울눈사람에게 따뜻한 응원 보내기</span>
               </button>
-              <div style="font-size:10.5px; color:#94a3b8; line-height:1.45; background:rgba(15,23,42,0.7); padding:6px 8px; border-radius:8px; border:1px solid #334155;">
-                <strong style="color:#fde047;">카카오페이:</strong> 모바일 터치 시 카카오톡 송금 바로 연동<br>
-                <strong style="color:#60a5fa;">토스(Toss):</strong> PC·모바일 모두 QR코드 스캔으로 간편 응원
+              <div class="header-donation-popover" onclick="event.stopPropagation()">
+                <div style="font-size:13.5px; font-weight:900; color:#fde047; margin-bottom:7px; display:flex; align-items:center; justify-content:center; gap:5px;">
+                  <span>⛄</span><span>겨울눈사람의 1인 개발 응원하기</span>
+                </div>
+                <div style="font-size:11.5px; color:#e2e8f0; line-height:1.55; margin-bottom:10px; word-break:keep-all; background:rgba(15,23,42,0.55); padding:9px 11px; border-radius:10px; border:1px solid rgba(125,211,252,0.2);">
+                  소헌키 시뮬레이터는 유저분들께 조금이나마 도움이 되고자 <strong>1인 개발</strong>로 하나씩 정성껏 가꾸어 나가고 있습니다.<br><br>
+                  언제 오셔도 눈 피로 없이 쾌적하게 쓰실 수 있도록, <strong style="color:#7dd3fc;">화면을 가리거나 조작을 방해하는 전면·팝업 광고 없이 깔끔한 환경</strong>을 유지하고 있어요.<br><br>
+                  툴이 마음에 드셨다면 가벼운 마음으로 건네주시는 따뜻한 커피 한 잔이 다음 업데이트를 준비하는 데 정말 큰 힘과 위로가 됩니다. 늘 찾아주셔서 진심으로 고맙습니다! ❄️
+                </div>
+                <a href="https://qr.kakaopay.com/FDr52LD99" target="_blank" rel="noopener noreferrer"
+                   class="donation-kakaopay-btn" onclick="handleDonationBtnClick(event)">
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;">
+                      <rect width="24" height="24" rx="6" fill="#191919"/>
+                      <path d="M12 5.5C7.85 5.5 4.5 8.12 4.5 11.35C4.5 13.43 5.88 15.25 7.97 16.29L7.12 19.38C7.05 19.64 7.35 19.85 7.58 19.69L11.23 17.15C11.48 17.18 11.74 17.2 12 17.2C16.15 17.2 19.5 14.58 19.5 11.35C19.5 8.12 16.15 5.5 12 5.5Z" fill="#FEE500"/>
+                      <text x="12" y="13.2" text-anchor="middle" fill="#191919" font-size="6.2" font-weight="900" font-family="sans-serif">pay</text>
+                    </svg>
+                    <div style="text-align:left; line-height:1.2;">
+                      <div style="font-size:13.5px; font-weight:900; color:#191919;">카카오페이로 따뜻한 커피 한 잔</div>
+                      <div style="font-size:10px; font-weight:700; color:#4b5563;">모바일 터치 시 송금 창으로 연결됩니다</div>
+                    </div>
+                  </div>
+                  <span style="font-size:15px; font-weight:900; color:#191919;">➔</span>
+                </a>
+                <button type="button" class="donation-toss-btn" onclick="openTossQrModal(event)">
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;">
+                      <rect width="24" height="24" rx="6" fill="#ffffff"/>
+                      <path d="M16.8 9.2C16.2 7.2 14.3 5.8 12.1 5.8C9.3 5.8 7 8 7 10.8C7 12.3 7.7 13.7 8.8 14.6C8.6 15.8 8 16.9 7.2 17.6C8.8 17.5 10.4 16.8 11.4 15.8C11.6 15.8 11.9 15.8 12.1 15.8C14.9 15.8 17.2 13.6 17.2 10.8C17.2 10.2 17.1 9.7 16.8 9.2Z" fill="#0064FF"/>
+                    </svg>
+                    <div style="text-align:left; line-height:1.2;">
+                      <div style="font-size:13.5px; font-weight:900; color:#ffffff;">토스(Toss)로 따뜻한 커피 한 잔</div>
+                      <div style="font-size:10px; font-weight:700; color:#dbeafe;">PC·모바일 클릭 시 토스 QR코드 표시</div>
+                    </div>
+                  </div>
+                  <span style="font-size:15px; font-weight:900; color:#ffffff;">➔</span>
+                </button>
+                <div style="font-size:10.5px; color:#94a3b8; line-height:1.45; background:rgba(15,23,42,0.7); padding:6px 8px; border-radius:8px; border:1px solid #334155;">
+                  <strong style="color:#fde047;">카카오페이:</strong> 모바일 터치 시 카카오톡 송금 바로 연동<br>
+                  <strong style="color:#60a5fa;">토스(Toss):</strong> PC·모바일 모두 QR코드 스캔으로 간편 응원
+                </div>
               </div>
             </div>
+            <div id="fb_auth_corner_bar" class="fb-auth-corner-bar" onclick="event.stopPropagation()"></div>
           </div>
         </div>
 
@@ -449,10 +463,29 @@
       </div>
     </div>
 
-    <!-- ==================== 5. 상단 3대 메인 탭 ==================== -->
-    <div class="mode-switcher">
-      <button type="button" class="mode-btn active" id="btn_mode_helpers" onclick="switchMainMode('helpers')">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;">
+    <!-- ==================== 5. 상단 5대 메인 탭 ==================== -->
+    <div class="mode-switcher mode-switcher-5">
+      <button type="button" class="mode-btn comm active" id="btn_mode_community" onclick="switchMainMode('community')">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;">
+          <path d="M4.5 5.5C4.5 4.4 5.4 3.5 6.5 3.5H17.5C18.6 3.5 19.5 4.4 19.5 5.5V14.5C19.5 15.6 18.6 16.5 17.5 16.5H10L6 20V16.5H6.5C5.4 16.5 4.5 15.6 4.5 14.5V5.5Z" fill="#38bdf8" fill-opacity="0.24" stroke="#38bdf8" stroke-width="1.8" stroke-linejoin="round"/>
+          <line x1="8" y1="8.2" x2="16" y2="8.2" stroke="#fde047" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="8" y1="12" x2="13.5" y2="12" stroke="#e0f2fe" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span>게시판</span>
+      </button>
+
+      <button type="button" class="mode-btn ency" id="btn_mode_encyclopedia" onclick="switchMainMode('encyclopedia')">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;">
+          <path d="M4 5.5C4 4.4 4.9 3.5 6 3.5H11C12.7 3.5 14 4.8 14 6.5V20.5C14 19.4 13.1 18.5 12 18.5H6C4.9 18.5 4 17.6 4 16.5V5.5Z" fill="#10b981" fill-opacity="0.32" stroke="#059669" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M20 5.5C20 4.4 19.1 3.5 18 3.5H13C11.3 3.5 10 4.8 10 6.5V20.5C10 19.4 10.9 18.5 12 18.5H18C19.1 18.5 20 17.6 20 16.5V5.5Z" fill="#38bdf8" fill-opacity="0.28" stroke="#0284c7" stroke-width="1.8" stroke-linejoin="round"/>
+          <line x1="7" y1="8.5" x2="10" y2="8.5" stroke="#d97706" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="14" y1="8.5" x2="17" y2="8.5" stroke="#d97706" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span>종합 공략</span>
+      </button>
+
+      <button type="button" class="mode-btn" id="btn_mode_helpers" onclick="switchMainMode('helpers')">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;">
           <defs>
             <linearGradient id="mHelpGrad" x1="3" y1="2" x2="21" y2="20" gradientUnits="userSpaceOnUse">
               <stop stop-color="#38bdf8"/><stop offset="1" stop-color="#2563eb"/>
@@ -467,7 +500,7 @@
       </button>
 
       <button type="button" class="mode-btn newbie" id="btn_mode_guides" onclick="switchMainMode('guides')">
-        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" style="flex-shrink:0;">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" style="flex-shrink:0;">
           <defs>
             <linearGradient id="mGuideBlade1" x1="4" y1="24" x2="24" y2="4" gradientUnits="userSpaceOnUse">
               <stop stop-color="#f59e0b"/><stop offset="0.55" stop-color="#fde047"/><stop offset="1" stop-color="#ea580c"/>
@@ -476,22 +509,19 @@
               <stop stop-color="#38bdf8"/><stop offset="0.55" stop-color="#bae6fd"/><stop offset="1" stop-color="#0284c7"/>
             </linearGradient>
           </defs>
-          <!-- 왼쪽 아래 -> 오른쪽 위 황금 검 (인게임 쌍검 구도 + 진한 외곽선으로 라이트모드 선명도 100%) -->
           <polygon points="21,3 25,3 25,7 11,21 7,17" fill="url(#mGuideBlade1)" stroke="#78350f" stroke-width="1.5" stroke-linejoin="round"/>
           <line x1="5.5" y1="15.5" x2="12.5" y2="22.5" stroke="#b45309" stroke-width="2.4" stroke-linecap="round"/>
           <line x1="3.5" y1="24.5" x2="8.5" y2="19.5" stroke="#d97706" stroke-width="2.6" stroke-linecap="round"/>
-          <!-- 오른쪽 아래 -> 왼쪽 위 아이스 시안 검 -->
           <polygon points="7,3 3,3 3,7 17,21 21,17" fill="url(#mGuideBlade2)" stroke="#0c4a6e" stroke-width="1.5" stroke-linejoin="round"/>
           <line x1="22.5" y1="15.5" x2="15.5" y2="22.5" stroke="#0369a1" stroke-width="2.4" stroke-linecap="round"/>
           <line x1="24.5" y1="24.5" x2="19.5" y2="19.5" stroke="#0284c7" stroke-width="2.6" stroke-linecap="round"/>
-          <!-- 중앙 크림슨 젬 -->
           <polygon points="14,9.5 17.5,13 14,16.5 10.5,13" fill="#e11d48" stroke="#ffffff" stroke-width="1.3"/>
         </svg>
         <span>직업별 세팅 가이드</span>
       </button>
 
       <button type="button" class="mode-btn" id="btn_mode_calcs" onclick="switchMainMode('calcs')">
-        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" style="flex-shrink:0;">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" style="flex-shrink:0;">
           <defs>
             <linearGradient id="mCalcCubeTop" x1="5" y1="3" x2="23" y2="14" gradientUnits="userSpaceOnUse">
               <stop stop-color="#e879f9"/><stop offset="1" stop-color="#9333ea"/>
@@ -503,7 +533,6 @@
               <stop stop-color="#38bdf8"/><stop offset="1" stop-color="#1d4ed8"/>
             </linearGradient>
           </defs>
-          <!-- 3D 입체 주사위 큐브 (다크·라이트 모드 모두 뚜렷한 면 분할) -->
           <polygon points="14,3 24,8.5 14,14 4,8.5" fill="url(#mCalcCubeTop)" stroke="#3b0764" stroke-width="1.4" stroke-linejoin="round"/>
           <polygon points="4,8.5 14,14 14,25 4,19.5" fill="url(#mCalcCubeL)" stroke="#3b0764" stroke-width="1.4" stroke-linejoin="round"/>
           <polygon points="24,8.5 24,19.5 14,25 14,14" fill="url(#mCalcCubeR)" stroke="#1e3a8a" stroke-width="1.4" stroke-linejoin="round"/>
@@ -512,17 +541,7 @@
           <circle cx="18" cy="15.5" r="1.4" fill="#fef08a"/>
           <circle cx="20.5" cy="18.8" r="1.4" fill="#ffffff"/>
         </svg>
-        <span>확률 기댓값 &amp; 재화 계산기</span>
-      </button>
-
-      <button type="button" class="mode-btn ency" id="btn_mode_encyclopedia" onclick="switchMainMode('encyclopedia')">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;">
-          <path d="M4 5.5C4 4.4 4.9 3.5 6 3.5H11C12.7 3.5 14 4.8 14 6.5V20.5C14 19.4 13.1 18.5 12 18.5H6C4.9 18.5 4 17.6 4 16.5V5.5Z" fill="#10b981" fill-opacity="0.32" stroke="#059669" stroke-width="1.8" stroke-linejoin="round"/>
-          <path d="M20 5.5C20 4.4 19.1 3.5 18 3.5H13C11.3 3.5 10 4.8 10 6.5V20.5C10 19.4 10.9 18.5 12 18.5H18C19.1 18.5 20 17.6 20 16.5V5.5Z" fill="#38bdf8" fill-opacity="0.28" stroke="#0284c7" stroke-width="1.8" stroke-linejoin="round"/>
-          <line x1="7" y1="8.5" x2="10" y2="8.5" stroke="#d97706" stroke-width="1.8" stroke-linecap="round"/>
-          <line x1="14" y1="8.5" x2="17" y2="8.5" stroke="#d97706" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>
-        <span>종합 공략</span>
+        <span>확률 · 재화 계산기</span>
       </button>
     </div>
 
@@ -1386,7 +1405,7 @@
     </div>
 
     <!-- ==================== [MODE: HELPERS & CALCS] 세팅 도우미 및 심화·성장 계산기 ==================== -->
-    <div id="mode_deep_container">
+    <div id="mode_deep_container" style="display:none;">
       <div id="deep_hub_view">
 
         <!-- ==================== 🎲 확률 기댓값 & 재화 계산기 (100% 순수 벡터 아트워크 통합) ==================== -->
@@ -1839,7 +1858,7 @@
 
             <!-- 4. 심연장비 (하단 메뉴: 룬) -->
             <div class="min-hub-group">
-              <div class="min-hub-group-head"><span>심연장비</span><small>하단 메뉴 · 룬 착용</small></div>
+              <div class="min-hub-group-head"><span>심연장비</span><small>하단 메뉴 · 룬 &amp; 마법석</small></div>
               <div class="min-hub-list">
                 <div class="min-hub-row" onclick="openRuneHelperView()">
                   <div class="min-hub-left">
@@ -1869,7 +1888,7 @@
                       </svg>
                     </div>
                     <div class="min-hub-text">
-                      <div class="min-hub-title-line"><span class="min-hub-title">룬 착용 도우미</span><span class="min-hub-ver is-new">v.2.0.0 · 마법석 통합</span></div>
+                      <div class="min-hub-title-line"><span class="min-hub-title">룬 &amp; 마법석 도우미</span><span class="min-hub-ver is-new">v.2.0.0 · 10칸 통합</span></div>
                       <div class="min-hub-desc">고대·영원·불멸 10칸 + 마법석 64종 동시 최적화 및 동일 배율 대체 룬 추천</div>
                     </div>
                   </div>
@@ -2015,12 +2034,12 @@
             <div class="card" style="border-left: 4px solid #c084fc;">
               <div class="card-title">
                 <span>⚡ 2차 전직 재화 계산기 (극한의 정수 · 극한의 탑 &amp; 보물던전 2)</span>
-                <span class="grade-badge grade-unique">Lv.1 ~ Lv.104 전체 반영 · 붉양님 데이터</span>
+                <span class="grade-badge grade-unique">Lv.1 ~ Lv.123 실측 · Lv.124~170 추정치</span>
               </div>
               <p class="card-subtitle">현재 2차 전직 레벨과 목표 레벨을 입력하면 필요한 <strong>극한의 정수</strong>와 <strong>극한의 탑 / 보물던전 2 열쇠</strong> 개수를 계산합니다.</p>
               <div class="grid-3" style="margin-bottom:14px;">
-                <div><label style="color:#c084fc;">📍 현재 2차 전직 레벨 (1~103)</label><input type="number" id="jc2_cur_lv" value="70" min="1" max="103" oninput="onGrowthLevelTyped('jc2_cur_lv', 1, 103)" style="font-weight:800; color:#fde047;"></div>
-                <div><label style="color:#fde047;">🎯 목표 2차 전직 레벨 (2~104)</label><input type="number" id="jc2_tar_lv" value="90" min="2" max="104" oninput="onGrowthLevelTyped('jc2_tar_lv', 2, 104)" style="font-weight:800; color:#fde047;"></div>
+                <div><label style="color:#c084fc;">📍 현재 2차 전직 레벨 (1~169)</label><input type="number" id="jc2_cur_lv" value="70" min="1" max="169" oninput="onGrowthLevelTyped('jc2_cur_lv', 1, 169)" style="font-weight:800; color:#fde047;"></div>
+                <div><label style="color:#fde047;">🎯 목표 2차 전직 레벨 (2~170)</label><input type="number" id="jc2_tar_lv" value="90" min="2" max="170" oninput="onGrowthLevelTyped('jc2_tar_lv', 2, 170)" style="font-weight:800; color:#fde047;"></div>
                 <div><label><img src="images/res_ess_job2.png" alt="" style="width:17px;height:17px;vertical-align:-3px;margin-right:4px;object-fit:contain;" onerror="this.style.display='none';">현재 보유 중인 극한의 정수</label><input type="number" id="jc2_hold_ess" value="0" min="0" step="10000" oninput="calculateAllGrowthCalcs()"></div>
               </div>
               <div class="grid-2" style="background:#0b1120; padding:14px; border-radius:12px; border:1px solid #334155;">
@@ -2040,7 +2059,7 @@
             <div class="card" style="margin-top:18px; padding:16px 18px;">
               <div class="accordion-item" id="acc_table_job2">
                 <div class="accordion-header" onclick="toggleNewbieAccordion('acc_table_job2')">
-                  <div class="accordion-left"><span class="accordion-toggle-icon">▶</span><span class="accordion-title-text">📊 [2차 전직] 레벨별 필요 극한의 정수 전체 기준표 펼치기 (Lv.1 ~ 103)</span></div>
+                  <div class="accordion-left"><span class="accordion-toggle-icon">▶</span><span class="accordion-title-text">📊 [2차 전직] 레벨별 필요 극한의 정수 전체 기준표 펼치기 (Lv.1~123 실측 · Lv.124~170 예상치)</span></div>
                 </div>
                 <div class="accordion-content"><div class="acc-scroll-box" id="jc2_table_container"></div></div>
               </div>
@@ -3709,6 +3728,8 @@
                   <button type="button" class="seg-pill-btn" onclick="setBasicTraitLv(25000)">2.5만</button>
                   <button type="button" class="seg-pill-btn" onclick="setBasicTraitLv(27500)">2.75만</button>
                   <button type="button" class="seg-pill-btn" onclick="setBasicTraitLv(32000)">3.2만</button>
+                  <button type="button" class="seg-pill-btn" onclick="setBasicTraitLv(35000)">3.5만</button>
+                  <button type="button" class="seg-pill-btn" onclick="setBasicTraitLv(41000)">4.1만(올맥)</button>
                 </div>
               </div>
 
@@ -4041,7 +4062,7 @@
       <div id="newbie_rune_view" style="display:none;">
         <div class="card" style="border-left: 4px solid #f43f5e;">
           <div class="card-title">
-            <span>룬/마법석 착용 도우미 (v.2.0.0) - 룬 · 마법석 10칸 동시 최적화</span>
+            <span>룬 &amp; 마법석 도우미 (v.2.0.0) — 10칸 동시 최적화</span>
             <button type="button" class="ss-open-mini-btn" onclick="openScreenshotScanner('rune')">스샷 스캔</button>
           </div>
           <p class="card-subtitle">내 직업과 주속성을 고르고 보유 중인 룬(고대·영원·불멸)을 클릭하면, 합연산/곱연산과 세트 페널티를 모두 계산하여 최선의 10칸 세팅과 동일 배율 대체 룬을 추천합니다.</p>
@@ -4233,6 +4254,11 @@
       </div>
     </div>
 
+    <!-- ==================== [MODE: COMMUNITY] 자유·질문 / 유저 공략 / 길드 모집 게시판 ==================== -->
+    <div id="mode_community_container" style="display:block;">
+      <div class="card comm-main-card"><div class="comm-loading">게시판을 불러오는 중...</div></div>
+    </div>
+
     <!-- ==================== [MODE: ENCYCLOPEDIA] 종합 공략 백과 (3대 섹션 · 11편) ==================== -->
     <div id="mode_encyclopedia_container" style="display:none;">
       <div id="ency_hub_view"></div>
@@ -4323,29 +4349,76 @@
         </div>
 
         <div class="diag-switch-bar">
+          <!-- 1. 룬 · 마법석 (10칸) -->
           <button type="button" class="diag-switch-btn active" id="diag_sw_rune" onclick="switchStageDiagTab('rune')">
-            <img src="images/main_rune.png" alt="" style="width:20px; height:20px; object-fit:contain;" onerror="this.style.display='none';">
-            <span>1. 내 현재 룬 (10칸)</span>
+            <svg class="diag-neon-ico is-amber" width="21" height="21" viewBox="0 0 28 28" fill="none">
+              <rect x="3" y="3" width="22" height="22" rx="6" fill="rgba(245,158,11,0.16)" stroke="#fbbf24" stroke-width="1.6"/>
+              <path d="M14 6L17.5 11.5L22 10L18.5 15.5L21 20L14 22.5L7 20L9.5 15.5L6 10L10.5 11.5L14 6Z" fill="rgba(253,224,71,0.3)" stroke="#fde047" stroke-width="1.5" stroke-linejoin="round"/>
+              <circle cx="14" cy="14.5" r="2.2" fill="#ffffff"/>
+            </svg>
+            <span>1. 룬 · 마법석</span>
             <span id="diag_tab_badge_rune" class="mini-tag" style="background:#334155; color:#cbd5e1;">미입력</span>
           </button>
+
+          <!-- 2. 소울커넥트 (6칸) -->
           <button type="button" class="diag-switch-btn" id="diag_sw_core" onclick="switchStageDiagTab('core')">
-            <img src="images/core_helper_main.png" alt="" style="width:20px; height:20px; object-fit:contain;" onerror="this.style.display='none';">
-            <span>2. 내 현재 소울 (6칸)</span>
+            <svg class="diag-neon-ico is-violet" width="21" height="21" viewBox="0 0 28 28" fill="none">
+              <circle cx="14" cy="14" r="6.2" fill="rgba(168,85,247,0.28)" stroke="#e9d5ff" stroke-width="1.6"/>
+              <ellipse cx="14" cy="14" rx="11.5" ry="4.2" transform="rotate(-24 14 14)" stroke="#c084fc" stroke-width="1.7"/>
+              <path d="M14 9.5L15.4 12.6L18.5 14L15.4 15.4L14 18.5L12.6 15.4L9.5 14L12.6 12.6L14 9.5Z" fill="#ffffff"/>
+            </svg>
+            <span>2. 소울 (6칸)</span>
             <span id="diag_tab_badge_core" class="mini-tag" style="background:#334155; color:#cbd5e1;">미입력</span>
           </button>
+
+          <!-- 3. 전직 특성 (1~4차) -->
           <button type="button" class="diag-switch-btn" id="diag_sw_trait" onclick="switchStageDiagTab('trait')">
-            <svg width="19" height="19" viewBox="0 0 28 28" fill="none"><polygon points="14,2 26,14 14,26 2,14" fill="rgba(168,85,247,0.35)" stroke="#d8b4fe" stroke-width="1.8"/><circle cx="14" cy="14" r="3" fill="#fde047"/></svg>
-            <span>3. 내 현재 특성 (1~4차)</span>
+            <svg class="diag-neon-ico is-cyan" width="21" height="21" viewBox="0 0 28 28" fill="none">
+              <polygon points="14,2.5 25.5,14 14,25.5 2.5,14" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="1.7" stroke-linejoin="round"/>
+              <polygon points="14,7.5 20.5,14 14,20.5 7.5,14" fill="rgba(250,204,21,0.22)" stroke="#fde047" stroke-width="1.3"/>
+              <circle cx="14" cy="14" r="2.3" fill="#ffffff"/>
+            </svg>
+            <span>3. 특성 (1~4차)</span>
             <span id="diag_tab_badge_trait" class="mini-tag" style="background:#334155; color:#cbd5e1;">미입력</span>
           </button>
+
+          <!-- 4. 몬스터 카드 (3장) -->
           <button type="button" class="diag-switch-btn" id="diag_sw_mcard" onclick="switchStageDiagTab('mcard')">
-            <img src="images/main_mcard.png" alt="" style="width:20px; height:20px; object-fit:contain;" onerror="this.style.display='none';">
-            <span>4. 내 현재 몬스터 카드</span>
+            <svg class="diag-neon-ico is-rose" width="21" height="21" viewBox="0 0 28 28" fill="none">
+              <rect x="4" y="6.5" width="11" height="16" rx="2.2" transform="rotate(-14 4 6.5)" fill="rgba(168,85,247,0.28)" stroke="#c084fc" stroke-width="1.3"/>
+              <rect x="13" y="4" width="11" height="16" rx="2.2" transform="rotate(14 13 4)" fill="rgba(56,189,248,0.25)" stroke="#7dd3fc" stroke-width="1.3"/>
+              <rect x="8.5" y="5" width="11" height="17" rx="2.4" fill="rgba(244,63,94,0.34)" stroke="#fb7185" stroke-width="1.6"/>
+              <polygon points="14,9.5 17,13.5 14,17.5 11,13.5" fill="#fde047"/>
+            </svg>
+            <span>4. 몬스터 카드</span>
             <span id="diag_tab_badge_mcard" class="mini-tag" style="background:#334155; color:#cbd5e1;">미입력</span>
+          </button>
+
+          <!-- 5. 스킬 · 영웅 (신규) -->
+          <button type="button" class="diag-switch-btn" id="diag_sw_deck" onclick="switchStageDiagTab('deck')">
+            <svg class="diag-neon-ico is-emerald" width="21" height="21" viewBox="0 0 28 28" fill="none">
+              <path d="M13 3L5.5 14.2H11L9.5 24.5L17.5 12.2H12L13 3Z" fill="rgba(250,204,21,0.35)" stroke="#fde047" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M15 13.5L17.8 16L20.5 11L23.2 16L26 13.5L24.8 22.5H16.2L15 13.5Z" fill="rgba(52,211,153,0.35)" stroke="#34d399" stroke-width="1.4" stroke-linejoin="round"/>
+            </svg>
+            <span>5. 스킬 · 영웅</span>
+            <span id="diag_tab_badge_deck" class="mini-tag" style="background:#334155; color:#cbd5e1;">미입력</span>
+          </button>
+
+          <!-- 6. 유니온 (신규) -->
+          <button type="button" class="diag-switch-btn" id="diag_sw_union" onclick="switchStageDiagTab('union')">
+            <svg class="diag-neon-ico is-sky" width="21" height="21" viewBox="0 0 28 28" fill="none">
+              <path d="M14 9.5L7 19.5M14 9.5V20.5M14 9.5L21 19.5M7 19.5H21" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round"/>
+              <polygon points="14,2.5 19,7.5 14,12.5 9,7.5" fill="rgba(232,121,249,0.4)" stroke="#f0abfc" stroke-width="1.4"/>
+              <rect x="4" y="17" width="6" height="6" rx="1.6" fill="rgba(56,189,248,0.35)" stroke="#7dd3fc" stroke-width="1.3"/>
+              <rect x="11" y="18.5" width="6" height="6" rx="1.6" fill="rgba(56,189,248,0.35)" stroke="#7dd3fc" stroke-width="1.3"/>
+              <rect x="18" y="17" width="6" height="6" rx="1.6" fill="rgba(56,189,248,0.35)" stroke="#7dd3fc" stroke-width="1.3"/>
+            </svg>
+            <span>6. 유니온</span>
+            <span id="diag_tab_badge_union" class="mini-tag" style="background:#334155; color:#cbd5e1;">미입력</span>
           </button>
         </div>
 
-        <!-- 동적 탭 콘텐츠 (룬 / 소울 / 1~4차 특성) -->
+        <!-- 동적 탭 콘텐츠 (룬·마법석 / 소울 / 1~4차 특성 / 몬스터 카드 / 스킬·영웅 / 유니온) -->
         <div id="diag_tab_dynamic_body"></div>
       </div>
     </div>
@@ -4550,7 +4623,7 @@
   <!-- ==================== 6. 푸터 (길보길 분석실 & 방문자 카운터) ==================== -->
   <footer>
     <div style="margin-bottom: 12px;">
-      소울헌터키우기 네이버 라운지 전용 계산기 v.15.0.0 | 제작: <strong>29서버 겨울눈사람</strong>
+      소울헌터키우기 네이버 라운지 전용 계산기 <span class="shk-app-version">v.16.1.0</span> | 제작: <strong>29서버 겨울눈사람</strong>
     </div>
     <div style="display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; position: relative; min-height: 36px; padding: 4px 0;">
       <button type="button" onclick="location.href='guild.html'"
@@ -4576,14 +4649,27 @@
     </div>
   </footer>
 
-<script src="js/01-core-storage.js?v=15.0.0"></script>
-  <script src="js/02-calcs.js?v=15.0.0"></script>
-  <script src="js/03-gear-helpers.js?v=15.0.0"></script>
-  <script src="js/04-guides-traits.js?v=15.0.0"></script>
-  <script src="js/05-diag-ency.js?v=15.0.0"></script>
-  <script src="js/06-deck-mcard-book.js?v=15.0.0"></script>
-  <script src="js/08-rune-magicstone.js?v=15.0.0"></script>
-  <script src="js/07-scanner-boot.js?v=15.0.0"></script>
+<script>
+  (function () {
+    var v = encodeURIComponent(window.__SHK_ASSET_VER || String(Date.now()));
+    var scripts = [
+      { src: "js/01-core-storage.js" },
+      { src: "js/02-calcs.js" },
+      { src: "js/03-gear-helpers.js" },
+      { src: "js/04-guides-traits.js" },
+      { src: "js/05-diag-ency.js" },
+      { src: "js/06-deck-mcard-book.js" },
+      { src: "js/07-scanner-boot.js" },
+      { src: "js/08-rune-magicstone.js" },
+      { src: "js/09-firebase-sync.js", mod: true },
+      { src: "js/10-live-chat.js", mod: true }
+    ];
+    for (var i = 0; i < scripts.length; i++) {
+      var s = scripts[i];
+      document.write('<script' + (s.mod ? ' type="module"' : '') + ' src="' + s.src + '?v=' + v + '"><\/script>');
+    }
+  })();
+</script>
 
 <!-- SHK-I18N-INJECT -->
 <script src="i18n/glossary-bundle.js"></script>

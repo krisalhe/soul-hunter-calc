@@ -742,6 +742,229 @@
     "코어 비우기 완료": "Cores Cleared",
     "도감 전체 비우기 완료": "Codex Cleared",
     "진단실 입력 전체 비우기 완료": "Diagnostics Inputs Cleared",
-    "현재 장착 세팅 입력칸이 모두 초기화되었습니다.": "All current build input fields have been reset."
-  }
+    "현재 장착 세팅 입력칸이 모두 초기화되었습니다.": "All current build input fields have been reset.",
+    "📊 투력 분석 (member)": "📊 Power Analysis (member)",
+    "순위표": "Leaderboard",
+    "전서버 등수순 (총점)": "By All-Server Rank (Total)",
+    "🎯 정확도 계산중": "🎯 Calculating accuracy",
+    "클릭 시 이번 주 예측 정확도 · 강세/이탈 분석 상세 보기": "Click to view this week's prediction accuracy · surge/drop details",
+    "전서버 Top 10": "All-Server Top 10",
+    "각성석 1위": "#1 Awakening Stones",
+    "구역 1위 버프": "Zone #1 Buff",
+    "존버중": "Holding",
+    "몰빵준비중": "Prep All-In",
+    "몰빵중": "All-In",
+    "분산투자": "Spread",
+    "정찰병": "Scout",
+    "주력 이동": "Main Moved",
+    "화력폭발": "Power Surge",
+    "화력급감": "Power Drop",
+    "인증된 시트 로드 오류": "Authenticated sheet load error",
+    "인증 실패 또는 시트 데이터 없음": "Auth failed or no sheet data",
+    "현재 각성석 1위": "Current #1 Awakening Stones",
+    "통합 2관왕 (전서버·각성석 1위)": "Double Crown (#1 Server & Awakening Stones)",
+    "전서버 1위": "All-Server #1",
+    "🎯 목표 플래너": "🎯 Goal Planner",
+    "🔒 플래너 · 예상컷": "🔒 Planner · Est. Cut",
+    "📊 예상컷": "📊 Est. Cut",
+    "📈 현재등수": "📈 Current Rank",
+    "🔥 유입요약": "🔥 Inflow Summary",
+    "⚙️ 분석옵션": "⚙️ Options",
+    "🔧 결원보정": "🔧 Vacancy Adj.",
+    "📉 연속이탈 (-4%)": "📉 Consecutive Drop (-4%)",
+    "📉 인원이탈 의심 (-3%)": "📉 Suspected Drop (-3%)",
+    "🔗 실측연동": "🔗 Live Sheet",
+    "마감 확정": "Finalized",
+    "진행중 68%+": "In progress 68%+",
+    "정확도:": "Accuracy:",
+    "🔥 초과(강자↑):": "🔥 Over (Stronger↑):",
+    "🎯 적중(±5%):": "🎯 Hit (±5%):",
+    "📉 미달(이탈/약세↓):": "📉 Under (Drop/Weak↓):",
+    "➔ ⚡통계예상": "➔ ⚡Stat Forecast",
+    "길드원 시트 최신화 중...": "Refreshing guild member sheet...",
+    "시트 저장 및 최신화 완료!": "Sheet saved and refreshed!",
+    "@복사": "@Copy",
+    "@오더 복사": "@Copy Order",
+    "강자 분산서브": "Strong Guild Split Sub",
+    "5위권 접전": "Top 5 Close Race",
+    "⚡예상": "⚡Est.",
+    "배정 예정(🎯)과 이미 침(🔒) 기록을 모두 초기화할까요?": "Reset all planned (🎯) and already-hit (🔒) records?",
+    "🗑️ 예정 · 이미 침 배분을 전체 초기화했습니다.": "🗑️ Reset all planned and already-hit allocations.",
+    "6개 구역의 목표 등수 · 고정(📌) · 직접 목표점수 · 몰빵 설정을 모두 초기화할까요?": "Reset all target ranks, pins (📌), custom target scores, and All-In settings across all 6 zones?",
+    "🎯 모든 구역 목표 설정을 초기화했습니다.": "🎯 Reset all zone goal settings.",
+    "@태그": "@Tag",
+    "(친 인원 제외 ON)": "(Exclude Hit ON)",
+    "미완료": "Incomplete",
+    "자동 배분": "Auto Assign",
+    "👑 버프최적+배분": "👑 Optimal Buff+Assign",
+    "🚀 목표컷 배분": "🚀 Target Cut Assign",
+    "친 인원 제외": "Exclude Hit",
+    "📋 복사": "📋 Copy",
+    "📋 @복사": "📋 @Copy",
+    "🎯 목표 전체": "🎯 All Targets",
+    "목표 등수 · 고정 · 직접 목표점수 · 몰빵 전부 초기화": "Reset all target ranks, pins, custom scores, and All-In",
+    "예정만": "Planned Only",
+    "배정 예정(🎯) 타수만 초기화 (이미 침 유지)": "Reset only planned (🎯) hits (keeps already hit)",
+    "🗑️ 배분 전체(침 포함)": "🗑️ Reset All (incl. Hit)",
+    "배정 예정(🎯) + 이미 침(🔒) 기록 모두 초기화": "Reset both planned (🎯) + already-hit (🔒) records",
+    "📋 @태그 미갱신 명단이 복사되었습니다!": "📋 @Tag outdated list copied!",
+    "📋 @태그 0점 미기입 명단이 복사되었습니다!": "📋 @Tag 0-score unfilled list copied!",
+    "최강자": "Strongest",
+    "성장왕": "Growth King",
+    "성장여왕": "Growth Queen",
+    "⏳ 시트 저장 중...": "⏳ Saving to sheet...",
+    "📋 @미갱신 복사": "📋 Copy @Outdated",
+    "📋 0점 복사": "📋 Copy 0-Score",
+    "📋 @0점 복사": "📋 Copy @0-Score",
+    "📋 @미갱신 태그 복사": "📋 Copy @Outdated Tag",
+    "미갱신 0명 ▾": "Outdated: 0 ▾",
+    "입력완료": "Entered",
+    "터치해 점수 입력": "Tap to enter score",
+    "배정 삭제": "Remove assign",
+    "📋 ${tagLbl}전체 영역 오더가 복사되었습니다!": "📋 All-zone orders copied!",
+    "전체 영역 오더가 복사되었습니다!": "All-zone orders copied!",
+    "복사할 배정 인원이 없습니다.": "No assigned members to copy."
+  },
+  "patterns": [
+    {
+      "regex": "전서버 (\\d+)위",
+      "replace": "All-Server #$1"
+    },
+    {
+      "regex": "존버중 \\(전주 (\\d+)%\\)",
+      "replace": "Holding (Prev $1%)"
+    },
+    {
+      "regex": "몰빵준비중 \\((\\d+)%\\)",
+      "replace": "Prep All-In ($1%)"
+    },
+    {
+      "regex": "몰빵중 \\(([^)]+)\\)",
+      "replace": "All-In ($1)"
+    },
+    {
+      "regex": "화력급감 \\((\\d+)%\\)",
+      "replace": "Power Drop ($1%)"
+    },
+    {
+      "regex": "화력폭발 \\(\\+(\\d+)%\\)",
+      "replace": "Power Surge (+$1%)"
+    },
+    {
+      "regex": "이동 \\(([^➔]+)➔([^)]+)\\)",
+      "replace": "Moved ($1➔$2)"
+    },
+    {
+      "regex": "분산투자 \\((\\d+)곳\\)",
+      "replace": "Spread ($1 zones)"
+    },
+    {
+      "regex": "(\\d+)곳",
+      "replace": "$1 zones"
+    },
+    {
+      "regex": "🥷 존버\\((\\d+)\\)",
+      "replace": "🥷 Holding ($1)"
+    },
+    {
+      "regex": "🔄 소폭결원반등 \\(\\+약 (\\d+)명\\)",
+      "replace": "🔄 Slight Rebound (+~$1)"
+    },
+    {
+      "regex": "📈 강세성장 \\(([^)]+)\\)",
+      "replace": "📈 Strong Growth ($1)"
+    },
+    {
+      "regex": "↓이탈/약세 ([^%]+)%",
+      "replace": "↓Drop/Weak $1%"
+    },
+    {
+      "regex": "예상보다 강한 길드\\(↑(\\d+)개\\)",
+      "replace": "Stronger than expected (↑$1)"
+    },
+    {
+      "regex": "예상치에 못 미치는 길드\\(↓(\\d+)개\\)",
+      "replace": "Below expected (↓$1)"
+    },
+    {
+      "regex": "예측치와 거의 일치\\(±5% 적중 (\\d+)%\\)",
+      "replace": "Near exact (±5% hit $1%)"
+    },
+    {
+      "regex": "⚡ 오프셋 ([+-]?[\\d.]+)% 즉시 보정",
+      "replace": "⚡ Apply $1% offset now"
+    },
+    {
+      "regex": "\\(중앙오차 ([+-]?[\\d.]+)%\\)",
+      "replace": "(Median error $1%)"
+    },
+    {
+      "regex": "\\(1인평균 ([^)]+)\\)",
+      "replace": "(Avg/member $1)"
+    },
+    {
+      "regex": "전주 강자 \\(총 ([^)]+)\\)",
+      "replace": "Prev Week Strong (Total $1)"
+    },
+    {
+      "regex": "전주 강자 \\(([^)]+)\\)",
+      "replace": "Prev Week Strong ($1)"
+    },
+    {
+      "regex": "타구역 (\\d+)곳 \\(([^)]+)\\)",
+      "replace": "$1 other zones ($2)"
+    },
+    {
+      "regex": "예상 (\\d+)위",
+      "replace": "Est. #$1"
+    },
+    {
+      "regex": "(\\d+)위",
+      "replace": "#$1"
+    },
+    {
+      "regex": "([\\d,]+)점",
+      "replace": "$1 pts"
+    },
+    {
+      "regex": "미갱신 (\\d+)명 ▾",
+      "replace": "Outdated: $1 ▾"
+    },
+    {
+      "regex": "재갱신 \\(([^)]+)\\)",
+      "replace": "Re-update ($1)"
+    },
+    {
+      "regex": "([^\\s]+)요일 최신",
+      "replace": "Latest ($1)"
+    },
+    {
+      "regex": "\\[([^\\]]+)\\] 길드원 시트 동기화 중\\.\\.\\.",
+      "replace": "[$1] Syncing guild member sheet..."
+    },
+    {
+      "regex": "\\[([^\\]]+)\\] 점수 시트 저장 중\\.\\.\\.",
+      "replace": "[$1] Saving score to sheet..."
+    },
+    {
+      "regex": "길드 내 최고 화력 \\(3타 ([^)]+)\\)",
+      "replace": "Highest guild power (3 hits $1)"
+    },
+    {
+      "regex": "이번주 성장 1위 \\(([^)]+)\\)",
+      "replace": "#1 Growth This Week ($1)"
+    },
+    {
+      "regex": "이번주 성장 2위 \\(([^)]+)\\)",
+      "replace": "#2 Growth This Week ($1)"
+    },
+    {
+      "regex": "전주 1타: ([^\\n]+)",
+      "replace": "Prev week 1 hit: $1"
+    },
+    {
+      "regex": "([^\\s]+) 영역",
+      "replace": "$1 Zone"
+    }
+  ]
 }
